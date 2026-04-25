@@ -84,10 +84,36 @@ html, body { margin:0; padding:0; background:#111; color:var(--ink); font-family
 .hint { position: fixed; top:14px; right:24px; font-family: monospace; font-size:11px; color:rgba(255,255,255,0.5); background:rgba(0,0,0,0.4); padding:6px 12px; border-radius:6px; z-index:50; }
 .hint .k { color:var(--accent); }
 
-/* Hide chrome in print */
+/* Hide chrome in print + lay out slides as stacked pages */
 @media print {
-  .nav, .timer, .hint, .notes, .demo-overlay { display:none !important; }
-  .slide { position: static; opacity: 1 !important; transform: none !important; page-break-after: always; height: 100vh; }
+  @page { size: 1280px 720px; margin: 0; }
+  html, body, .deck { background: white !important; height: auto !important; overflow: visible !important; }
+  .nav, .timer, .hint, .notes, .demo-overlay, .demo-cue { display: none !important; }
+  .slide {
+    position: relative !important;
+    inset: auto !important;
+    width: 1280px !important;
+    height: 720px !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    page-break-after: always;
+    page-break-inside: avoid;
+    break-after: page;
+    overflow: hidden;
+    padding: 48px 56px 56px;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide h1 { font-size: 48px; }
+  .slide h2 { font-size: 24px; }
+  .slide p, .slide li { font-size: 18px; line-height: 1.4; }
+  .hero h1 { font-size: 64px; }
+  .slide .foot { bottom: 22px; left: 56px; right: 56px; font-size: 12px; }
+  /* Hide speaker note <aside> blocks in print — they're hidden in screen too */
+  aside.notes-en, aside.notes-ko { display: none !important; }
+  /* Make sure colored hero slide gradients survive */
+  .hero { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .dark { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 }
 </style>
 </head>
@@ -345,9 +371,12 @@ html, body { margin:0; padding:0; background:#111; color:var(--ink); font-family
   </div>
   <iframe id="demo-frame" src="" allow="clipboard-read; clipboard-write" hidden></iframe>
   <video id="demo-video" controls preload="metadata" hidden>
+    <!-- Primary: hackathon recording symlinked into docs/ -->
+    <source src="./base_hackathon.mp4" type="video/mp4"/>
+    <!-- Fallbacks if you later drop a shorter cut into docs/ -->
     <source src="./demo.mp4" type="video/mp4"/>
     <source src="./demo.webm" type="video/webm"/>
-    No video found. Place <code>docs/demo.mp4</code> for the recording fallback.
+    No video found. Place <code>docs/base_hackathon.mp4</code> (or <code>docs/demo.mp4</code>) for the recording fallback.
   </video>
 </div>
 

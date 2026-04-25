@@ -79,8 +79,18 @@
 
 ## (4-min) Slide 6 · DEMO — 90s ⭐
 
-> 데크에서 `D` 키 = 라이브 / `V` 키 = 사전 녹화. `Esc` 닫기.
-> 입력값: **`파란 반팔 셔츠 50달러 이하 M 미국 일본 프랑스 다 비교해줘`**
+> 데크에서 `D` 키 = 라이브 / `V` 키 = 사전 녹화 (`docs/base_hackathon.mp4` symlink, **150초 / 2분 30초**).
+> `Esc` 닫기.
+>
+> ⚠️ **녹화 영상은 150초인데 발표 슬롯은 90초** — 발표자가 90초쯤 `Esc` 눌러 영상 닫고 slide 10으로 넘어가기. 또는 미리 90초로 자른 버전으로 교체:
+> ```bash
+> # 90초로 자르려면 (옵션):
+> ffmpeg -i ../../base_hackathon.mp4 -t 90 -c copy ../../base_hackathon_90s.mp4
+> rm docs/base_hackathon.mp4
+> ln -sf ../../base_hackathon_90s.mp4 docs/base_hackathon.mp4
+> ```
+>
+> 입력값 (라이브 모드): **`파란 반팔 셔츠 50달러 이하 M 미국 일본 프랑스 다 비교해줘`**
 
 ### 🇺🇸 EN (live narration over 90s)
 > *(Sweep the screen left to right — 8s)*

@@ -47,3 +47,8 @@ WINNING_PLAYBOOK.md
 
 # Claude harness local config
 .claude/settings.local.json
+
+# Local-only demo recording (symlinked from ../base_hackathon.mp4)
+docs/base_hackathon.mp4
+docs/demo.mp4
+docs/demo.webm
