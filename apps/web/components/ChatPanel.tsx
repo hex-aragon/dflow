@@ -8,25 +8,14 @@ export interface ChatMessage {
   text: string;
 }
 
+// Three carefully chosen demo presets — click order is the recommended demo flow.
+// 1) Cross-border (Scenario H) — headline. Fires US/JP/FR sellers + best_route.
+// 2) Korean shirt (Scenario A/G) — safe negotiation workhorse. Fallback if H drifts.
+// 3) English hoodie (Scenario D/E) — multilingual + category jump in one click.
 const PRESETS = [
-  // 🌍 Cross-border global search (highlights US/JP/FR sellers + landed cost)
   "파란 반팔 셔츠 50달러 이하 M 미국 일본 프랑스 다 비교해줘",
-  "minimal black tee under $45 size M — best global route",
-  "summer linen dress under 90 usdc — compare US/JP/FR shipping",
-  // 한국어
   "미니멀 오피스 셔츠 40달러 이하 M 사이즈",
-  "여름 린넨 셔츠 베이지 60달러 이하",
-  "스트릿 오버사이즈 블랙 후디 70달러 이하 L",
-  "포멀 정장 자켓 150달러 이하 M",
-  "베이지 와이드 슬랙스 50달러 이하 L",
-  "페미닌 미디 원피스 80달러 이하 S",
-  // English
-  "minimal black hoodie under 45 usdc size M",
-  "casual summer dress under 80 usdc size S",
-  "street oversized white tee under 30 usdc size L",
-  "office wide-leg pants beige under 60 usdc size M",
-  "winter wool coat black under 200 usdc size L",
-  "minimal accessory bag under 35 usdc",
+  "minimal black hoodie under $45 size M",
 ];
 
 export function ChatPanel({

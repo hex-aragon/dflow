@@ -311,6 +311,150 @@ pnpm dev
 
 ---
 
+## 9. 🎬 녹화용 시나리오 가이드 — 3 takes
+
+3개 프리셋이 그대로 3개의 독립 take로 매핑됩니다. **세 개 다 녹화한 뒤 가장 깨끗한 Take 1을 본 영상으로** 사용하세요. Take 2/3은 백업 + 심사위원 Q&A 답변용 footage.
+
+각 take의 구조:
+- **사전 준비** — 녹화 버튼 누르기 직전 체크
+- **타임라인** — 초 단위 액션 + 화면 + 멘트
+- **검증** — 영상이 통과인지 알 수 있는 체크리스트
+- **NG 사유** — 보이면 즉시 take 폐기하고 재녹화
+
+---
+
+### 🎥 Take 1 · 🌍 Cross-border headline (90s) — **MUST HAVE**
+
+데모 영상 1개만 만든다면 **이거**. 시각적 임팩트 가장 큼 — 한 입력에 9가지 결과(국기 3개 · landed cost 라벨 3개 · best_route 한 단락 · 협상 자동 재계산)가 다 터짐.
+
+#### 사전 준비
+- [ ] WalletBadge 잔액 ≥ 0.05 USDC (faucet 직후 1분 대기로 polling 안정화)
+- [ ] 좌측 SSE 로그 패널 비어있음 (Ctrl+Shift+R로 새로고침 후 5초 대기)
+- [ ] 결제 모달, 이메일 드로어 닫혀있음
+- [ ] OS 알림 무음, Slack/iMessage 종료
+- [ ] OBS / QuickTime 녹화 시작 → **3초 dead air** 후 본격 액션
+
+#### 타임라인 (90s 1-take)
+
+| t (s) | 액션 | 멘트 (한 줄) |
+|---|---|---|
+| 0 | wallet badge에 마우스 hover (잔액 보여주기) | "온체인에서 직접 USDC를 들고 다니는 AI 쇼퍼입니다." |
+| 4 | **프리셋 #1 클릭** (`파란 반팔 셔츠 50달러 이하 M 미국 일본 프랑스 다 비교해줘`) → Send | "한국 사용자가 외국 셔츠를 찾는다고 해보죠." |
+| 8 | sellers_found 등장 — 🇺🇸/🇯🇵/🇫🇷 국기 3개 | "Flock이 의도를 파싱하고, ACP로 셀러 3명을 발견합니다." |
+| 14 | Quote 카드 3장 → **🌍 Landed to KR 라벨 마우스로 짚기** | "각 셀러가 자기 통관율 5/8/10%로 견적을 보냅니다." |
+| 22 | 협상 라운드 — COUNTER 메시지 등장, 가격 strike-through | "Buyer가 LLM으로 협상 메시지를 만들어 셀러 셋을 동시에 압박합니다." |
+| 35 | **best_route 한 단락 등장 → 잠깐 멈춰서 천천히 읽음** | "Flock이 가격·배송·관세를 종합해 한 단락으로 추천 — 일본 셀러입니다." |
+| 42 | ★ best 카드 Buy 클릭 | "추천 셀러로 결제." |
+| 46 | 결제 모달 4단계 진행 (402 → AgentKit → Shopify) | "x402 402 응답, AgentKit이 Base Sepolia에서 USDC 송금." |
+| 58 | payment_confirmed → BaseScan 새 탭 클릭 → 트랜잭션 잠깐 보여주고 메인 탭 복귀 | "온체인 트랜잭션 — BaseScan에서 직접 검증 가능합니다." |
+| 70 | Shopify 뱃지 + admin URL (LIVE일 때) 또는 폭포수 (mock일 때) 강조 | "결제 즉시 셀러의 Shopify에 진짜 draft order가 들어가고 인보이스 메일이 나갑니다." |
+| 82 | 손 떼고 미소 | (끝) |
+
+#### 검증 — 영상 한번 보면서 체크
+- [ ] 🇺🇸/🇯🇵/🇫🇷 국기가 한 번이라도 화면에 보임 (sellers_found 또는 카드 라벨)
+- [ ] 🌍 Landed to KR 라벨이 카드 3장 모두에 떴고 값이 다름
+- [ ] best_route 한 단락이 끊김 없이 등장 (5초 이상 연속 표시)
+- [ ] 협상 후 카드 가격에 strike-through 등장 (협상 성공 시각 증거)
+- [ ] 결제 모달 4단계 모두 ✓ 초록
+- [ ] BaseScan 탭이 잘 열렸음 (검은 화면이나 404 X)
+- [ ] 90초 이내 종료
+- [ ] 멘트 끊김/말 더듬기 ≤ 1회
+
+#### NG 즉시 재녹화 사유
+- ❌ Flock 5초 이상 무응답 (intent 또는 best_route) — 재시작 후 새 take
+- ❌ 셀러 1명 NO_MATCH — 그대로 가도 OK이지만 멘트 한 줄 추가 필요 ("프랑스 셀러는 시차로 응답이 늦네요")
+- ❌ payment_confirmed 안 뜸 / 모달 멈춤 — take 폐기
+- ❌ best_route가 deterministic 폴백 한 줄로만 나옴 — `FLOCK_API_KEY` 채우고 buyer agent 재시작
+- ❌ Shopify LIVE인데 admin URL 안 뜸 — 캐시 클리어 후 재시도
+
+---
+
+### 🎥 Take 2 · 🇰🇷 한국어 협상 워크호스 (60s) — 백업
+
+H가 망가졌을 때 본 영상으로 쓸 수 있는 **안전한 컷**. Scenario A(협상) + G(underdog 역전) 효과가 한 번에.
+
+#### 사전 준비
+- [ ] Take 1과 동일
+- [ ] 추가: 잔액 ≥ 0.03 USDC
+
+#### 타임라인 (60s 1-take)
+
+| t (s) | 액션 | 멘트 |
+|---|---|---|
+| 0 | wallet badge hover | "같은 에이전트에 이번엔 cross-border 키워드 없이." |
+| 3 | **프리셋 #2 클릭** (`미니멀 오피스 셔츠 40달러 이하 M 사이즈`) → Send | "일반 협상 흐름을 보여드립니다." |
+| 8 | Quote 3장 등장 | "셀러 3명이 병렬로 견적을 보냅니다." |
+| 18 | 협상 라운드 — strike-through 등장 시 가리키기 | "Buyer가 가격 협상을 시도하고, 셀러는 퍼소나에 따라 카운터 — A는 공격적 -10%, B는 따뜻하게 -4%, C는 가격 대신 배송 perk." |
+| 32 | post-negotiation winner 변동 강조 | "처음엔 가장 비쌌던 셀러가 협상 후 winner — re-rank의 위력입니다." |
+| 40 | Buy → 결제 모달 4단계 | "결제까지 풀 사이클." |
+| 56 | END | (끝) |
+
+#### 검증
+- [ ] 가격 strike-through가 한 번 이상 등장 (= 협상 성공 시각 증거)
+- [ ] post-negotiation winner가 initial winner와 다름 (Underdog 효과)
+- [ ] 결제까지 60초 안에 도달
+
+---
+
+### 🎥 Take 3 · 🇺🇸 영어 + 카테고리 점프 (45s) — Q&A footage
+
+심사위원 "다른 언어도?" 또는 "셔츠만 되나요?" 질문에 한 클립으로 동시 답변. 본 영상에 합치지 않아도 됨.
+
+#### 사전 준비
+- [ ] Take 1·2와 동일
+
+#### 타임라인 (45s)
+
+| t (s) | 액션 | 멘트 (영어 권장 — 동영상 톤 통일) |
+|---|---|---|
+| 0 | preset row 가리키기 | "Same agent, two more questions." |
+| 3 | **프리셋 #3 클릭** (`minimal black hoodie under $45 size M`) → Send | "Input switches to English." |
+| 8 | 영어 SSE 로그 — 협상 발화까지 영어 | "Flock detects language and switches all six to nine calls." |
+| 18 | hoodie 카테고리 카드 (셔츠 X) 가리키기 | "Catalog has five categories — agent jumps category instantly." |
+| 28 | Buy → 결제 모달 | "Same x402 path." |
+| 40 | END | (끝) |
+
+#### 검증
+- [ ] SSE 로그의 협상 발화가 영어 (한국어 섞임 X)
+- [ ] 카드의 카테고리가 hoodie/jacket/outerwear 류 (shirt 아님)
+- [ ] 결제까지 45초 안에 도달
+
+---
+
+### 권장 녹화 세션 진행 (총 ~60분)
+
+```
+00:00  환경 점검 (§0 pre-flight) + dry-run 1회
+00:15  Take 1 시도 #1 — 보통 NG (멘트 더듬, 타이밍)
+00:20  복기 + 5분 휴식
+00:25  Take 1 시도 #2 — 보통 OK
+00:35  Take 1 시도 #3 — 가장 좋은 거 본 영상으로
+00:45  Take 2 시도 (1~2회면 충분)
+00:55  Take 3 시도 (1회면 충분)
+01:00  편집 — Take 1 본편 + Take 2/3 footage 따로 보관
+```
+
+**컷 편집 팁**:
+- Take 1 첫 3초 dead air + 마지막 dead air 잘라내기 → 순 84초 컷
+- Lower-third로 핵심 키워드 자막 (Flock · ACP · x402 · AgentKit · Base Sepolia · ERC-8004) 깜빡 표시
+- best_route 단락 등장 부분에 **0.5초 zoom-in** 효과 — 이게 데모 임팩트의 정점
+
+---
+
+### 무대 발표 vs 녹화 영상 — 다른 점
+
+| 항목 | 무대 발표 | 녹화 영상 |
+|---|---|---|
+| 길이 | 90초 엄수 | 60~120초 (편집 자유) |
+| 폴백 | 멘트로 즉석 커버 | NG → 재녹화 |
+| BaseScan 클릭 | 심사위원에게 권유 | 본인이 클릭 후 다시 메인 탭 |
+| 멘트 톤 | 격앙된 self-promotion 톤 OK | 차분한 narration 톤 권장 |
+| 시선 | 심사위원 한 명씩 | 카메라 X — 화면 집중 |
+
+녹화 영상은 **편집권이 있으니 천천히 정확하게**, 무대는 **속도와 자신감**.
+
+---
+
 ## 부록 A. 관련 문서
 
 | 파일 | 용도 |
