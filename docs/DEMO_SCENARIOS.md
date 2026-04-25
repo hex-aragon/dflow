@@ -188,6 +188,50 @@ Use these after the 90-second pitch (`DEMO_SCRIPT.md`) when judges ask "show me 
 
 ---
 
+## Scenario H — Cross-Border Route Comparison ⭐⭐⭐ (90s)
+
+**What it shows**: 한국 사용자가 외국 상품 검색 시, **3 개 나라 셀러**(🇺🇸 Brooklyn Threads, 🇯🇵 Harajuku Atelier, 🇫🇷 Le Marais Boutique)가 동시에 응답하고, **Flock LLM이 가격 + 배송 + 통관세를 종합해 최적 루트 추천**.
+
+### Setup
+- 잔액 ≥ 0.05 USDC (faucet 한 번 필요할 수 있음)
+- WalletBadge에 EOA 모드 표시 확인
+
+### Run
+1. 첫 입력 — preset 첫 줄 클릭:
+   ```
+   파란 반팔 셔츠 50달러 이하 M 미국 일본 프랑스 다 비교해줘
+   ```
+2. **협상 로그 보면서**:
+   - sellers_found에 🇺🇸/🇯🇵/🇫🇷 국기와 함께 셀러 3종 등장
+   - 각자 LLM 한 줄 PR (퍼소나별)
+   - QUOTE 카드에 **국기 + landed cost** 자동 표시:
+     ```
+     🇺🇸 Brooklyn Threads · ships 5d · size M
+     0.005023 USDC
+     🌍 Landed to KR: 0.006225 USDC · ship 0.000800 · customs 0.000402
+     ```
+   - 각 카드의 landed cost가 **다름** — 통관율(US 8% / JP 5% / FR 10%) + 배송비($8/$5/$12) 차이.
+3. 협상 라운드 진행 (3 셀러 모두 LLM 협상 메시지).
+4. **🌐 best_route 이벤트** 등장 — Flock이 종합 분석한 한 단락 추천:
+   ```
+   [Flock/route] 🌐 picked: Harajuku Atelier (JP)
+       💡 일본 셀러가 통관세 5%·배송 3일로 가장 빠르고 종합 비용도 최저입니다.
+       🇺🇸 Brooklyn Threads: 0.006225 USDC (5d)
+       🇯🇵 Harajuku Atelier:  0.005430 USDC (3d)  ← winner
+       🇫🇷 Le Marais Boutique: 0.007891 USDC (7d)
+   ```
+5. 추천된 셀러 카드 Buy → x402 → BaseScan tx.
+
+### 말할 포인트
+- "사용자는 **'파란 셔츠'라고만 입력**했는데 — 에이전트가 알아서 미국·일본·프랑스 셀러를 동시 검색하고, 통관·배송 다 계산해서 **최적 루트를 한 단락으로 요약**했습니다."
+- "이게 진짜 **AI 쇼핑 에이전트의 가치** — 사용자가 직접 다국적 비교 사이트 3개 열어서 통관세 계산기 돌릴 일이 없어집니다."
+- "결제도 onchain USDC 한 번에 끝 — 카드 국경, 환전 수수료, PG 수수료 전부 0."
+
+### Fallback
+- 일부 셀러 응답 늦으면 — "프랑스 셀러는 시차로 응답 늦네요" 농담 후 그대로 진행. 2개 셀러로도 best_route 동작.
+
+---
+
 ## Combo: 90초 풀 데모 (3 시나리오 응축 버전)
 
 시간이 정말 빠듯하면 이 흐름:

@@ -12,17 +12,19 @@ User  ─▶ "minimal office shirt under $40, size M"  ─▶ Buyer Agent
                                                         ▼  ACP-envelope over HTTP (cluster:commerce)
                               ┌────────────┬──────────┴──────────┬────────────┐
                               ▼            ▼                     ▼            ▼
-                           Seller A     Seller B              Seller C   (parallel RFQ)
+                       🇺🇸 Brooklyn    🇯🇵 Harajuku           🇫🇷 Le Marais  (parallel RFQ)
                           aggressive    warm                  luxury
+                          duty 8%       duty 5%               duty 10%
                               │            │                     │
-                              └──── QUOTE ◀──────────────────────┘
-                                          │
+                              └──── QUOTE ◀──────────────────────┘  + landed cost
+                                          │                          (item + ship + customs)
                                           ▼  Flock.io qwen3 ③ "Why this match" (per quote)
                                           ▼  scoring.ts (initial rank)
                                           ▼  Flock.io qwen3 ④ Buyer haggle message (per seller)
                                           ▼  ACP NEGOTIATE → seller /api/negotiate
                                           ▼  Flock.io qwen3 ⑤ Seller counter offer (persona-aware)
                                           ▼  scoring.ts (post-negotiation re-rank)
+                                          ▼  Flock.io qwen3 ⑥ 🌐 Best cross-border route pick
                                           │
                                      [ user picks Buy ]
                                           │
@@ -31,7 +33,7 @@ User  ─▶ "minimal office shirt under $40, size M"  ─▶ Buyer Agent
                                           ▼  AgentKit/ViemWalletProvider — USDC transfer (Base Sepolia)
                                           ▼  receipt → seller verifies tx → Shopify cascade
                                           ▼  ERC-8004 ReputationRegistry.recordInteraction(seller, amt, txHash)
-                                          ▼  Flock.io qwen3 ⑥ Style brief (3 bullet outfit ideas)
+                                          ▼  Flock.io qwen3 ⑦ Style brief (3 bullet outfit ideas)
                                           ▼  BaseScan tx + reputation badge update
 ```
 
@@ -54,7 +56,7 @@ Open http://localhost:3000 and type `"미니멀 오피스 셔츠 40달러 이하
 
 | Layer | Choice | Used where |
 |---|---|---|
-| LLM | **Flock.io** `qwen3-30b-a3b-instruct-2507` | intent parse · seller PR · match explanation · **buyer haggle msg** · **seller counter offer** · post-purchase style brief — 6~9 calls / order |
+| LLM | **Flock.io** `qwen3-30b-a3b-instruct-2507` | intent parse · seller PR · match explanation · **buyer haggle msg** · **seller counter offer** · 🌐 **best cross-border route** · post-purchase style brief — 7~10 calls / order |
 | Wallet | **Coinbase AgentKit** `ViemWalletProvider` | Every USDC transfer goes through `agentkit.sendTransaction` (visible at `GET /api/wallet → provider`) |
 | Faucet | **Coinbase CDP** `cdp.evm.requestFaucet` | One-click 🚰 button on the wallet badge — 1 USDC / claim, 10 / 24h |
 | A2A | **Virtuals ACP**-compatible envelope over HTTP (`x-acp-message-id`, `sender`, `receiver`, `type`, `conversation-id`) | Every buyer↔seller message is ACP-labelled; swap to ACP sandbox is 1-line |

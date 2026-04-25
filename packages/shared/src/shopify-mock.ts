@@ -6,6 +6,7 @@
 
 import { EventEmitter } from "node:events";
 import { nanoid } from "nanoid";
+import { createShopifyOrder, isShopifyConfigured } from "./shopify-admin";
 
 export interface ShopifyOrderInput {
   sku: string;
@@ -25,6 +26,9 @@ export interface ShopifyOrder extends ShopifyOrderInput {
   ems_tracking: string;
   created_at: string;
   buyer_email_mask: string;
+  /** Set when the order was actually written to a real Shopify store. */
+  order_admin_url?: string;
+  source: "shopify" | "mock";
 }
 
 class ShopifyEventBus extends EventEmitter {}
@@ -66,14 +70,46 @@ export function listRecentOrders(limit = 20): ShopifyOrder[] {
  */
 export async function createOrderAfterPayment(input: ShopifyOrderInput): Promise<ShopifyOrder> {
   globalThis.__shopify_order_counter__! += 1;
+
+  // Try the real Shopify Admin API first; degrade to a synthetic order if the
+  // call fails (or env vars are missing). Either way we keep the SSE cascade
+  // intact so the UI stays consistent.
+  let realOrderId: string | undefined;
+  let realOrderNumber: number | undefined;
+  let realAdminUrl: string | undefined;
+  let realEmailSent = false;
+  let usedRealApi = false;
+  if (isShopifyConfigured()) {
+    try {
+      const real = await createShopifyOrder({
+        title: input.title,
+        sku: input.sku,
+        size: input.size,
+        price_usdc: input.price_usdc,
+        tx_hash: input.tx_hash,
+        explorer_url: input.explorer_url,
+        buyer_wallet: input.buyer_wallet,
+      });
+      realOrderId = `shopify_${real.order_id}`;
+      realOrderNumber = real.order_number;
+      realAdminUrl = real.order_admin_url;
+      realEmailSent = real.email_sent;
+      usedRealApi = true;
+    } catch (err) {
+      console.warn("[shopify] real API failed, falling back to mock:", (err as Error).message);
+    }
+  }
+
   const order: ShopifyOrder = {
     ...input,
-    order_id: `ord_${nanoid(8)}`,
-    order_number: globalThis.__shopify_order_counter__!,
+    order_id: realOrderId ?? `ord_${nanoid(8)}`,
+    order_number: realOrderNumber ?? globalThis.__shopify_order_counter__!,
     status: "Processing",
     ems_tracking: koreaPostTracking(),
     created_at: new Date().toISOString(),
     buyer_email_mask: `${input.buyer_wallet.slice(0, 6)}…@wallet.base`,
+    order_admin_url: realAdminUrl,
+    source: usedRealApi ? "shopify" : "mock",
   };
 
   globalThis.__shopify_order_log__!.push(order);
@@ -87,6 +123,7 @@ export async function createOrderAfterPayment(input: ShopifyOrderInput): Promise
         to: order.buyer_email_mask,
         subject: `Order #${order.order_number} confirmed · StyleAgent × DDM`,
         at: new Date().toISOString(),
+        real: usedRealApi && realEmailSent,
       }),
     800,
   );

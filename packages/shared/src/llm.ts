@@ -398,6 +398,69 @@ Max 1 sentence (<= 90 chars). Mention years of experience or specialty. No quote
     : `${args.sellerName} — 8 years on the floor, fast quotes, fair prices.`;
 }
 
+// ---- 6. Cross-border best-route recommendation ------------------------------
+export interface RouteCandidate {
+  seller_name: string;
+  origin_country: string;
+  origin_country_flag: string;
+  price_usdc: number;
+  shipping_fee_usdc: number;
+  customs_fee_usdc: number;
+  total_landed_cost_usdc: number;
+  ship_days: number;
+}
+export async function generateBestRouteRecommendation(args: {
+  intent: { language: "ko" | "en"; style_tags: string[] };
+  candidates: RouteCandidate[];
+}): Promise<{
+  picked_seller_name: string;
+  reason: string;
+} | null> {
+  if (args.candidates.length === 0) return null;
+  const sys = `You're an AI shopping concierge. Three sellers in different countries
+quoted on the same shopper request. Compare them on
+(1) total landed cost (item + shipping + customs),
+(2) shipping speed,
+(3) any soft factors (style fit) you can infer.
+${langGuide(args.intent.language)}
+Return ONLY this JSON:
+{ "picked_seller_name": "<exact seller name>",
+  "reason": "<one paragraph (≤2 sentences) explaining why this is the best route>" }`;
+  const user = JSON.stringify(
+    {
+      shopper_style: args.intent.style_tags,
+      candidates: args.candidates.map((c) => ({
+        seller: c.seller_name,
+        country: c.origin_country,
+        flag: c.origin_country_flag,
+        item_price_usdc: c.price_usdc,
+        shipping_usdc: c.shipping_fee_usdc,
+        customs_usdc: c.customs_fee_usdc,
+        landed_cost_usdc: c.total_landed_cost_usdc,
+        ship_days: c.ship_days,
+      })),
+    },
+    null,
+    0,
+  );
+  const out = await callFlockJson<{ picked_seller_name: string; reason: string }>(sys, user, {
+    maxTokens: 280,
+    temperature: 0.4,
+  });
+  if (out?.picked_seller_name && out.reason) return out;
+  // Deterministic fallback: cheapest landed cost wins.
+  const cheapest = [...args.candidates].sort(
+    (a, b) => a.total_landed_cost_usdc - b.total_landed_cost_usdc,
+  )[0];
+  return {
+    picked_seller_name: cheapest.seller_name,
+    reason:
+      args.intent.language === "ko"
+        ? `${cheapest.origin_country_flag} ${cheapest.seller_name}이 통관·배송 포함 가장 낮은 ${cheapest.total_landed_cost_usdc.toFixed(6)} USDC. 배송 ${cheapest.ship_days}일.`
+        : `${cheapest.origin_country_flag} ${cheapest.seller_name} has the lowest landed cost (${cheapest.total_landed_cost_usdc.toFixed(6)} USDC inc. customs+shipping), arriving in ${cheapest.ship_days} days.`,
+  };
+}
+
 // ---- 5. Post-purchase style brief -------------------------------------------
 export async function generateStyleBrief(args: {
   productTitle: string;

@@ -87,7 +87,8 @@ export default function Home() {
             `[ACP/${data.adapter}] discovered ${data.count} seller agents on cluster:commerce`,
           );
           (data.sellers ?? []).forEach((s: any) => {
-            pushLog("sellers", `  · ${s.agent_id}  ${s.name} [${s.persona}]`);
+            const flag = s.flag ? `${s.flag} ` : "";
+            pushLog("sellers", `  · ${flag}${s.agent_id}  ${s.name} [${s.persona}]`);
             if (s.pitch) pushLog("sellers", `    💬 ${s.pitch}`);
           });
           break;
@@ -118,11 +119,33 @@ export default function Home() {
             pushLog("muted", `    💬 "${data.text}"`);
             if (typeof data.final_price_usdc === "number") {
               setQuotes((cur) =>
-                cur.map((q) =>
-                  q.quote_id === data.quote_id
-                    ? { ...q, price_usdc: data.final_price_usdc, negotiated_from: data.original_price_usdc }
-                    : q,
-                ),
+                cur.map((q) => {
+                  if (q.quote_id !== data.quote_id) return q;
+                  // Recompute landed cost when price changes — customs scales with price.
+                  let customs = q.customs_fee_usdc;
+                  let landed = q.total_landed_cost_usdc;
+                  if (
+                    typeof q.customs_fee_usdc === "number" &&
+                    typeof q.shipping_fee_usdc === "number" &&
+                    q.price_usdc > 0
+                  ) {
+                    const rate = q.customs_fee_usdc / q.price_usdc;
+                    customs =
+                      Math.round(data.final_price_usdc * rate * 1_000_000) / 1_000_000;
+                    landed =
+                      Math.round(
+                        (data.final_price_usdc + q.shipping_fee_usdc + customs) *
+                          1_000_000,
+                      ) / 1_000_000;
+                  }
+                  return {
+                    ...q,
+                    price_usdc: data.final_price_usdc,
+                    negotiated_from: data.original_price_usdc,
+                    customs_fee_usdc: customs,
+                    total_landed_cost_usdc: landed,
+                  };
+                }),
               );
             }
           } else {
@@ -156,6 +179,11 @@ export default function Home() {
               seller_name: q.seller_name,
               seller_wallet: q.seller_wallet,
               seller_note: q.seller_note,
+              origin_country: q.origin_country,
+              origin_country_flag: q.origin_country_flag,
+              customs_fee_usdc: q.customs_fee_usdc,
+              shipping_fee_usdc: q.shipping_fee_usdc,
+              total_landed_cost_usdc: q.total_landed_cost_usdc,
             },
           ]);
           break;
@@ -166,6 +194,17 @@ export default function Home() {
             `[NO_MATCH] ← ${data.seller_agent_id}  reason="${data.reason}" (${data.latency_ms}ms)`,
           );
           break;
+        case "best_route": {
+          pushLog("success", `[Flock/route] 🌐 picked: ${data.picked_seller_name}`);
+          pushLog("muted", `    💡 ${data.reason}`);
+          (data.candidates ?? []).forEach((c: any) =>
+            pushLog(
+              "muted",
+              `    ${c.flag ?? "🌐"} ${c.seller_name}: item ${c.price_usdc?.toFixed(6)} + ship ${c.shipping_fee_usdc?.toFixed(6)} + customs ${c.customs_fee_usdc?.toFixed(6)} = ${c.total_landed_cost_usdc?.toFixed(6)} USDC (${c.ship_days}d)`,
+            ),
+          );
+          break;
+        }
         case "scoring_done": {
           const ranked = data.ranked as Array<{ quote_id: string; score: number }>;
           const roundTag = data.round === "post_negotiation" ? "post-negotiation" : "initial";
@@ -261,11 +300,15 @@ export default function Home() {
           );
           setPaymentTrace((t) => ({ ...t, payment_confirmed: data }));
           break;
-        case "order_created":
+        case "order_created": {
+          const tag = data.source === "shopify" ? "shopify·LIVE" : "shopify·mock";
           pushLog(
             "success",
-            `[shopify] order #${data.order_number} created  EMS=${data.ems_tracking}  ETA=${data.estimated_delivery_days}d`,
+            `[${tag}] order #${data.order_number} created  EMS=${data.ems_tracking}  ETA=${data.estimated_delivery_days}d`,
           );
+          if (data.order_admin_url) {
+            pushLog("muted", `    🔗 admin: ${data.order_admin_url}`);
+          }
           setPaymentTrace((t) => ({ ...t, order_created: data }));
           setConfirmedIds((cur) => {
             const next = new Set(cur);
@@ -273,6 +316,7 @@ export default function Home() {
             return next;
           });
           break;
+        }
         case "reputation_recording":
           pushLog("rfq", `[ERC-8004] recording interaction with ${data.seller_agent_wallet}…`);
           break;

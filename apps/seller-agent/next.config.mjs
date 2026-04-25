@@ -6,7 +6,10 @@ const nextConfig = {
     instrumentationHook: true,
   },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "picsum.photos" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "placehold.co" },
+      { protocol: "https", hostname: "picsum.photos" },
+    ],
   },
   webpack: (config, { isServer }) => {
     if (isServer) {

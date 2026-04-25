@@ -101,6 +101,8 @@ export async function POST(req: NextRequest) {
     ems_tracking: shopOrder.ems_tracking,
     estimated_delivery_days: 5,
     confirmation_email_preview_url: `/api/order/${shopOrder.order_id}/email`,
+    order_admin_url: shopOrder.order_admin_url,
+    source: shopOrder.source,
   };
 
   return NextResponse.json(

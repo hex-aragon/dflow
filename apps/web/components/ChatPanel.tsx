@@ -9,6 +9,10 @@ export interface ChatMessage {
 }
 
 const PRESETS = [
+  // 🌍 Cross-border global search (highlights US/JP/FR sellers + landed cost)
+  "파란 반팔 셔츠 50달러 이하 M 미국 일본 프랑스 다 비교해줘",
+  "minimal black tee under $45 size M — best global route",
+  "summer linen dress under 90 usdc — compare US/JP/FR shipping",
   // 한국어
   "미니멀 오피스 셔츠 40달러 이하 M 사이즈",
   "여름 린넨 셔츠 베이지 60달러 이하",

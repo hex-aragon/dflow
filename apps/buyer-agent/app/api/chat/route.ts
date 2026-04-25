@@ -16,6 +16,7 @@ import {
   generateNegotiationOpening,
   generateMatchExplanation,
   generateSellerPitch,
+  generateBestRouteRecommendation,
   newAcpEnvelope,
   acpHeaders,
   type QuoteResponse,
@@ -146,6 +147,8 @@ export async function POST(req: NextRequest) {
           agent_id: s.agent_id,
           name: s.name,
           wallet: s.wallet,
+          country: s.country,
+          flag: s.flag,
           persona: SELLER_PERSONA[s.agent_id] ?? "warm",
           pitch: pitches[i] ?? null,
         })),
@@ -324,6 +327,23 @@ export async function POST(req: NextRequest) {
           const before = targetQuote.price_usdc;
           targetQuote.price_usdc = counter.final_price_usdc;
           (targetQuote as Quote & { negotiated_from?: number }).negotiated_from = before;
+          // Customs duty is ad valorem — scale it with the negotiated price so
+          // the landed-cost comparison and the LLM route picker see consistent numbers.
+          if (
+            typeof targetQuote.customs_fee_usdc === "number" &&
+            before > 0 &&
+            typeof targetQuote.shipping_fee_usdc === "number"
+          ) {
+            const customsRate = targetQuote.customs_fee_usdc / before;
+            const newCustoms =
+              Math.round(counter.final_price_usdc * customsRate * 1_000_000) / 1_000_000;
+            targetQuote.customs_fee_usdc = newCustoms;
+            targetQuote.total_landed_cost_usdc =
+              Math.round(
+                (counter.final_price_usdc + targetQuote.shipping_fee_usdc + newCustoms) *
+                  1_000_000,
+              ) / 1_000_000;
+          }
           saveQuote(targetQuote, seller.endpoint, seller.wallet);
         }
         negotiationOutcomes.push({
@@ -344,6 +364,44 @@ export async function POST(req: NextRequest) {
         })),
       });
 
+      // 5.5 — Best cross-border route recommendation (LLM)
+      send("status", { step: "computing_best_route" });
+      const bestRoute = await generateBestRouteRecommendation({
+        intent: { language: intent.language, style_tags: intent.style_tags },
+        candidates: quotes
+          .filter((q) => typeof q.total_landed_cost_usdc === "number")
+          .map((q) => ({
+            seller_name: q.seller_name,
+            origin_country: q.origin_country ?? "??",
+            origin_country_flag: q.origin_country_flag ?? "🌐",
+            price_usdc: q.price_usdc,
+            shipping_fee_usdc: q.shipping_fee_usdc ?? 0,
+            customs_fee_usdc: q.customs_fee_usdc ?? 0,
+            total_landed_cost_usdc: q.total_landed_cost_usdc ?? q.price_usdc,
+            ship_days: q.ship_days,
+          })),
+      }).catch(() => null);
+      if (bestRoute) {
+        const pickedQuote =
+          quotes.find((q) => q.seller_name === bestRoute.picked_seller_name) ??
+          quotes[0];
+        send("best_route", {
+          picked_seller_name: bestRoute.picked_seller_name,
+          picked_quote_id: pickedQuote?.quote_id,
+          reason: bestRoute.reason,
+          candidates: quotes.map((q) => ({
+            seller_name: q.seller_name,
+            country: q.origin_country,
+            flag: q.origin_country_flag,
+            price_usdc: q.price_usdc,
+            shipping_fee_usdc: q.shipping_fee_usdc,
+            customs_fee_usdc: q.customs_fee_usdc,
+            total_landed_cost_usdc: q.total_landed_cost_usdc,
+            ship_days: q.ship_days,
+          })),
+        });
+      }
+
       // 6 — final snapshot with everything the UI needs
       send("final", {
         ok: true,
@@ -356,6 +414,7 @@ export async function POST(req: NextRequest) {
           breakdown: r.breakdown,
         })),
         negotiation: negotiationOutcomes,
+        best_route: bestRoute,
       });
       close();
     } catch (err) {

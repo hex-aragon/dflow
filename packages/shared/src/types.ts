@@ -48,6 +48,13 @@ export const QuoteSchema = z.object({
   size: z.string(),
   valid_until: z.string(),
   seller_note: z.string().optional(),
+  // Cross-border landed-cost fields (added for global route comparison)
+  origin_country: z.string().optional(),     // ISO-3166-1 alpha-2 (US, JP, FR, KR…)
+  origin_country_flag: z.string().optional(),// 🇺🇸 🇯🇵 🇫🇷 🇰🇷 …
+  ship_to_country: z.string().optional(),    // default "KR"
+  customs_fee_usdc: z.number().nonnegative().optional(),
+  shipping_fee_usdc: z.number().nonnegative().optional(),
+  total_landed_cost_usdc: z.number().nonnegative().optional(),
 });
 export type Quote = z.infer<typeof QuoteSchema>;
 
@@ -88,6 +95,10 @@ export const OrderReceiptSchema = z.object({
   ems_tracking: z.string(),
   estimated_delivery_days: z.number().int().nonnegative(),
   confirmation_email_preview_url: z.string().optional(),
+  // Set when the order was actually written to a real Shopify store via the
+  // Admin API; `source` lets the UI label the badge ("Shopify" vs "Mock").
+  order_admin_url: z.string().url().optional(),
+  source: z.enum(["shopify", "mock"]).optional(),
 });
 export type OrderReceipt = z.infer<typeof OrderReceiptSchema>;
 

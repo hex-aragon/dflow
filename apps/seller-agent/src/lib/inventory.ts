@@ -12,6 +12,13 @@ export interface SellerProfile {
   persona: SellerPersona;
   /** Floor discount (bp) the seller will refuse to go below in negotiation. */
   negotiation_floor_bp: number;
+  /** ISO-3166-1 alpha-2. */
+  origin_country: string;
+  origin_country_flag: string;
+  /** Customs/import duty rate when shipping to KR, in basis points (e.g. 800 = 8%). */
+  customs_rate_bp: number;
+  /** Flat shipping fee (USDC) to KR — already scaled with PRICE_USDC_SCALE. */
+  shipping_fee_usdc: number;
 }
 
 /**
@@ -21,33 +28,45 @@ export interface SellerProfile {
 export const SELLER_PROFILES: Record<string, SellerProfile> = {
   "seller-ddm-a": {
     seller_id: "seller-ddm-a",
-    name: "DDM Vendor A (Migliore)",
+    name: "Brooklyn Threads (US)",
     wallet: process.env.SELLER_AGENT_WALLET_ADDRESS ?? "0x1234567890123456789012345678901234567890",
     discount_bp: 0,
-    base_ship_days: 3,
+    base_ship_days: 5, // overseas shipping
     hash_salt: "alpha",
     persona: "aggressive",
-    negotiation_floor_bp: 1000, // willing to go up to 10% off
+    negotiation_floor_bp: 1000,
+    origin_country: "US",
+    origin_country_flag: "🇺🇸",
+    customs_rate_bp: 800, // 8% duty US → KR
+    shipping_fee_usdc: 0.0008, // ~$8 retail, scaled
   },
   "seller-ddm-b": {
     seller_id: "seller-ddm-b",
-    name: "DDM Vendor B (APM Luxe)",
+    name: "Harajuku Atelier (JP)",
     wallet: process.env.SELLER_AGENT_WALLET_ADDRESS_B ?? "0x2345678901234567890123456789012345678901",
-    discount_bp: 500, // -5%
-    base_ship_days: 4,
+    discount_bp: 500,
+    base_ship_days: 3,
     hash_salt: "bravo",
     persona: "warm",
-    negotiation_floor_bp: 500, // gentle haggler, max 5% extra
+    negotiation_floor_bp: 500,
+    origin_country: "JP",
+    origin_country_flag: "🇯🇵",
+    customs_rate_bp: 500, // 5% duty JP → KR (FTA-favoured)
+    shipping_fee_usdc: 0.0005, // ~$5 retail, scaled
   },
   "seller-ddm-c": {
     seller_id: "seller-ddm-c",
-    name: "DDM Vendor C (Doota)",
+    name: "Le Marais Boutique (FR)",
     wallet: process.env.SELLER_AGENT_WALLET_ADDRESS_C ?? "0x3456789012345678901234567890123456789012",
-    discount_bp: 800, // -8% but smaller catalogue
-    base_ship_days: 5,
+    discount_bp: 800,
+    base_ship_days: 7,
     hash_salt: "charlie",
     persona: "luxury",
-    negotiation_floor_bp: 200, // protects margin, throws perks instead
+    negotiation_floor_bp: 200,
+    origin_country: "FR",
+    origin_country_flag: "🇫🇷",
+    customs_rate_bp: 1000, // 10% duty FR → KR
+    shipping_fee_usdc: 0.0012, // ~$12 retail, scaled
   },
 };
 
@@ -150,6 +169,14 @@ export function quoteFromProduct(opts: {
   if (profile.discount_bp > 0) noteParts.push(`-${profile.discount_bp / 100}% seller discount`);
   if (stockDiscountBp > 0) noteParts.push(`-${(stockDiscountBp / 100).toFixed(1)}% stock bonus`);
 
+  // Cross-border landed-cost breakdown (scaled with PRICE_USDC_SCALE).
+  const customs_fee_usdc =
+    Math.round(price * (profile.customs_rate_bp / 10000) * 1_000_000) / 1_000_000;
+  const shipping_fee_usdc = profile.shipping_fee_usdc;
+  const total_landed_cost_usdc =
+    Math.round((price + customs_fee_usdc + shipping_fee_usdc) * 1_000_000) /
+    1_000_000;
+
   return {
     quote_id: `q_${nanoid(8)}`,
     rfq_id,
@@ -165,5 +192,11 @@ export function quoteFromProduct(opts: {
     size,
     valid_until: new Date(Date.now() + 5 * 60_000).toISOString(),
     seller_note: noteParts.join(" · ") || undefined,
+    origin_country: profile.origin_country,
+    origin_country_flag: profile.origin_country_flag,
+    ship_to_country: "KR",
+    customs_fee_usdc,
+    shipping_fee_usdc,
+    total_landed_cost_usdc,
   };
 }

@@ -23,6 +23,8 @@ export interface PaymentTrace {
     order_number: number;
     ems_tracking: string;
     estimated_delivery_days: number;
+    order_admin_url?: string;
+    source?: "shopify" | "mock";
   };
   error?: string;
 }
@@ -117,6 +119,23 @@ export function PaymentModal({
               trace.order_created ? (
                 <span>
                   Order #{trace.order_created.order_number} · EMS {trace.order_created.ems_tracking} · ETA {trace.order_created.estimated_delivery_days}d
+                  {trace.order_created.source && (
+                    <span
+                      style={{
+                        marginLeft: 8,
+                        fontSize: 10,
+                        padding: "1px 6px",
+                        borderRadius: 999,
+                        fontWeight: 700,
+                        letterSpacing: 0.4,
+                        background:
+                          trace.order_created.source === "shopify" ? "#95BF47" : "#e5e7eb",
+                        color: trace.order_created.source === "shopify" ? "white" : "#6b7280",
+                      }}
+                    >
+                      {trace.order_created.source === "shopify" ? "SHOPIFY LIVE" : "MOCK"}
+                    </span>
+                  )}
                 </span>
               ) : tx ? (
                 "Retrying POST /api/order with x-payment-tx header…"
@@ -148,6 +167,25 @@ export function PaymentModal({
             >
               View confirmation email
             </button>
+          )}
+          {trace.order_created?.order_admin_url && (
+            <a
+              href={trace.order_created.order_admin_url}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                background: "#95BF47",
+                color: "white",
+                border: "1px solid #7CA838",
+                borderRadius: 8,
+                padding: "10px 14px",
+                fontWeight: 700,
+                fontSize: 13,
+                textDecoration: "none",
+              }}
+            >
+              📦 View in Shopify admin →
+            </a>
           )}
           {basescan ? (
             <a className="basescan" href={basescan} target="_blank" rel="noreferrer">

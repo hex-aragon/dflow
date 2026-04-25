@@ -19,6 +19,11 @@ export interface QuoteVM {
   isBest?: boolean;
   negotiated_from?: number;
   match_reason?: string;
+  origin_country?: string;
+  origin_country_flag?: string;
+  customs_fee_usdc?: number;
+  shipping_fee_usdc?: number;
+  total_landed_cost_usdc?: number;
 }
 
 interface ReputationVM {
@@ -79,6 +84,7 @@ export function QuoteCard({
       <div className="meta">
         <div className="title">{q.title}</div>
         <div className="seller">
+          {q.origin_country_flag ? `${q.origin_country_flag} ` : ""}
           {q.seller_name} · ships {q.ship_days}d · size {q.size}
         </div>
         <div className="price-row">
@@ -99,6 +105,28 @@ export function QuoteCard({
         {q.match_reason && (
           <div className="match-reason" style={{ fontSize: 11, opacity: 0.75, marginTop: 4 }}>
             ✨ {q.match_reason}
+          </div>
+        )}
+        {typeof q.total_landed_cost_usdc === "number" && (
+          <div
+            className="landed-cost"
+            style={{
+              fontSize: 11,
+              opacity: 0.85,
+              marginTop: 4,
+              padding: "3px 6px",
+              background: "rgba(0,0,0,0.04)",
+              borderRadius: 4,
+            }}
+            title="Item + shipping + customs duty to KR"
+          >
+            🌍 Landed to KR: <strong>{fmtPrice(q.total_landed_cost_usdc)} USDC</strong>
+            {typeof q.shipping_fee_usdc === "number" && (
+              <span style={{ opacity: 0.7 }}> · ship {fmtPrice(q.shipping_fee_usdc)}</span>
+            )}
+            {typeof q.customs_fee_usdc === "number" && (
+              <span style={{ opacity: 0.7 }}> · customs {fmtPrice(q.customs_fee_usdc)}</span>
+            )}
           </div>
         )}
         {rep && (
