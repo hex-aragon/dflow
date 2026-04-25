@@ -131,8 +131,8 @@ html, body { margin:0; padding:0; background:#111; color:var(--ink); font-family
   </p>
   <div class="foot"><span>1 / 10</span><span>StyleAgent · DFlow</span></div>
 
-  <aside class="notes-en" hidden>StyleAgent — an on-chain AI shopper. Type one sentence. Three seller agents bid in parallel. The agent pays with USDC on Base. A demo Shopify order is created on a dev store. All in under thirty seconds. Let me show you why that matters.</aside>
-  <aside class="notes-ko" hidden>StyleAgent — 자체 지갑을 가진 온체인 AI 쇼퍼입니다. 한 문장만 입력하면, 셀러 에이전트 셋이 병렬로 견적을 제시하고, 우리 에이전트가 Base 위에서 USDC로 결제하고, 실제 Shopify 주문이 발송됩니다. 30초 안에. 왜 이게 중요한지 보여드리겠습니다.</aside>
+  <aside class="notes-en" hidden>Hi. We are DFlow. This is StyleAgent. AI shopper with its own wallet. Buys clothes on Base.</aside>
+  <aside class="notes-ko" hidden>안녕하세요, DFlow입니다. 이건 StyleAgent. 자체 지갑을 가진 AI 쇼퍼. Base에서 옷을 사줍니다.</aside>
 </section>
 
 <!-- Slide 2 · Problem -->
@@ -149,8 +149,8 @@ html, body { margin:0; padding:0; background:#111; color:var(--ink); font-family
   </p>
   <div class="foot"><span>2 / 10</span><span>StyleAgent</span></div>
 
-  <aside class="notes-en" hidden>Dongdaemun in Seoul is one of the largest wholesale fashion hubs in Asia. Tens of thousands of items, styles changing fast every week. Yet a buyer in LA, Tokyo, or Paris can barely access any of it. Three walls block them. Language — every listing is in Korean. Payment — credit cards charge fees and block many cross-border charges. Curation — too many items, no good algorithm. Today's solution is a buyer staying up at midnight with Safari, Papago, and PayPal. We replace all three walls with one agent.</aside>
-  <aside class="notes-ko" hidden>동대문은 아시아에서 손꼽히는 글로벌 패션 도매 허브입니다. 수만 개 상품, 매주 트렌드가 빠르게 바뀝니다. 그런데 LA·도쿄·파리의 구매자는 거의 접근하지 못해요. 벽이 셋입니다. 언어 — 상품 설명이 전부 한국어. 결제 — 카드 수수료에 국경 차단까지. 큐레이션 — 상품은 너무 많고 좋은 알고리즘은 없죠. 지금까지의 해법은 새벽에 Safari + Papago + PayPal로 밤새는 거였습니다. 우리는 그 셋을 에이전트 하나로 대체합니다.</aside>
+  <aside class="notes-en" hidden>Korea has Dongdaemun. Big fashion market. But people abroad cannot buy. Three walls. Korean only. Cards blocked. Too many items. One agent fixes all three.</aside>
+  <aside class="notes-ko" hidden>한국에 동대문이 있어요. 큰 패션 시장. 그런데 외국인은 못 사요. 벽 세 개. 한국어만. 카드 막힘. 상품 너무 많음. 에이전트 하나로 셋 다 해결합니다.</aside>
 </section>
 
 <!-- Slide 3 · Solution overview -->
@@ -179,8 +179,8 @@ html, body { margin:0; padding:0; background:#111; color:var(--ink); font-family
   </p>
   <div class="foot"><span>3 / 10</span><span>StyleAgent</span></div>
 
-  <aside class="notes-en" hidden>Here's the full path. The user types a single sentence — Korean or English. Flock parses it into a typed Intent. The buyer agent broadcasts an RFQ to three seller agents over an ACP-compatible envelope. They quote in parallel. The agent re-ranks, negotiates with each seller, and re-ranks again. The user clicks Buy. The seller responds HTTP four-oh-two. The buyer signs a USDC transfer through Coinbase AgentKit on Base Sepolia. Block confirms. The seller's Shopify dev store creates a draft order. Total time — about six seconds.</aside>
-  <aside class="notes-ko" hidden>전체 흐름입니다. 사용자는 한국어든 영어든 한 문장만 입력. Flock이 이걸 typed Intent로 파싱합니다. Buyer agent가 ACP 호환 envelope으로 셀러 셋에게 RFQ를 동시에 뿌리고, 셋이 병렬로 견적을 보냅니다. 에이전트가 점수를 매기고, 셀러마다 협상을 걸고, 다시 점수를 매깁니다. 사용자가 Buy 클릭. 셀러는 HTTP 402로 응답. Buyer는 Coinbase AgentKit으로 Base Sepolia에서 USDC 트랜스퍼에 서명. 블록 확정. 셀러의 Shopify 데모 스토어에 draft order가 생성됩니다. 총 6초.</aside>
+  <aside class="notes-en" hidden>Type one sentence. Agent finds three sellers. They send prices. Agent talks to each. Picks the best. You click Buy. Pay USDC on Base. A demo Shopify order shows up. Six seconds.</aside>
+  <aside class="notes-ko" hidden>한 문장 입력. 에이전트가 셀러 셋을 찾아요. 견적이 와요. 에이전트가 셋과 협상. 베스트 하나 고름. Buy 클릭. Base에서 USDC 결제. Shopify 데모 주문이 생깁니다. 6초.</aside>
 </section>
 
 <!-- Slide 4 · Architecture -->
@@ -206,8 +206,8 @@ html, body { margin:0; padding:0; background:#111; color:var(--ink); font-family
   </p>
   <div class="foot"><span>4 / 10</span><span>StyleAgent</span></div>
 
-  <aside class="notes-en" hidden>Three Next.js processes. The web app on port three thousand — the dashboard a judge sees. The buyer agent on three thousand one — runs intent parsing, scoring, x402 settlement, and the AgentKit wallet. The seller agent on three thousand eleven — quotes, negotiates, gates orders behind x402, and emits the Shopify cascade. They share a single shared package — Zod schemas, the LLM client, the wallet abstraction, x402 helpers, ACP envelope, the reputation client, and the Shopify integration. Every edge is a protocol message — never an unstructured fetch.</aside>
-  <aside class="notes-ko" hidden>Next.js 프로세스 셋입니다. 포트 3000 — 심사위원이 보는 대시보드. 포트 3001 — buyer 에이전트, intent parsing부터 점수·x402 결제·AgentKit 지갑까지. 포트 3011 — seller 에이전트, 견적·협상·x402 게이트·Shopify 폭포수. 공통 shared 패키지 하나가 Zod 스키마, LLM 클라이언트, 지갑 추상, x402 헬퍼, ACP envelope, reputation 클라이언트, Shopify 통합을 다 담고 있어요. 모든 엣지가 프로토콜 메시지 — 비정형 fetch는 어디에도 없습니다.</aside>
+  <aside class="notes-en" hidden>Three servers. Left — chat. Center — quotes and message log. Right — seller's Shopify. Every message is checked.</aside>
+  <aside class="notes-ko" hidden>서버 셋. 왼쪽 — 채팅. 중앙 — 견적과 메시지 로그. 오른쪽 — 셀러 Shopify. 모든 메시지 검증.</aside>
 </section>
 
 <!-- Slide 5 · Message protocol -->
@@ -244,8 +244,8 @@ html, body { margin:0; padding:0; background:#111; color:var(--ink); font-family
   </div>
   <div class="foot"><span>5 / 10</span><span>StyleAgent</span></div>
 
-  <aside class="notes-en" hidden>Every interaction is a typed message. Intent — Zod-validated. RFQ — broadcast to three sellers. QUOTE or NO_MATCH back. Then x402 takes over for settlement. POST slash api slash order with no payment headers returns four-oh-two with x-payment-amount, recipient, nonce, asset, and network. The buyer agent reads the challenge, signs the transfer through AgentKit, retries with x-payment-tx. Same HTTP, same retry semantics — just settlement instead of plain auth.</aside>
-  <aside class="notes-ko" hidden>모든 상호작용이 typed 메시지입니다. Intent — Zod 검증. RFQ — 셀러 셋에 동시 전송. QUOTE 또는 NO_MATCH 응답. 그 다음 x402가 결제를 받습니다. POST /api/order에 결제 헤더 없이 요청하면 셀러는 402와 함께 x-payment-amount, recipient, nonce, asset, network 헤더를 돌려줍니다. Buyer는 challenge를 읽고 AgentKit으로 서명, x-payment-tx 헤더 붙여 재요청. HTTP 그대로, 재시도 시맨틱 그대로 — 인증 대신 결제일 뿐.</aside>
+  <aside class="notes-en" hidden>Every step is a message. Agent to agent. Buyer asks. Seller answers. They talk. No bad data passes.</aside>
+  <aside class="notes-ko" hidden>모든 단계는 메시지. 에이전트끼리 통신. Buyer가 묻고. Seller가 답하고. 대화합니다. 이상한 데이터는 못 지나갑니다.</aside>
 </section>
 
 <!-- Slide 6 · Live demo (120s) -->
@@ -284,8 +284,8 @@ html, body { margin:0; padding:0; background:#111; color:var(--ink); font-family
   </div>
   <div class="foot"><span>6 / 10</span><span>StyleAgent · Demo</span></div>
 
-  <aside class="notes-en" hidden>(Sweep the screen left to right) Quick orientation. Left — the user chats with the buyer agent. Center top — seller quote cards, the buyer picks one here. Center bottom — the agent-to-agent message log: discovery, RFQ, quote, negotiation, settlement. Right — the seller's Shopify Admin, exactly what the human seller sees in their inbox after a payment lands. (Click preset 1 — cross-border) I type a Korean sentence — "blue short-sleeve shirt under fifty dollars, size M, compare US, Japan, France." Three sellers respond in real time — Brooklyn US, Harajuku Japan, Le Marais France. Each with their own customs rate, shipping cost, and persona. (Point at Quote cards as they land) Look at the landed-cost label on each card — eight percent US duty, five percent Japan, ten percent France. The agent computed the all-in cost, not just the sticker price. (Negotiation rounds animate, center-bottom log) The buyer agent negotiates with each seller in parallel. Flock generates the haggle text, the seller runs a counter-offer through Flock — rankings shift in real time. (best_route paragraph appears) Flock then picks the best cross-border route in one paragraph — a single LLM call comparing all three on price, speed, and customs. (Click Buy on recommended card) I click Buy. Seller responds with HTTP four-oh-two. AgentKit signs a USDC transfer on Base Sepolia. Block confirms. (Right panel lights up) The seller's Shopify Admin lights up — order created, confirmation email sent, inventory decremented, Korean Post EMS label printed, status flips to In Transit. (Click BaseScan link) Real Base testnet block. The Shopify call is a real Admin API call to our dev store — but it's a demo order, demo tracking. What's exactly real is the seller's view: the same Shopify Admin a real seller sees when a customer buys.</aside>
-  <aside class="notes-ko" hidden>(좌→우로 화면 한 번 훑기) 화면 빠르게 안내드립니다. 왼쪽 — 사용자가 구매 에이전트에게 일을 시키는 채팅창. 중앙 위 — 셀러 견적 카드, 사용자가 여기서 하나 고릅니다. 중앙 아래 — 에이전트끼리 주고받는 메시지 로그: 디스커버리, RFQ, 견적, 협상, 결제까지 한 줄씩. 오른쪽 — 셀러의 Shopify Admin (데모 dev 스토어), 결제 떨어지면 평소 셀러가 받아보는 그 화면 그대로. (프리셋 1번 클릭 — 크로스보더) 한국어로 입력합니다 — "파란 반팔 셔츠 50달러 이하 M, 미국·일본·프랑스 다 비교해줘." 셀러 셋이 실시간 응답 — 브루클린 US, 하라주쿠 JP, 르 마레 FR. 통관율, 배송비, 퍼소나가 다 다릅니다. (Quote 카드 가리키기) 카드마다 landed cost 라벨 보세요 — 미국 8%, 일본 5%, 프랑스 10% 관세. 에이전트가 sticker price가 아니라 다 더한 비용을 계산했어요. (중앙 아래 로그에서 협상 진행) buyer 에이전트가 셋 모두와 병렬 협상. Flock이 흥정 메시지를 만들고, 셀러도 Flock으로 카운터 — 실시간으로 ranking이 바뀝니다. (best_route 단락 등장) Flock이 가격·배송·관세를 종합해 한 단락으로 최적 루트를 추천 — LLM 호출 한 번으로 셋 전체를 비교. (추천 카드 Buy 클릭) Buy 클릭. 셀러는 HTTP 402. AgentKit이 Base Sepolia에서 USDC 트랜스퍼에 서명. 블록 확정. (오른쪽 패널 점등) 셀러의 Shopify Admin 점등 — order created, 확인 이메일 발송, 재고 -1, Korea Post EMS 운송장, 상태 In Transit. (BaseScan 링크 클릭) Base 테스트넷의 실제 블록. Shopify는 데모 dev 스토어에 진짜 Admin API를 호출한 거지만 어디까지나 데모 주문, 운송장도 데모. 진짜인 건 셀러의 화면 — 평소 실제 주문 받을 때 보는 Shopify Admin 그대로.</aside>
+  <aside class="notes-en" hidden>(Sweep) Map. Left — chat. Center — seller cards and the log. Right — seller's Shopify. (Click preset) I type Korean. Blue shirt, fifty dollars, M, compare US Japan France. (Quotes) Three sellers. US, Japan, France. Different shipping. Different tax. Total cost on each card. (Negotiation) Agent talks to each seller. Asks for a discount. Sellers reply. Order changes. (best_route) Agent picks the best one. Japan wins. (Buy) I click Buy. Seller asks for payment. AgentKit pays USDC on Base. Block done. (Right panel) Right side. Shopify, new order. Email. Stock minus one. Korea Post tracking. In Transit. (Wrap) Real Base testnet block. Demo Shopify. Demo tracking. But the seller's view is real. Seller never touched a wallet.</aside>
+  <aside class="notes-ko" hidden>(훑기) 지도. 왼쪽 — 채팅. 중앙 — 셀러 카드와 로그. 오른쪽 — 셀러 Shopify. (입력) 한국어 입력 — 파란 셔츠 50달러 M, 미국 일본 프랑스 비교. (견적) 셀러 셋. 미국 일본 프랑스. 배송비 다름. 관세 다름. 카드마다 총 비용. (협상) 에이전트가 셀러와 협상. 깎아 달라. 셀러 응답. 순위 바뀜. (best_route) 베스트 하나 추천. 일본 승. (Buy) Buy 클릭. 셀러 결제 요청. AgentKit이 Base에서 USDC 결제. 블록 확정. (오른쪽) 오른쪽 — Shopify 새 주문. 이메일. 재고 -1. Korea Post 운송장. In Transit. (마무리) Base 테스트넷의 실제 블록. Shopify는 데모. 운송장도 데모. 셀러 화면은 진짜. 셀러는 지갑 한 번도 안 만집니다.</aside>
 </section>
 
 <!-- Slide 7 · Tech stack -->
@@ -353,8 +353,8 @@ html, body { margin:0; padding:0; background:#111; color:var(--ink); font-family
   </p>
   <div class="foot"><span style="color:rgba(255,255,255,0.8)">10 / 10</span><span style="color:rgba(255,255,255,0.8)">DFlow · 2026.04.25</span></div>
 
-  <aside class="notes-en" hidden>GitHub link in the deck. Recorded demo on Loom. Sample BaseScan transaction in the sample-tx panel. Built across the hackathon weekend on Base, Flock, Virtuals, x402, AgentKit, and Shopify Admin API. Your next purchase — your agent's first job. Thank you.</aside>
-  <aside class="notes-ko" hidden>GitHub 링크는 데크에 있습니다. 녹화 데모 Loom 링크, 샘플 BaseScan 트랜잭션도 슬라이드에. Base · Flock · Virtuals · x402 · AgentKit · Shopify Admin API로 해커톤 주말에 만들었습니다. 다음 구매는 — 당신 에이전트의 첫 업무가 됩니다. 감사합니다.</aside>
+  <aside class="notes-en" hidden>Done. GitHub in the deck. Demo video too. Built on Base, Flock, Virtuals, x402, AgentKit, Shopify. Your next purchase — your agent's first job. Thank you.</aside>
+  <aside class="notes-ko" hidden>끝입니다. GitHub 링크는 데크에. 데모 영상도. Base, Flock, Virtuals, x402, AgentKit, Shopify로 만들었습니다. 다음 구매는 — 당신 에이전트의 첫 일. 감사합니다.</aside>
 </section>
 
 </div>

@@ -33,58 +33,58 @@
 ## (4-min) Slide 1 · Hero — 15s
 
 ### 🇺🇸 EN
-> Hello. We are team DFlow. Meet StyleAgent — an AI shopper with its own wallet. It buys clothes for you on Base.
+> Hi. We are DFlow. This is StyleAgent. AI shopper with its own wallet. Buys clothes on Base.
 
 ### 🇰🇷 KO
-> 안녕하세요, 팀 DFlow입니다. 저희가 만든 StyleAgent를 소개합니다 — 자기 지갑을 가진 AI 쇼퍼. Base 위에서 여러분 대신 옷을 사줍니다.
+> 안녕하세요, DFlow입니다. 이건 StyleAgent. 자체 지갑을 가진 AI 쇼퍼. Base에서 옷을 사줍니다.
 
 ---
 
 ## (4-min) Slide 2 · Problem — 35s
 
 ### 🇺🇸 EN
-> Korea has a big fashion market. It is called Dongdaemun. Huge market. Many sellers. Many items.
+> Korea has Dongdaemun. Big fashion market.
 >
-> But people in the US, Japan, France can not buy easily. Three problems. One — Korean only. Two — credit cards block them. Three — too many items.
+> But people abroad cannot buy. Three walls. Korean only. Cards blocked. Too many items.
 >
-> We fix all three with one agent.
+> One agent fixes all three.
 
 ### 🇰🇷 KO
-> 한국에 큰 패션 시장이 있어요 — 동대문. 거대한 시장. 셀러 많고 상품도 많아요.
+> 한국에 동대문이 있어요. 큰 패션 시장.
 >
-> 그런데 미국·일본·프랑스 사람은 쉽게 사지 못해요. 문제 세 개. 하나 — 한국어만. 둘 — 카드가 막힘. 셋 — 상품이 너무 많음.
+> 그런데 외국인은 못 사요. 벽 세 개. 한국어만. 카드 막힘. 상품 너무 많음.
 >
-> 우리는 에이전트 하나로 셋 다 해결합니다.
+> 에이전트 하나로 셋 다 해결합니다.
 
 ---
 
 ## (4-min) Slide 3 · Solution overview — 30s
 
 ### 🇺🇸 EN
-> Type one sentence. The agent reads it. It finds three sellers. They send prices. Our agent talks to each seller, and picks the best one. You click Buy. The agent pays in USDC on Base. A demo Shopify order is created. Six seconds.
+> Type one sentence. Agent finds three sellers. They send prices. Agent talks to each. Picks the best. You click Buy. Pay USDC on Base. A demo Shopify order shows up. Six seconds.
 
 ### 🇰🇷 KO
-> 한 문장 입력. 에이전트가 읽고 셀러 3명을 찾습니다. 견적이 옵니다. 우리 에이전트가 셀러 셋과 협상해서 가장 좋은 셀러 하나를 고릅니다. Buy 클릭. 에이전트가 Base에서 USDC로 결제. Shopify 데모 스토어에 주문이 생성됩니다. 6초.
+> 한 문장 입력. 에이전트가 셀러 셋을 찾아요. 견적이 와요. 에이전트가 셋과 협상. 베스트 하나 고름. Buy 클릭. Base에서 USDC 결제. Shopify 데모 주문이 생깁니다. 6초.
 
 ---
 
 ## (4-min) Slide 4 · Architecture — 25s
 
 ### 🇺🇸 EN
-> Three small servers. Left side — chat with the buyer agent. Center — seller quotes and the message log. Right side — the seller's Shopify. Every message is checked.
+> Three servers. Left — chat. Center — quotes and message log. Right — seller's Shopify. Every message is checked.
 
 ### 🇰🇷 KO
-> 작은 서버 셋입니다. 왼쪽 — buyer 에이전트와 채팅. 중앙 — 셀러 견적과 메시지 로그. 오른쪽 — 셀러의 Shopify. 모든 메시지가 검증됩니다.
+> 서버 셋. 왼쪽 — 채팅. 중앙 — 견적과 메시지 로그. 오른쪽 — 셀러 Shopify. 모든 메시지 검증.
 
 ---
 
 ## (4-min) Slide 5 · Message protocol — 25s
 
 ### 🇺🇸 EN
-> Every step is a small message. Like a phone call between agents. Buyer says "I want this." Seller says "Here is the price." Then the agents talk to each other. No bad data passes.
+> Every step is a message. Agent to agent. Buyer asks. Seller answers. They talk. No bad data passes.
 
 ### 🇰🇷 KO
-> 모든 단계가 작은 메시지입니다. 에이전트끼리 전화 통화 같은 거에요. Buyer가 "이거 사고 싶어." Seller가 "이 가격이야." 에이전트끼리 대화. 이상한 데이터는 통과 못 합니다.
+> 모든 단계는 메시지. 에이전트끼리 통신. Buyer가 묻고. Seller가 답하고. 대화합니다. 이상한 데이터는 못 지나갑니다.
 
 ---
 
@@ -105,63 +105,63 @@
 
 ### 🇺🇸 EN (live narration over 90s)
 > *(Sweep the screen left to right — 8s)*
-> Quick map. Left — chat. Center top — seller cards. Center bottom — agent talk and payment log. Right — seller's Shopify, the real seller view.
+> Quick map. Left — chat. Center — seller cards and the log. Right — seller's Shopify.
 >
 > *(Click preset 1 — 5s)*
-> I type Korean: "blue shirt under fifty dollars, M, compare US, Japan, France."
+> I type Korean. Blue shirt, fifty dollars, M, compare US Japan France.
 >
 > *(Quote cards land — 12s)*
-> Three sellers reply. US, Japan, France. Each one has a different shipping cost and tax. You can see the total cost on each card.
+> Three sellers. US, Japan, France. Different shipping. Different tax. Total cost on each card.
 >
 > *(Negotiation rounds — 18s)*
-> Now my agent talks to each seller. It says "cheaper please." Sellers reply with new prices. The order changes.
+> Agent talks to each seller. Asks for a discount. Sellers reply. Order changes.
 >
 > *(best_route paragraph — 7s)*
-> The agent picks the best one. Japan wins.
+> Agent picks the best one. Japan wins.
 >
 > *(Click Buy → modal — 18s)*
-> I click Buy. Seller asks for payment. AgentKit pays in USDC on Base. Block done.
+> I click Buy. Seller asks for payment. AgentKit pays USDC on Base. Block done.
 >
 > *(Right panel lights up — 15s)*
-> Look right side. Shopify shows new order. Email sent. Stock minus one. Korea Post tracking number. Status — In Transit.
+> Right side. Shopify, new order. Email. Stock minus one. Korea Post tracking. In Transit.
 >
 > *(Wrap — 7s)*
-> Real Base testnet block. Demo Shopify, demo tracking — but the view is exactly what a real seller sees. The seller never touched a wallet.
+> Real Base testnet block. Demo Shopify. Demo tracking. But the seller's view is real. Seller never touched a wallet.
 
 ### 🇰🇷 KO (라이브 내레이션, 90s)
 > *(좌→우로 한 번 훑기 — 8s)*
-> 화면 빠르게. 왼쪽 — 채팅. 중앙 위 — 셀러 카드. 중앙 아래 — 에이전트 대화·결제 로그. 오른쪽 — 셀러의 Shopify, 진짜 셀러가 보는 화면.
+> 화면 빠르게. 왼쪽 — 채팅. 중앙 — 셀러 카드와 로그. 오른쪽 — 셀러 Shopify.
 >
 > *(프리셋 1 클릭 — 5s)*
-> 한국어 입력 — "파란 셔츠 50달러 이하 M, 미국·일본·프랑스 비교."
+> 한국어 입력 — 파란 셔츠 50달러 M, 미국 일본 프랑스 비교.
 >
 > *(Quote 카드 등장 — 12s)*
-> 셀러 3명 응답. 미국·일본·프랑스. 각자 배송비랑 관세 다름. 카드마다 총 비용이 보입니다.
+> 셀러 셋. 미국 일본 프랑스. 배송비 다름. 관세 다름. 카드마다 총 비용.
 >
 > *(협상 라운드 — 18s)*
-> 우리 에이전트가 각 셀러와 협상. "더 깎아주세요." 셀러들이 새 가격 응답. 순위 바뀝니다.
+> 에이전트가 셀러와 협상. 깎아 달라고. 셀러 응답. 순위 바뀜.
 >
 > *(best_route 단락 — 7s)*
-> 에이전트가 베스트 하나를 추천. 일본이 이깁니다.
+> 베스트 하나 추천. 일본 승.
 >
 > *(Buy 클릭 → 모달 — 18s)*
-> Buy 클릭. 셀러가 결제 요청. AgentKit이 Base에서 USDC로 결제. 블록 확정.
+> Buy 클릭. 셀러 결제 요청. AgentKit이 Base에서 USDC 결제. 블록 확정.
 >
 > *(오른쪽 패널 점등 — 15s)*
-> 오른쪽 보세요. Shopify에 새 주문. 이메일 발송. 재고 -1. Korea Post 운송장 번호. 상태 In Transit.
+> 오른쪽 — Shopify 새 주문. 이메일. 재고 -1. Korea Post 운송장. In Transit.
 >
 > *(마무리 — 7s)*
-> Base 테스트넷의 실제 블록. Shopify는 데모, 운송장도 데모 — 다만 셀러가 보는 화면은 평소 진짜 주문 받을 때 그대로. 셀러는 지갑 한 번도 안 만집니다.
+> Base 테스트넷의 실제 블록. Shopify는 데모. 운송장도 데모. 하지만 셀러 화면은 진짜. 셀러는 지갑 한 번도 안 만집니다.
 
 ---
 
 ## (4-min) Slide 10 · Close — 20s
 
 ### 🇺🇸 EN
-> Done. GitHub link in the deck. Demo video too. Built on Base, Flock, Virtuals, x402, AgentKit, and Shopify. Your next purchase — your agent's first job. Thank you.
+> Done. GitHub in the deck. Demo video too. Built on Base, Flock, Virtuals, x402, AgentKit, Shopify. Your next purchase — your agent's first job. Thank you.
 
 ### 🇰🇷 KO
-> 끝입니다. GitHub 링크는 데크에 있습니다. 데모 영상도 있어요. Base · Flock · Virtuals · x402 · AgentKit · Shopify로 만들었습니다. 다음 구매는 — 당신 에이전트의 첫 일이 됩니다. 감사합니다.
+> 끝입니다. GitHub 링크는 데크에. 데모 영상도. Base, Flock, Virtuals, x402, AgentKit, Shopify로 만들었습니다. 다음 구매는 — 당신 에이전트의 첫 일. 감사합니다.
 
 ---
 
