@@ -11,25 +11,26 @@
 
 # 🅰️ 4-MINUTE VERSION (메인 · ESL friendly)
 
-**6 슬라이드만 사용** — 발표 중 데크에서 키 점프: `1` → `2` → `3` → `4` → `6` → `0` (slide 10).
-나머지 슬라이드 (5, 7, 8, 9) 는 건너뜁니다.
+**7 슬라이드 사용** — 발표 중 데크에서 순서: `1` → `2` → `3` → `4` → `5` → `6` → `0` (slide 10).
+슬라이드 7, 8, 9 는 건너뜁니다.
 
 ## 시간 배분
 
 | # | Slide | Time | Cumulative |
 |---|---|---|---|
-| 1 | Hero | 20s | 0:20 |
-| 2 | Problem | 40s | 1:00 |
-| 3 | Solution overview | 35s | 1:35 |
-| 4 | Architecture | 30s | 2:05 |
-| 6 | **DEMO** | **90s** | 3:35 |
-| 10 | Close | 20s | 3:55 |
+| 1 | Hero | 15s | 0:15 |
+| 2 | Problem | 35s | 0:50 |
+| 3 | Solution overview | 30s | 1:20 |
+| 4 | Architecture | 25s | 1:45 |
+| 5 | Message protocol | 25s | 2:10 |
+| 6 | **DEMO** | **90s** | 3:40 |
+| 10 | Close | 20s | 4:00 |
 
-**Total: 235s = 3m 55s** — 4분 안에 5초 buffer.
+**Total: 240s = 정확히 4분.**
 
 ---
 
-## (4-min) Slide 1 · Hero — 20s
+## (4-min) Slide 1 · Hero — 15s
 
 ### 🇺🇸 EN
 > Hello. We are team DFlow. Meet StyleAgent — an AI shopper with its own wallet. It buys clothes for you on Base.
@@ -39,7 +40,7 @@
 
 ---
 
-## (4-min) Slide 2 · Problem — 40s
+## (4-min) Slide 2 · Problem — 35s
 
 ### 🇺🇸 EN
 > Korea has a big fashion market. It is called Dongdaemun. Huge market. Many sellers. Many items.
@@ -57,23 +58,33 @@
 
 ---
 
-## (4-min) Slide 3 · Solution overview — 35s
+## (4-min) Slide 3 · Solution overview — 30s
 
 ### 🇺🇸 EN
-> Type one sentence. The agent reads it. It finds three sellers. They send prices. Our agent talks to each seller, and picks the best one. You click Buy. The agent pays in USDC on Base. A real Shopify order ships. Six seconds.
+> Type one sentence. The agent reads it. It finds three sellers. They send prices. Our agent talks to each seller, and picks the best one. You click Buy. The agent pays in USDC on Base. A demo Shopify order is created. Six seconds.
 
 ### 🇰🇷 KO
-> 한 문장 입력. 에이전트가 읽고 셀러 3명을 찾습니다. 견적이 옵니다. 우리 에이전트가 셀러 셋과 협상해서 가장 좋은 셀러 하나를 고릅니다. Buy 클릭. 에이전트가 Base에서 USDC로 결제. 진짜 Shopify 주문이 발송됩니다. 6초.
+> 한 문장 입력. 에이전트가 읽고 셀러 3명을 찾습니다. 견적이 옵니다. 우리 에이전트가 셀러 셋과 협상해서 가장 좋은 셀러 하나를 고릅니다. Buy 클릭. 에이전트가 Base에서 USDC로 결제. Shopify 데모 스토어에 주문이 생성됩니다. 6초.
 
 ---
 
-## (4-min) Slide 4 · Architecture — 30s
+## (4-min) Slide 4 · Architecture — 25s
 
 ### 🇺🇸 EN
-> Three small servers. Left side — chat with the buyer agent. Center — seller quotes and the message log. Right side — the seller's Shopify. They share one rule: every message is checked. No bad data.
+> Three small servers. Left side — chat with the buyer agent. Center — seller quotes and the message log. Right side — the seller's Shopify. Every message is checked.
 
 ### 🇰🇷 KO
-> 작은 서버 셋입니다. 왼쪽 — buyer 에이전트와 채팅. 중앙 — 셀러 견적과 메시지 로그. 오른쪽 — 셀러의 Shopify. 한 가지 규칙 — 모든 메시지가 검증됨. 이상한 데이터 없음.
+> 작은 서버 셋입니다. 왼쪽 — buyer 에이전트와 채팅. 중앙 — 셀러 견적과 메시지 로그. 오른쪽 — 셀러의 Shopify. 모든 메시지가 검증됩니다.
+
+---
+
+## (4-min) Slide 5 · Message protocol — 25s
+
+### 🇺🇸 EN
+> Every step is a small message. Like a phone call between agents. Buyer says "I want this." Seller says "Here is the price." Then the agents talk to each other. No bad data passes.
+
+### 🇰🇷 KO
+> 모든 단계가 작은 메시지입니다. 에이전트끼리 전화 통화 같은 거에요. Buyer가 "이거 사고 싶어." Seller가 "이 가격이야." 에이전트끼리 대화. 이상한 데이터는 통과 못 합니다.
 
 ---
 
@@ -115,7 +126,7 @@
 > Look right side. Shopify shows new order. Email sent. Stock minus one. Korea Post tracking number. Status — In Transit.
 >
 > *(Wrap — 7s)*
-> Real chain. Real Shopify. Real tracking. The seller never saw a wallet.
+> Real Base testnet block. Demo Shopify, demo tracking — but the view is exactly what a real seller sees. The seller never touched a wallet.
 
 ### 🇰🇷 KO (라이브 내레이션, 90s)
 > *(좌→우로 한 번 훑기 — 8s)*
@@ -140,7 +151,7 @@
 > 오른쪽 보세요. Shopify에 새 주문. 이메일 발송. 재고 -1. Korea Post 운송장 번호. 상태 In Transit.
 >
 > *(마무리 — 7s)*
-> 진짜 체인. 진짜 Shopify. 진짜 운송장. 셀러는 지갑 한 번도 못 봄.
+> Base 테스트넷의 실제 블록. Shopify는 데모, 운송장도 데모 — 다만 셀러가 보는 화면은 평소 진짜 주문 받을 때 그대로. 셀러는 지갑 한 번도 안 만집니다.
 
 ---
 
@@ -181,7 +192,8 @@
 [Slide 2]    →  키
 [Slide 3]    →  키
 [Slide 4]    →  키
-[Slide 6]    6 키 (slide 5 건너뜀)
+[Slide 5]    →  키
+[Slide 6]    →  키
   └ 데모     D 키 (라이브) 또는 V 키 (녹화)
   └ 닫기     Esc 키
 [Slide 10]   0 키 (slide 7,8,9 건너뜀)
@@ -216,7 +228,7 @@
 **Title** — *"StyleAgent. Your AI shopper — with its own wallet."*
 
 ### 🇺🇸 EN
-> StyleAgent — an on-chain AI shopper. Type one sentence. Three seller agents bid in parallel. The agent pays with USDC on Base. A real Shopify order ships. All in under thirty seconds. Let me show you why that matters.
+> StyleAgent — an on-chain AI shopper. Type one sentence. Three seller agents bid in parallel. The agent pays with USDC on Base. A demo Shopify order is created on a dev store. All in under thirty seconds. Let me show you why that matters.
 
 ### 🇰🇷 KO
 > StyleAgent — 자체 지갑을 가진 온체인 AI 쇼퍼입니다. 한 문장만 입력하면, 셀러 에이전트 셋이 병렬로 견적을 제시하고, 우리 에이전트가 Base 위에서 USDC로 결제하고, 실제 Shopify 주문이 발송됩니다. 30초 안에. 왜 이게 중요한지 보여드리겠습니다.
@@ -248,10 +260,10 @@
 **Title** — *"One sentence → on-chain payment → real shipment."*
 
 ### 🇺🇸 EN
-> Here's the full path. The user types a single sentence — Korean or English. Flock parses it into a typed Intent. The buyer agent broadcasts an RFQ to three seller agents over an ACP-compatible envelope. They quote in parallel. The agent re-ranks, negotiates with each seller, and re-ranks again. The user clicks Buy. The seller responds HTTP four-oh-two. The buyer signs a USDC transfer through Coinbase AgentKit on Base Sepolia. Block confirms. The seller's Shopify creates a real order. Total time — about six seconds.
+> Here's the full path. The user types a single sentence — Korean or English. Flock parses it into a typed Intent. The buyer agent broadcasts an RFQ to three seller agents over an ACP-compatible envelope. They quote in parallel. The agent re-ranks, negotiates with each seller, and re-ranks again. The user clicks Buy. The seller responds HTTP four-oh-two. The buyer signs a USDC transfer through Coinbase AgentKit on Base Sepolia. Block confirms. The seller's Shopify dev store creates a draft order. Total time — about six seconds.
 
 ### 🇰🇷 KO
-> 전체 흐름입니다. 사용자는 한국어든 영어든 한 문장만 입력. Flock이 이걸 typed Intent로 파싱합니다. Buyer agent가 ACP 호환 envelope으로 셀러 셋에게 RFQ를 동시에 뿌리고, 셋이 병렬로 견적을 보냅니다. 에이전트가 점수를 매기고, 셀러마다 협상을 걸고, 다시 점수를 매깁니다. 사용자가 Buy 클릭. 셀러는 HTTP 402로 응답. Buyer는 Coinbase AgentKit으로 Base Sepolia에서 USDC 트랜스퍼에 서명. 블록 확정. 셀러의 Shopify에서 진짜 주문이 생성됩니다. 총 6초.
+> 전체 흐름입니다. 사용자는 한국어든 영어든 한 문장만 입력. Flock이 이걸 typed Intent로 파싱합니다. Buyer agent가 ACP 호환 envelope으로 셀러 셋에게 RFQ를 동시에 뿌리고, 셋이 병렬로 견적을 보냅니다. 에이전트가 점수를 매기고, 셀러마다 협상을 걸고, 다시 점수를 매깁니다. 사용자가 Buy 클릭. 셀러는 HTTP 402로 응답. Buyer는 Coinbase AgentKit으로 Base Sepolia에서 USDC 트랜스퍼에 서명. 블록 확정. 셀러의 Shopify 데모 스토어에 draft order가 생성됩니다. 총 6초.
 
 ---
 
@@ -315,7 +327,7 @@
 > The seller's Shopify Admin lights up — order created, confirmation email sent, inventory decremented, Korean Post EMS label printed, status flips to In Transit.
 >
 > *(Click BaseScan link)*
-> Real chain. Real Shopify Admin API call. Real tracking number. The seller never saw a wallet.
+> Real Base testnet block. The Shopify call is a real Admin API call to our dev store — but it's a demo order. Demo tracking number too. What's exactly real is the seller's view: the same Shopify Admin a real seller sees when a customer buys.
 
 ### 🇰🇷 KO (라이브 내레이션, 120s)
 > *(대시보드 열고 좌→우로 한 번 훑기)*
@@ -340,7 +352,7 @@
 > 셀러의 Shopify Admin 점등 — order created, 확인 이메일 발송, 재고 -1, Korea Post EMS 운송장, 상태 In Transit.
 >
 > *(BaseScan 링크 클릭)*
-> 진짜 체인. 진짜 Shopify Admin API 호출. 진짜 운송장 번호. 셀러는 지갑을 한 번도 못 봤습니다.
+> Base 테스트넷의 실제 블록. Shopify는 데모 dev 스토어에 진짜 Admin API를 호출한 거지만 어디까지나 데모 주문, 운송장 번호도 데모입니다. 진짜인 건 셀러의 화면 — 평소 실제 주문이 들어올 때 보는 Shopify Admin 그대로.
 
 ---
 
