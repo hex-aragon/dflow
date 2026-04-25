@@ -460,11 +460,12 @@ H가 망가졌을 때 본 영상으로 쓸 수 있는 **안전한 컷**. Scenari
 | 파일 | 용도 |
 |---|---|
 | `README.md` | 레포 최상단 한 장 요약 |
-| `docs/DEMO_SCRIPT.md` | 90초 발표 대본 + Q&A |
+| `docs/DEMO_SCRIPT.md` | 90초 압축 발표 대본 + Q&A |
+| `docs/PITCH_SCRIPTS.md` | **8분 발표용 슬라이드별 영문/한글 스크립트** |
+| `docs/PITCH_DECK.html` | 10슬라이드 영문 데크 (라이브 데모 임베드 + 스크립트 오버레이) |
 | `docs/DEMO_SCENARIOS.md` | 시나리오 H (크로스보더) 포함 8개 시나리오 |
 | `docs/ARCHITECTURE.md` | 심층 아키텍처 |
-| `docs/PITCH_DECK.html` | 10슬라이드 데크 |
-| `docs/REHEARSAL_CHECKLIST.md` | 4/24~4/25 체크리스트 |
+| `docs/REHEARSAL_CHECKLIST.md` | 데모 day 체크리스트 |
 | `docs/RECORDING_AND_TEST_GUIDE.md` | 녹화 샷리스트 + 드라이런 (combo) |
 | `docs/SHOPIFY_INTEGRATION.md` | Shopify Dev Dashboard 앱 등록 가이드 |
 | `docs/TEST_GUIDE.md` | 이 파일 — 직접 손으로 테스트 |

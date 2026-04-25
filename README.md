@@ -56,13 +56,14 @@ Open http://localhost:3000 and type `"미니멀 오피스 셔츠 40달러 이하
 
 | Layer | Choice | Used where |
 |---|---|---|
-| LLM | **Flock.io** `qwen3-30b-a3b-instruct-2507` | intent parse · seller PR · match explanation · **buyer haggle msg** · **seller counter offer** · 🌐 **best cross-border route** · post-purchase style brief — 7~10 calls / order |
-| Wallet | **Coinbase AgentKit** `ViemWalletProvider` | Every USDC transfer goes through `agentkit.sendTransaction` (visible at `GET /api/wallet → provider`) |
+| LLM | **Flock.io** `qwen3-30b-a3b-instruct-2507` | intent parse · seller PR · match explanation · **buyer haggle** · **seller counter offer** · 🌐 **best cross-border route** · post-purchase style brief — **7~10 calls / order** |
+| Wallet | **Coinbase AgentKit** `ViemWalletProvider` (`0.10.4`) | Every USDC transfer goes through `agentkit.sendTransaction` (visible at `GET /api/wallet → provider`) |
 | Faucet | **Coinbase CDP** `cdp.evm.requestFaucet` | One-click 🚰 button on the wallet badge — 1 USDC / claim, 10 / 24h |
-| A2A | **Virtuals ACP**-compatible envelope over HTTP (`x-acp-message-id`, `sender`, `receiver`, `type`, `conversation-id`) | Every buyer↔seller message is ACP-labelled; swap to ACP sandbox is 1-line |
-| Settlement | **x402** on Base Sepolia USDC | seller `/api/order` returns `402 + challenge headers`; buyer pays + retries |
-| Reputation | **ERC-8004**-style `ReputationRegistry` (own contract) | `0x6e5C5c2A712f7031d72b566e83B39b1e790b50Dc` — `recordInteraction()` after every payment |
-| UI | Next.js 14 App Router · SSE | All agent events streamed live (intent → quotes → match → negotiation → payment → reputation → brief) |
+| A2A | **Virtuals ACP**-compatible envelope over HTTP (`x-acp-message-id`, `sender`, `receiver`, `type`, `conversation-id`) | Every buyer↔seller message is ACP-labelled; SDK path lights up automatically once Sandbox creds are set |
+| Settlement | **x402** on Base Sepolia USDC | Seller `/api/order` returns `402 + x-payment-* headers`; buyer signs + retries with `x-payment-tx` |
+| Reputation | **ERC-8004**-style `ReputationRegistry` (own contract — Reputation registry only, no Identity registry) | `0x6e5C5c2A712f7031d72b566e83B39b1e790b50Dc` — `recordInteraction()` after every payment |
+| Commerce | **Shopify Admin API** (Dev Dashboard `client_credentials`) | When `SHOPIFY_*` env is set: real `draft_orders → complete → send_invoice` waterfall. Otherwise faithful in-memory mock. |
+| UI | Next.js 14 App Router · SSE | All agent events streamed live (intent → quotes → match → negotiation → 🌐 best route → payment → reputation → brief) |
 
 ## Repo layout
 
@@ -82,9 +83,13 @@ dflow/
 
 ## Demo resilience
 
-- **No Flock key?** Buyer agent falls back to rule-based intent parsing.
+Every external dependency has a fallback so a single keynote slot can never brick the demo.
+
+- **No Flock key?** Buyer agent falls back to rule-based intent parsing; cross-border `best_route` falls back to deterministic-cheapest one-liner.
 - **No CDP key?** `DEMO_MODE=1` generates a cosmetically valid tx hash and a BaseScan URL of the right shape so the UI still shines.
-- **No ACP sandbox?** Buyer agent auto-uses the HTTP seller registry. Every message still matches the ACP message schema.
+- **No ACP sandbox creds?** Buyer agent auto-uses the HTTP seller registry. Every message still carries ACP envelope headers — schema-compatible.
+- **No Shopify keys?** Mock cascade runs (`order:created → email:sent → inventory:decremented → label:created → in_transit`). UI shows a `MOCK` badge instead of `SHOPIFY LIVE`.
+- **One seller times out?** Cross-border best-route still works with two responses; UI surfaces the missing leg as `NO_MATCH`.
 
 See `docs/ARCHITECTURE.md` for the full fallback matrix.
 
@@ -97,9 +102,13 @@ See `docs/ARCHITECTURE.md` for the full fallback matrix.
 ## More docs
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — full system architecture
-- [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — 90-second pitch script
-- [`docs/DEMO_SCENARIOS.md`](docs/DEMO_SCENARIOS.md) — 3 extended demo flows (negotiation · trust · faucet)
-- [`docs/SHOPIFY_INTEGRATION.md`](docs/SHOPIFY_INTEGRATION.md) — guide for swapping the Shopify mock for real Admin API
+- [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — 90-second compact pitch
+- [`docs/PITCH_SCRIPTS.md`](docs/PITCH_SCRIPTS.md) — **8-minute bilingual** speaker scripts (EN + KO, per slide)
+- [`docs/DEMO_SCENARIOS.md`](docs/DEMO_SCENARIOS.md) — 8 extended demo flows (negotiation · trust · faucet · multilingual · category · underdog · 🌐 cross-border)
+- [`docs/RECORDING_AND_TEST_GUIDE.md`](docs/RECORDING_AND_TEST_GUIDE.md) — recording shot list + dry-run checklist
+- [`docs/TEST_GUIDE.md`](docs/TEST_GUIDE.md) — hands-on testing walkthrough with 3 record-ready takes
+- [`docs/SHOPIFY_INTEGRATION.md`](docs/SHOPIFY_INTEGRATION.md) — Shopify Admin API setup guide
+- [`docs/PITCH_DECK.html`](docs/PITCH_DECK.html) — 10-slide standalone deck (English) with embedded demo + speaker notes
 
 ## Team
 
