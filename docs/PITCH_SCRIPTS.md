@@ -32,24 +32,24 @@
 ## (4-min) Slide 1 · Hero — 20s
 
 ### 🇺🇸 EN
-> Hi. I am DFlow. This is StyleAgent. It is an AI shopper. It has its own wallet. It buys clothes for you on Base.
+> Hello. We are team DFlow. Meet StyleAgent — an AI shopper with its own wallet. It buys clothes for you on Base.
 
 ### 🇰🇷 KO
-> 안녕하세요, DFlow입니다. StyleAgent — AI 쇼퍼입니다. 자기 지갑이 있어요. Base 위에서 옷을 사줍니다.
+> 안녕하세요, 팀 DFlow입니다. 저희가 만든 StyleAgent를 소개합니다 — 자기 지갑을 가진 AI 쇼퍼. Base 위에서 여러분 대신 옷을 사줍니다.
 
 ---
 
 ## (4-min) Slide 2 · Problem — 40s
 
 ### 🇺🇸 EN
-> Korea has a big fashion market. It is called Dongdaemun. Eighteen billion dollars a year. Fifty thousand items.
+> Korea has a big fashion market. It is called Dongdaemun. Huge market. Many sellers. Many items.
 >
 > But people in the US, Japan, France can not buy easily. Three problems. One — Korean only. Two — credit cards block them. Three — too many items.
 >
 > We fix all three with one agent.
 
 ### 🇰🇷 KO
-> 한국에 큰 패션 시장이 있어요 — 동대문. 연 18조 원. 상품 5만 개.
+> 한국에 큰 패션 시장이 있어요 — 동대문. 거대한 시장. 셀러 많고 상품도 많아요.
 >
 > 그런데 미국·일본·프랑스 사람은 쉽게 사지 못해요. 문제 세 개. 하나 — 한국어만. 둘 — 카드가 막힘. 셋 — 상품이 너무 많음.
 >
@@ -225,19 +225,19 @@
 
 ## Slide 2 · Problem (50s)
 
-**Title** — *"Dongdaemun is $18B. Cross-border buyers feel three centimeters of it."*
+**Title** — *"Dongdaemun is huge. Cross-border buyers feel almost none of it."*
 
 ### 🇺🇸 EN
-> Dongdaemun in Seoul is an eighteen-billion-dollar wholesale fashion district. Fifty thousand SKUs. Two hundred percent style turnover per month. Yet a buyer in LA, Tokyo, or Paris can barely access any of it.
+> Dongdaemun in Seoul is one of the largest wholesale fashion hubs in Asia. Tens of thousands of items, styles changing fast every week. Yet a buyer in LA, Tokyo, or Paris can barely access any of it.
 >
-> Three walls block them. Language — every listing is in Korean. Payment — credit cards charge three percent and block half of cross-border charges. Curation — fifty thousand SKUs, no algorithm.
+> Three walls block them. Language — every listing is in Korean. Payment — credit cards charge fees and block many cross-border charges. Curation — too many items, no good algorithm.
 >
 > Today's solution is a buyer staying up at midnight with Safari, Papago, and PayPal. We replace all three walls with one agent.
 
 ### 🇰🇷 KO
-> 동대문은 연 매출 18조 원의 글로벌 패션 도매 허브입니다. SKU 5만 개, 한 달에 스타일이 200% 회전합니다. 그런데 LA·도쿄·파리의 구매자는 그 중 3 cm도 만지지 못해요.
+> 동대문은 아시아에서 손꼽히는 글로벌 패션 도매 허브입니다. 수만 개 상품, 매주 트렌드가 빠르게 바뀝니다. 그런데 LA·도쿄·파리의 구매자는 거의 접근하지 못해요.
 >
-> 벽이 셋입니다. 언어 — 상품 설명이 전부 한국어. 결제 — 카드 수수료 3%에 국경 차단까지. 큐레이션 — 5만 개 중 알고리즘이 없죠.
+> 벽이 셋입니다. 언어 — 상품 설명이 전부 한국어. 결제 — 카드 수수료에 국경 차단까지. 큐레이션 — 상품은 너무 많고 좋은 알고리즘은 없죠.
 >
 > 지금까지의 해법은 새벽에 Safari + Papago + PayPal로 밤새는 거였습니다. 우리는 그 셋을 에이전트 하나로 대체합니다.
 
@@ -361,14 +361,14 @@
 **Title** — *"Cross-border fashion is ready to be agentic."*
 
 ### 🇺🇸 EN
-> Why now. Eighteen billion dollar Dongdaemun wholesale market. Three-point-three trillion dollar global apparel market — twenty-three percent cross-border. And USDC transfer on Base costs one ten-thousandth of a dollar.
+> Why now. Dongdaemun is a huge wholesale market. The global apparel market is even bigger, and a large share is already cross-border. And on Base, sending USDC costs almost nothing.
 >
-> Stablecoin rails plus agent wallets plus open A2A protocols — for the first time, a shopper in LA can pay a Dongdaemun micro-vendor directly, with no middle layer, in under a second. Nothing else stitches these four together yet. We did.
+> Stablecoin rails plus agent wallets plus open A2A protocols — for the first time, a shopper in LA can pay a Dongdaemun micro-vendor directly, with no middle layer, in under a second. Nothing else stitches these together yet. We did.
 
 ### 🇰🇷 KO
-> 왜 지금인가. 18조 원 동대문 도매 시장. 3.3조 달러 글로벌 어패럴 시장의 23%가 크로스보더. Base에서 USDC 송금 비용은 0.0001달러.
+> 왜 지금인가. 동대문은 거대한 도매 시장입니다. 글로벌 어패럴 시장은 그보다 훨씬 크고, 이미 큰 비중이 크로스보더입니다. Base 위 USDC 송금은 사실상 무료에 가깝습니다.
 >
-> 스테이블코인 레일 + 에이전트 지갑 + 오픈 A2A 프로토콜 — 사상 처음으로 LA 구매자가 동대문 마이크로 벤더에게 중간 단계 없이 1초 안에 직접 결제 가능합니다. 아직 이 넷을 한꺼번에 묶은 사람이 없어요. 우리가 했습니다.
+> 스테이블코인 레일 + 에이전트 지갑 + 오픈 A2A 프로토콜 — 사상 처음으로 LA 구매자가 동대문 마이크로 벤더에게 중간 단계 없이 1초 안에 직접 결제 가능합니다. 아직 이 셋을 한꺼번에 묶은 사람이 없어요. 우리가 했습니다.
 
 ---
 
