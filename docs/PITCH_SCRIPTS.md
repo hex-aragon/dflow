@@ -61,7 +61,7 @@
 ## (4-min) Slide 3 · Solution overview — 30s
 
 ### 🇺🇸 EN
-> Type one sentence. Agent finds three sellers. They send prices. Agent talks to each. Picks the best. You click Buy. Pay USDC on Base. A demo Shopify order shows up. Six seconds.
+> Type one sentence. Agent finds three sellers. They send prices. Agent talks to each. Picks the best. You click Buy. Pay USDC on Base
 
 ### 🇰🇷 KO
 > 한 문장 입력. 에이전트가 셀러 셋을 찾아요. 견적이 와요. 에이전트가 셋과 협상. 베스트 하나 고름. Buy 클릭. Base에서 USDC 결제. Shopify 데모 주문이 생깁니다. 6초.
