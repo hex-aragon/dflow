@@ -1,11 +1,190 @@
-# 🎙 Pitch Scripts — 8 minutes, bilingual
+# 🎙 Pitch Scripts — bilingual (4-min main, 8-min extended)
 
-> 10 슬라이드 · **EN script + KO 스크립트 병기**.
-> 시간: **460초 (7m 40s)** — 8분 한도 안에 40초 buffer.
-> 청중에 따라 EN/KO 한 트랙만 사용하거나, 슬라이드별로 토글 가능.
+> 두 가지 버전 모두 EN + KO 병기.
+> **4분 (메인)** — ESL-friendly, 짧은 문장, 발음 어려운 단어 제거. 슬라이드 6장만 사용.
+> **8분 (확장)** — 시간 더 주어진 경우. 슬라이드 10장.
 >
 > 데크에서 `N` 키 = 발표자 노트 토글, `L` 키 = 언어 토글.
 > 데크에서 `D` 키 = 라이브 데모 iframe, `V` 키 = 사전녹화 영상 fallback.
+
+---
+
+# 🅰️ 4-MINUTE VERSION (메인 · ESL friendly)
+
+**6 슬라이드만 사용** — 발표 중 데크에서 키 점프: `1` → `2` → `3` → `4` → `6` → `0` (slide 10).
+나머지 슬라이드 (5, 7, 8, 9) 는 건너뜁니다.
+
+## 시간 배분
+
+| # | Slide | Time | Cumulative |
+|---|---|---|---|
+| 1 | Hero | 20s | 0:20 |
+| 2 | Problem | 40s | 1:00 |
+| 3 | Solution overview | 35s | 1:35 |
+| 4 | Architecture | 30s | 2:05 |
+| 6 | **DEMO** | **90s** | 3:35 |
+| 10 | Close | 20s | 3:55 |
+
+**Total: 235s = 3m 55s** — 4분 안에 5초 buffer.
+
+---
+
+## (4-min) Slide 1 · Hero — 20s
+
+### 🇺🇸 EN
+> Hi. I am DFlow. This is StyleAgent. It is an AI shopper. It has its own wallet. It buys clothes for you on Base.
+
+### 🇰🇷 KO
+> 안녕하세요, DFlow입니다. StyleAgent — AI 쇼퍼입니다. 자기 지갑이 있어요. Base 위에서 옷을 사줍니다.
+
+---
+
+## (4-min) Slide 2 · Problem — 40s
+
+### 🇺🇸 EN
+> Korea has a big fashion market. It is called Dongdaemun. Eighteen billion dollars a year. Fifty thousand items.
+>
+> But people in the US, Japan, France can not buy easily. Three problems. One — Korean only. Two — credit cards block them. Three — too many items.
+>
+> We fix all three with one agent.
+
+### 🇰🇷 KO
+> 한국에 큰 패션 시장이 있어요 — 동대문. 연 18조 원. 상품 5만 개.
+>
+> 그런데 미국·일본·프랑스 사람은 쉽게 사지 못해요. 문제 세 개. 하나 — 한국어만. 둘 — 카드가 막힘. 셋 — 상품이 너무 많음.
+>
+> 우리는 에이전트 하나로 셋 다 해결합니다.
+
+---
+
+## (4-min) Slide 3 · Solution overview — 35s
+
+### 🇺🇸 EN
+> Type one sentence. The agent reads it. It finds three sellers. They send prices. Our agent talks to each seller, and picks the best one. You click Buy. The agent pays in USDC on Base. A real Shopify order ships. Six seconds.
+
+### 🇰🇷 KO
+> 한 문장 입력. 에이전트가 읽고 셀러 3명을 찾습니다. 견적이 옵니다. 우리 에이전트가 셀러 셋과 협상해서 가장 좋은 셀러 하나를 고릅니다. Buy 클릭. 에이전트가 Base에서 USDC로 결제. 진짜 Shopify 주문이 발송됩니다. 6초.
+
+---
+
+## (4-min) Slide 4 · Architecture — 30s
+
+### 🇺🇸 EN
+> Three small servers. Left side — chat with the buyer agent. Center — seller quotes and the message log. Right side — the seller's Shopify. They share one rule: every message is checked. No bad data.
+
+### 🇰🇷 KO
+> 작은 서버 셋입니다. 왼쪽 — buyer 에이전트와 채팅. 중앙 — 셀러 견적과 메시지 로그. 오른쪽 — 셀러의 Shopify. 한 가지 규칙 — 모든 메시지가 검증됨. 이상한 데이터 없음.
+
+---
+
+## (4-min) Slide 6 · DEMO — 90s ⭐
+
+> 데크에서 `D` 키 = 라이브 / `V` 키 = 사전 녹화. `Esc` 닫기.
+> 입력값: **`파란 반팔 셔츠 50달러 이하 M 미국 일본 프랑스 다 비교해줘`**
+
+### 🇺🇸 EN (live narration over 90s)
+> *(Sweep the screen left to right — 8s)*
+> Quick map. Left — chat. Center top — seller cards. Center bottom — agent talk and payment log. Right — seller's Shopify, the real seller view.
+>
+> *(Click preset 1 — 5s)*
+> I type Korean: "blue shirt under fifty dollars, M, compare US, Japan, France."
+>
+> *(Quote cards land — 12s)*
+> Three sellers reply. US, Japan, France. Each one has a different shipping cost and tax. You can see the total cost on each card.
+>
+> *(Negotiation rounds — 18s)*
+> Now my agent talks to each seller. It says "cheaper please." Sellers reply with new prices. The order changes.
+>
+> *(best_route paragraph — 7s)*
+> The agent picks the best one. Japan wins.
+>
+> *(Click Buy → modal — 18s)*
+> I click Buy. Seller asks for payment. AgentKit pays in USDC on Base. Block done.
+>
+> *(Right panel lights up — 15s)*
+> Look right side. Shopify shows new order. Email sent. Stock minus one. Korea Post tracking number. Status — In Transit.
+>
+> *(Wrap — 7s)*
+> Real chain. Real Shopify. Real tracking. The seller never saw a wallet.
+
+### 🇰🇷 KO (라이브 내레이션, 90s)
+> *(좌→우로 한 번 훑기 — 8s)*
+> 화면 빠르게. 왼쪽 — 채팅. 중앙 위 — 셀러 카드. 중앙 아래 — 에이전트 대화·결제 로그. 오른쪽 — 셀러의 Shopify, 진짜 셀러가 보는 화면.
+>
+> *(프리셋 1 클릭 — 5s)*
+> 한국어 입력 — "파란 셔츠 50달러 이하 M, 미국·일본·프랑스 비교."
+>
+> *(Quote 카드 등장 — 12s)*
+> 셀러 3명 응답. 미국·일본·프랑스. 각자 배송비랑 관세 다름. 카드마다 총 비용이 보입니다.
+>
+> *(협상 라운드 — 18s)*
+> 우리 에이전트가 각 셀러와 협상. "더 깎아주세요." 셀러들이 새 가격 응답. 순위 바뀝니다.
+>
+> *(best_route 단락 — 7s)*
+> 에이전트가 베스트 하나를 추천. 일본이 이깁니다.
+>
+> *(Buy 클릭 → 모달 — 18s)*
+> Buy 클릭. 셀러가 결제 요청. AgentKit이 Base에서 USDC로 결제. 블록 확정.
+>
+> *(오른쪽 패널 점등 — 15s)*
+> 오른쪽 보세요. Shopify에 새 주문. 이메일 발송. 재고 -1. Korea Post 운송장 번호. 상태 In Transit.
+>
+> *(마무리 — 7s)*
+> 진짜 체인. 진짜 Shopify. 진짜 운송장. 셀러는 지갑 한 번도 못 봄.
+
+---
+
+## (4-min) Slide 10 · Close — 20s
+
+### 🇺🇸 EN
+> Done. GitHub link in the deck. Demo video too. Built on Base, Flock, Virtuals, x402, AgentKit, and Shopify. Your next purchase — your agent's first job. Thank you.
+
+### 🇰🇷 KO
+> 끝입니다. GitHub 링크는 데크에 있습니다. 데모 영상도 있어요. Base · Flock · Virtuals · x402 · AgentKit · Shopify로 만들었습니다. 다음 구매는 — 당신 에이전트의 첫 일이 됩니다. 감사합니다.
+
+---
+
+## ESL 발음 팁 (4분 버전 단어)
+
+| 단어 | 발음 가이드 |
+|---|---|
+| Dongdaemun | "동대문" 그대로 (한국어 발음 OK) |
+| AgentKit | "에이전트킷" |
+| Shopify | "샤피파이" (sh-AH-pi-fai) |
+| USDC | 글자 그대로 "유 에스 디 시" |
+| Base | "베이스" |
+| In Transit | "인 트랜짓" |
+| tracking | "트래킹" |
+| stock | "스탁" |
+| sellers | "셀러스" (s 살리기) |
+| compare | "컴페어" |
+
+발음 막히면 그냥 한국어 발음 그대로 해도 됩니다. 청중은 단어 알아들으면 OK.
+
+---
+
+## 키 시퀀스 (4분 모드)
+
+```
+[발표 시작]  T 키 → 타이머 시작
+[Slide 1]    1 키 (또는 그냥 active)
+[Slide 2]    →  키
+[Slide 3]    →  키
+[Slide 4]    →  키
+[Slide 6]    6 키 (slide 5 건너뜀)
+  └ 데모     D 키 (라이브) 또는 V 키 (녹화)
+  └ 닫기     Esc 키
+[Slide 10]   0 키 (slide 7,8,9 건너뜀)
+[발표 끝]
+```
+
+---
+
+# 🅱️ 8-MINUTE VERSION (확장 · 시간 더 주어진 경우)
+
+> 청중에 따라 EN/KO 한 트랙만 사용하거나, 슬라이드별로 토글 가능.
+
+## 시간 배분 (8분 풀 버전)
 
 | # | Slide | Time | Cumulative |
 |---|---|---|---|
