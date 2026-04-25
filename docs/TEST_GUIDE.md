@@ -11,8 +11,8 @@
 cd /home/robert/work/base_eth/dflow
 export PATH="$HOME/.npm-global/bin:$PATH"
 
-# (옵션) Flock 라이브 LLM 쓰려면:
-echo "FLOCK_API_KEY=sk-Rliok1Orh8MHYpmx0fPZmQ" > apps/buyer-agent/.env.local
+# (옵션) Flock 라이브 LLM 쓰려면 — 키는 본인 키로 교체:
+echo "FLOCK_API_KEY=<your-flock-key-here>" > apps/buyer-agent/.env.local
 
 pnpm dev
 ```
@@ -50,14 +50,24 @@ pnpm dev
    ```
    [Flock/qwen3] intent → category=shirt budget=$40 size=M tags=[minimal, office]
    [ACP/http-fallback] discovered 3 seller agents on cluster:commerce
-     · seller-ddm-a  DDM Vendor A (Migliore)
-     · seller-ddm-b  DDM Vendor B (APM Luxe)
-     · seller-ddm-c  DDM Vendor C (Doota)
+     · 🇺🇸 seller-ddm-a  Brooklyn Threads (US) [aggressive]
+     · 🇯🇵 seller-ddm-b  Harajuku Atelier (JP) [warm]
+     · 🇫🇷 seller-ddm-c  Le Marais Boutique (FR) [luxury]
    [RFQ] → seller-ddm-a  rfq_id=rfq_xxxxxxxxxx
-   [QUOTE] ← seller-ddm-a  DDM-SHI-XXX "..." @ $28.65 (ship 3d, 234ms)
+   [QUOTE] ← seller-ddm-a  DDM-SHI-XXX "..." @ $X.XX (ship 5d, ~250ms)
+   ...
+   [score:initial] winner=q_xxxxx (0.xxx)
+   [NEGOTIATE] Buyer → seller-ddm-c
+   [COUNTER]   Le Marais Boutique → Buyer  [luxury]  ...
+   [score:post-negotiation] winner=q_xxxxx
+   [Flock/route] 🌐 picked: <one of the 3 sellers>
+       💡 <한 단락 추천 사유>
+       🇺🇸 Brooklyn Threads: ...
+       🇯🇵 Harajuku Atelier: ...
+       🇫🇷 Le Marais Boutique: ...
    ```
-3. 우측 가운데 — Quote 카드 **3개** 등장 (각 셀러마다 다른 가격)
-4. 첫 번째 카드에 **★ best match** 노란 뱃지
+3. 우측 가운데 — Quote 카드 **3개** 등장 (각 셀러마다 다른 가격, **국기 + 🌍 Landed to KR** 라벨 포함)
+4. **post-negotiation winner** 카드에 **★ best match** 노란 뱃지
 
 ### Step 3 — 결제
 
@@ -85,6 +95,29 @@ pnpm dev
 5. **3.5s** — 상태가 **Processing → In Transit** (파란 chip)
 
 - [ ] 헤더의 **wallet 잔액**이 137.50 → 108.85 USDC로 노란 flash 애니메이션과 함께 감소
+
+---
+
+## 2.5 🌍 크로스보더 시나리오 (Scenario H — 새 기능)
+
+프리셋 **첫 번째 줄**: `파란 반팔 셔츠 50달러 이하 M 미국 일본 프랑스 다 비교해줘` 클릭 → Send.
+
+**§2와 동일한 흐름이지만 다음 5가지를 추가로 반드시 확인**:
+
+- [ ] sellers_found 로그에 **🇺🇸 / 🇯🇵 / 🇫🇷 국기** 3개 모두 등장
+- [ ] 각 Quote 카드에 **🌍 Landed to KR: X.XXXXXX USDC · ship Y · customs Z** 보조 라벨 (3장 다 다른 값)
+- [ ] 협상 라운드에서 가격이 깎이면 카드의 landed cost 라벨도 **자동 갱신** (customs는 가격 비례로 줄어야 함)
+- [ ] 마지막에 `[Flock/route] 🌐 picked: ...` 한 줄 + 다음 줄 들여쓰기로 한 단락 추천 사유 등장
+- [ ] 추천 후보 비교가 **세 줄로 나란히** 출력 (item + ship + customs = total + 배송일)
+
+**Flock 죽었을 때 (FLOCK_API_KEY 비움)**: best_route 한 줄이 deterministic 폴백 ("X 셀러가 통관·배송 포함 가장 낮은 …")으로 나옵니다. 이게 떠도 정상.
+
+**셀러 1명 timeout 시뮬레이션** (옵션):
+```bash
+# 첫 데모 시작 직후 seller 죽이기
+pkill -f "next dev.*seller-agent"
+# → quote_received 2개만 옴, best_route는 2개로 비교 진행. 셀러 다시 살리려면 pnpm dev:seller
+```
 
 ---
 
@@ -116,7 +149,7 @@ curl -s http://localhost:3001/api/wallet | python3 -m json.tool
 # 2. 셀러 레지스트리
 curl -s http://localhost:3001/api/agents | python3 -m json.tool
 
-# 3. 셀러에게 직접 RFQ 한 통
+# 3. 셀러에게 직접 RFQ 한 통 — 일본 셀러 응답에 origin_country=JP, customs_fee_usdc 등이 박혀 있어야 함
 curl -s -X POST http://localhost:3011/api/rfq \
   -H "content-type: application/json" \
   -H "x-seller-id: seller-ddm-b" \
@@ -124,9 +157,18 @@ curl -s -X POST http://localhost:3011/api/rfq \
     "rfq_id":"rfq_test",
     "buyer_agent_id":"me",
     "buyer_wallet":"0x1111111111111111111111111111111111111111",
-    "intent":{"category":"jacket","style_tags":["casual"],"budget_usdc":120,"size":"L","language":"en"},
+    "intent":{"category":"shirt","style_tags":["minimal"],"budget_usdc":120,"size":"M","language":"en"},
     "created_at":"2026-04-25T10:00:00Z"
   }' | python3 -m json.tool
+
+# 같은 요청을 us / fr 셀러로 — landed cost가 다른지 한눈에 비교
+for s in seller-ddm-a seller-ddm-b seller-ddm-c; do
+  echo "=== $s ==="
+  curl -s -X POST http://localhost:3011/api/rfq \
+    -H "content-type: application/json" -H "x-seller-id: $s" \
+    -d '{"rfq_id":"rfq_x","buyer_agent_id":"me","buyer_wallet":"0x1111111111111111111111111111111111111111","intent":{"category":"shirt","style_tags":["minimal"],"budget_usdc":120,"size":"M","language":"en"},"created_at":"2026-04-25T10:00:00Z"}' \
+    | python3 -c "import sys,json; q=json.load(sys.stdin)['quote']; print(f\"  {q['origin_country_flag']} {q['seller_name']}: item ${q['price_usdc']} + ship ${q['shipping_fee_usdc']} + customs ${q['customs_fee_usdc']} = landed ${q['total_landed_cost_usdc']}\")"
+done
 
 # 4. x402 challenge 확인 (no payment header → 402)
 curl -i -X POST http://localhost:3011/api/order \
@@ -175,6 +217,59 @@ firefox /home/robert/work/base_eth/dflow/docs/PITCH_DECK.html
 
 ---
 
+## 6.5 🛍️ Shopify LIVE 모드 테스트 (새 기능, 선택)
+
+`SHOPIFY_*` 셋팅이 있으면 셀러가 **진짜 draft order**를 만들고 인보이스 이메일을 발송합니다.
+없으면 mock 폭포수만 도는 기존 동작.
+
+### Step 1 — 환경 변수
+프로젝트 루트 `.env` 또는 `apps/seller-agent/.env.local`:
+```bash
+SHOPIFY_STORE_DOMAIN=yourstore.myshopify.com
+SHOPIFY_CLIENT_ID=...                  # Dev Dashboard custom app
+SHOPIFY_CLIENT_SECRET=...
+SHOPIFY_API_VERSION=2025-01
+```
+
+스코프는 **write_orders + write_draft_orders + write_inventory** 필수.
+
+### Step 2 — 토큰 교환 1줄 검증
+```bash
+curl -sX POST "https://$SHOPIFY_STORE_DOMAIN/admin/oauth/access_token" \
+  -d grant_type=client_credentials \
+  -d client_id=$SHOPIFY_CLIENT_ID \
+  -d client_secret=$SHOPIFY_CLIENT_SECRET | jq .access_token
+```
+`null`이면 키 잘못됨 — env 다시 확인. token이 떨어지면 통과.
+
+### Step 3 — 스토어 상품 1개 이상
+Shopify Admin → Products → "Add product" — 아무 거나 한 개. **gift card는 안 됨** (코드가 첫 non-gift-card variant를 픽).
+
+### Step 4 — 데모 결제
+§2 또는 §2.5 흐름 그대로 → Buy.
+
+**기대 동작**:
+- 결제 모달의 4단계 ✓ 후, 주문 라인에 **초록 `SHOPIFY LIVE`** 뱃지 점등 (mock일 땐 회색 `MOCK`)
+- 좌측 SSE 로그에 `[shopify·LIVE] order #XXXX created` 표시
+- 다음 줄 들여쓰기: `🔗 admin: https://yourstore.myshopify.com/admin/orders/...`
+- 모달 푸터에 **초록 `📦 View in Shopify admin →`** 버튼이 추가로 등장 → 클릭 시 새 탭에서 진짜 Shopify 백오피스 열림 (`paid` 상태)
+- Shopify 측 invoice 이메일이 스토어 owner 이메일로 발송됨 (~10초 내)
+
+### Step 5 — 폴백 검증
+일부러 `SHOPIFY_CLIENT_SECRET` 한 글자 망가뜨리고 재시작:
+- 결제는 정상 동작해야 함 (mock 폭포수)
+- 뱃지가 `MOCK`으로 떨어지고 `📦 View in Shopify admin` 버튼은 안 보여야 함
+- 서버 로그에 `[shopify] real API failed, falling back to mock: ...` 한 줄 출력
+
+### Trouble
+| 증상 | 원인 | 해결 |
+|---|---|---|
+| 토큰 200 OK인데 draft_orders 401 | 스코프 부족 | Dev Dashboard에서 write_draft_orders 추가 후 재설치 |
+| `Shopify store has no orderable products` | gift card만 있음 | 일반 product 1개 추가 |
+| 모달엔 LIVE인데 admin URL 안 보임 | 브라우저 캐시 | Ctrl+F5 |
+
+---
+
 ## 7. 라이브 모드 (실제 Base Sepolia 결제)
 
 CDP 키 받았으면 **buyer-agent에만** `.env.local`:
@@ -202,14 +297,17 @@ pnpm dev
 ## 8. 합격 체크리스트 (1등 가능 상태)
 
 - [ ] 메인 데모 1회 풀 플로우 끝까지 성공 (intent → quote → 결제 → Shopify 폭포수)
+- [ ] 🌍 **크로스보더 시나리오** 1회 통과 — 국기 3개, landed cost 라벨, best_route 한 단락 모두 등장
+- [ ] 협상 후 카드의 landed cost 라벨이 자동 갱신됨 (원가 strike-through)
 - [ ] 이메일 드로어 HTML 렌더 정상
 - [ ] BaseScan 링크 클릭 → 실제 (또는 DEMO) tx 페이지 열림
 - [ ] 영어 프리셋 1회 추가 테스트 통과
 - [ ] `docs/PITCH_DECK.html` 10장 끝까지 넘김
 - [ ] `docs/DEMO_SCRIPT.md` 한 번 소리 내어 읽으면서 90초 안에 들어옴
+- [ ] (선택) 🛍️ Shopify LIVE 1회 — `SHOPIFY LIVE` 뱃지 + admin URL 버튼 + 진짜 paid order
 - [ ] (선택) 라이브 모드 실 USDC 결제 1회 BaseScan에 찍힘
 
-8개 다 체크되면 **현장 가서 그대로 쏘면 됩니다.**
+10개 다 체크되면 **현장 가서 그대로 쏘면 됩니다.**
 
 ---
 
@@ -219,9 +317,12 @@ pnpm dev
 |---|---|
 | `README.md` | 레포 최상단 한 장 요약 |
 | `docs/DEMO_SCRIPT.md` | 90초 발표 대본 + Q&A |
+| `docs/DEMO_SCENARIOS.md` | 시나리오 H (크로스보더) 포함 8개 시나리오 |
 | `docs/ARCHITECTURE.md` | 심층 아키텍처 |
 | `docs/PITCH_DECK.html` | 10슬라이드 데크 |
 | `docs/REHEARSAL_CHECKLIST.md` | 4/24~4/25 체크리스트 |
+| `docs/RECORDING_AND_TEST_GUIDE.md` | 녹화 샷리스트 + 드라이런 (combo) |
+| `docs/SHOPIFY_INTEGRATION.md` | Shopify Dev Dashboard 앱 등록 가이드 |
 | `docs/TEST_GUIDE.md` | 이 파일 — 직접 손으로 테스트 |
 
 ## 부록 B. 빠른 명령 모음
