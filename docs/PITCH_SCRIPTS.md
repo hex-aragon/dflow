@@ -384,15 +384,15 @@
 
 ---
 
-## Slide 9 · Roadmap (30s)
+## Slide 9 · What's next — early ideas (30s)
 
-**Title** — *"Today's transaction is week one. Here's the rest."*
+**Title** — *"A few directions we may explore."*  *(early ideas, not promises)*
 
 ### 🇺🇸 EN
-> Roadmap. Week two — register on Virtuals ACP Sandbox once approved, ship a Farcaster Frame, build a swipe-based taste model. Month two — onboard ten Korean micro-vendors with real Shopify keys. Quarter two — cross-cluster agents bidding across commerce, logistics, and curation simultaneously. Mainnet USDC. KYC-less remittance corridor.
+> These are early ideas — not promises. We may try some, drop others. A few directions. Connect to an open agent marketplace. Try a small SNS mini-app. Onboard real Korean sellers. Move from testnet to mainnet someday. Borderless USDC payments.
 
 ### 🇰🇷 KO
-> 로드맵. 2주 — Virtuals ACP Sandbox 등록 승인 받자마자 가입, Farcaster Frame 출시, swipe 기반 취향 모델. 2개월 — 한국 마이크로 벤더 10곳에 진짜 Shopify 키로 온보딩. 2분기 — commerce·logistics·curation 클러스터를 동시에 입찰하는 cross-cluster 에이전트. 메인넷 USDC. KYC 없는 송금 코리더.
+> 이건 아직 초기 아이디어입니다. 다 한다는 약속은 아니고요. 몇 가지 방향만 말씀드릴게요. 오픈 에이전트 마켓플레이스에 연결. 작은 SNS 미니앱 시도. 실제 한국 셀러 온보딩. 언젠가 테스트넷에서 메인넷으로. 국경 없는 USDC 결제.
 
 ---
 
