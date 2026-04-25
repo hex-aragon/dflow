@@ -104,6 +104,9 @@
 > 라이브 데모 권장 입력: **`파란 반팔 셔츠 50달러 이하 M 미국 일본 프랑스 다 비교해줘`** (Scenario H — 크로스보더)
 
 ### 🇺🇸 EN (live narration over 120s)
+> *(Open the dashboard, sweep across once — left to right)*
+> Quick orientation. **Left** — the user chats with the buyer agent. **Center top** — seller quote cards. The buyer picks one here. **Center bottom** — the agent-to-agent message log: discovery, RFQ, quote, negotiation, settlement. **Right** — the seller's Shopify Admin: this is exactly what the human seller sees in their inbox after a payment lands.
+>
 > *(Click preset 1 — cross-border)*
 > I type a Korean sentence — "blue short-sleeve shirt under fifty dollars, size M, compare US, Japan, France." Three sellers respond in real time — Brooklyn US, Harajuku Japan, Le Marais France. Each with their own customs rate, shipping cost, and persona.
 >
@@ -126,6 +129,9 @@
 > Real chain. Real Shopify Admin API call. Real tracking number. The seller never saw a wallet.
 
 ### 🇰🇷 KO (라이브 내레이션, 120s)
+> *(대시보드 열고 좌→우로 한 번 훑기)*
+> 화면 빠르게 안내드립니다. **왼쪽** — 사용자가 구매 에이전트에게 일을 시키는 채팅창. **중앙 위** — 셀러 견적 카드, 사용자가 여기서 하나 고릅니다. **중앙 아래** — 에이전트끼리 주고받는 메시지 로그: 디스커버리, RFQ, 견적, 협상, 결제까지 한 줄씩. **오른쪽** — 셀러의 Shopify Admin, 결제가 떨어지면 진짜 셀러가 받아보는 화면 그대로입니다.
+>
 > *(프리셋 1번 클릭 — 크로스보더)*
 > 한국어로 입력합니다 — "파란 반팔 셔츠 50달러 이하 M, 미국·일본·프랑스 다 비교해줘." 셀러 셋이 실시간 응답 — 브루클린 US, 하라주쿠 JP, 르 마레 FR. 통관율, 배송비, 퍼소나가 다 다릅니다.
 >
