@@ -17,6 +17,8 @@ export interface QuoteVM {
   seller_note?: string;
   score?: number;
   isBest?: boolean;
+  negotiated_from?: number;
+  match_reason?: string;
 }
 
 interface ReputationVM {
@@ -81,10 +83,24 @@ export function QuoteCard({
         </div>
         <div className="price-row">
           <span className="price">{fmtPrice(q.price_usdc)} USDC</span>
+          {typeof q.negotiated_from === "number" && q.negotiated_from > q.price_usdc && (
+            <span
+              className="strike"
+              style={{ marginLeft: 6, opacity: 0.55, textDecoration: "line-through", fontSize: 12 }}
+              title="negotiated down from this"
+            >
+              {fmtPrice(q.negotiated_from)}
+            </span>
+          )}
           {typeof q.score === "number" && (
             <span className="score">score {q.score.toFixed(2)}</span>
           )}
         </div>
+        {q.match_reason && (
+          <div className="match-reason" style={{ fontSize: 11, opacity: 0.75, marginTop: 4 }}>
+            ✨ {q.match_reason}
+          </div>
+        )}
         {rep && (
           <a
             className="rep-badge"

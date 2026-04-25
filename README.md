@@ -5,32 +5,34 @@
 An on-chain AI personal shopper that **owns a USDC wallet on Base**, discovers seller agents via Virtuals ACP, negotiates in parallel, and settles with x402 — triggering a real-looking Shopify order the moment the transaction confirms.
 
 ```
-You  ─▶ "minimal office shirt under $40, size M"  ─▶ Buyer Agent
-                                                       │
-                                                       ▼  Flock.io (qwen3-30b)
-                                                     Intent JSON
-                                                       │
-                                                       ▼  Virtuals ACP (HTTP fallback)
+User  ─▶ "minimal office shirt under $40, size M"  ─▶ Buyer Agent
+                                                        │
+                                                        ▼  Flock.io qwen3 ① Intent parse
+                                                        ▼  Flock.io qwen3 ② Seller PR pitches
+                                                        ▼  ACP-envelope over HTTP (cluster:commerce)
                               ┌────────────┬──────────┴──────────┬────────────┐
                               ▼            ▼                     ▼            ▼
-                           Seller A      Seller B              Seller C   (RFQ in parallel)
+                           Seller A     Seller B              Seller C   (parallel RFQ)
+                          aggressive    warm                  luxury
                               │            │                     │
-                              └──── QUOTEs ┴─────────────────────┘
+                              └──── QUOTE ◀──────────────────────┘
                                           │
-                                          ▼  scoring.ts
-                                     Ranked Quotes
+                                          ▼  Flock.io qwen3 ③ "Why this match" (per quote)
+                                          ▼  scoring.ts (initial rank)
+                                          ▼  Flock.io qwen3 ④ Buyer haggle message (per seller)
+                                          ▼  ACP NEGOTIATE → seller /api/negotiate
+                                          ▼  Flock.io qwen3 ⑤ Seller counter offer (persona-aware)
+                                          ▼  scoring.ts (post-negotiation re-rank)
                                           │
-                                     [ user picks one ]
+                                     [ user picks Buy ]
                                           │
-                                          ▼  Coinbase AgentKit
-                                     USDC transfer on Base Sepolia
-                                          │
-                                          ▼  tx confirmed
-                                     BaseScan URL opens
-                                          │
-                                          ▼
-                              Seller-side "Shopify Admin" waterfall:
-                              order ▸ email ▸ inventory ▸ EMS label ▸ in-transit
+                                          ▼  ACP ORDER → seller /api/order
+                                          ◀  HTTP 402 + x402 challenge
+                                          ▼  AgentKit/ViemWalletProvider — USDC transfer (Base Sepolia)
+                                          ▼  receipt → seller verifies tx → Shopify cascade
+                                          ▼  ERC-8004 ReputationRegistry.recordInteraction(seller, amt, txHash)
+                                          ▼  Flock.io qwen3 ⑥ Style brief (3 bullet outfit ideas)
+                                          ▼  BaseScan tx + reputation badge update
 ```
 
 ## Quick start (hackathon day)
@@ -50,13 +52,15 @@ Open http://localhost:3000 and type `"미니멀 오피스 셔츠 40달러 이하
 
 ## Tech stack
 
-| Layer | Choice | Why |
+| Layer | Choice | Used where |
 |---|---|---|
-| LLM | **Flock.io** `qwen3-30b-a3b-instruct-2507` | Hackathon-mandated provider |
-| Wallet | **Coinbase AgentKit** + CDP Smart Wallet | Agent-owned USDC on Base |
-| A2A | **Virtuals ACP** (`@virtuals-protocol/acp-node`) → HTTP fallback | Sandbox-first, demo-safe |
-| Settlement | **x402** on Base Sepolia USDC | HTTP-native M2M payments |
-| UI | Next.js 14 App Router · Tailwind · SSE | Streaming everything |
+| LLM | **Flock.io** `qwen3-30b-a3b-instruct-2507` | intent parse · seller PR · match explanation · **buyer haggle msg** · **seller counter offer** · post-purchase style brief — 6~9 calls / order |
+| Wallet | **Coinbase AgentKit** `ViemWalletProvider` | Every USDC transfer goes through `agentkit.sendTransaction` (visible at `GET /api/wallet → provider`) |
+| Faucet | **Coinbase CDP** `cdp.evm.requestFaucet` | One-click 🚰 button on the wallet badge — 1 USDC / claim, 10 / 24h |
+| A2A | **Virtuals ACP**-compatible envelope over HTTP (`x-acp-message-id`, `sender`, `receiver`, `type`, `conversation-id`) | Every buyer↔seller message is ACP-labelled; swap to ACP sandbox is 1-line |
+| Settlement | **x402** on Base Sepolia USDC | seller `/api/order` returns `402 + challenge headers`; buyer pays + retries |
+| Reputation | **ERC-8004**-style `ReputationRegistry` (own contract) | `0x6e5C5c2A712f7031d72b566e83B39b1e790b50Dc` — `recordInteraction()` after every payment |
+| UI | Next.js 14 App Router · SSE | All agent events streamed live (intent → quotes → match → negotiation → payment → reputation → brief) |
 
 ## Repo layout
 
@@ -82,13 +86,18 @@ dflow/
 
 See `docs/ARCHITECTURE.md` for the full fallback matrix.
 
-## Live sample transaction
+## Live sample transactions
 
-After your first real payment, replace this line:
+- Sample USDC payment: https://sepolia.basescan.org/tx/0xff92fcbf3c2dcb4d7317df7e473f4c888a801a2de7a55398f3974adb783c21c2
+- ReputationRegistry contract: https://sepolia.basescan.org/address/0x6e5C5c2A712f7031d72b566e83B39b1e790b50Dc
+- Sample reputation tx: https://sepolia.basescan.org/tx/0x7c1308a051b537a7620a1dcf26d3ef81250a511966d5552f7269d4da3e695c74
 
-```
-https://sepolia.basescan.org/tx/<paste-your-hash>
-```
+## More docs
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — full system architecture
+- [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — 90-second pitch script
+- [`docs/DEMO_SCENARIOS.md`](docs/DEMO_SCENARIOS.md) — 3 extended demo flows (negotiation · trust · faucet)
+- [`docs/SHOPIFY_INTEGRATION.md`](docs/SHOPIFY_INTEGRATION.md) — guide for swapping the Shopify mock for real Admin API
 
 ## Team
 

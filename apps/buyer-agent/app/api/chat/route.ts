@@ -13,12 +13,24 @@ import {
   rankQuotes,
   createSSEStream,
   sseHeaders,
+  generateNegotiationOpening,
+  generateMatchExplanation,
+  generateSellerPitch,
+  newAcpEnvelope,
+  acpHeaders,
   type QuoteResponse,
   type RFQ,
   type Quote,
 } from "@styleagent/shared";
 import { SELLER_REGISTRY, getBuyerIdentity } from "@/lib/agents";
 import { saveQuote } from "@/lib/quotes-store";
+
+// Persona map mirrors apps/seller-agent/src/lib/inventory.ts
+const SELLER_PERSONA: Record<string, "aggressive" | "warm" | "luxury"> = {
+  "seller-ddm-a": "aggressive",
+  "seller-ddm-b": "warm",
+  "seller-ddm-c": "luxury",
+};
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,14 +39,25 @@ export const maxDuration = 60;
 async function sendRFQ(
   sellerEndpoint: string,
   sellerId: string,
+  buyerAgentId: string,
   rfq: RFQ,
 ): Promise<QuoteResponse> {
   const url = `${sellerEndpoint.replace(/\/$/, "")}/api/rfq`;
+  const env = newAcpEnvelope({
+    conversationId: rfq.rfq_id,
+    senderAgent: buyerAgentId,
+    receiverAgent: sellerId,
+    messageType: "RFQ",
+  });
   const res = await fetch(url, {
     method: "POST",
-    headers: { "content-type": "application/json", "x-seller-id": sellerId },
+    headers: {
+      "content-type": "application/json",
+      "x-seller-id": sellerId,
+      ...acpHeaders(env),
+    },
     body: JSON.stringify(rfq),
-    signal: AbortSignal.timeout(7000),
+    signal: AbortSignal.timeout(15000),
   });
   if (!res.ok) {
     return {
@@ -43,6 +66,51 @@ async function sendRFQ(
     };
   }
   return (await res.json()) as QuoteResponse;
+}
+
+interface CounterReply {
+  seller_agent_id: string;
+  seller_name: string;
+  outcome: "accept" | "partial" | "reject";
+  llm_discount_bp: number;
+  applied_discount_bp: number;
+  capped_by_floor: boolean;
+  original_price_usdc: number;
+  final_price_usdc: number;
+  message: string;
+  persona: string;
+}
+
+async function sendNegotiate(
+  sellerEndpoint: string,
+  sellerId: string,
+  buyerAgentId: string,
+  conversationId: string,
+  body: { quote_id: string; original_price_usdc: number; buyer_message: string; language: "ko" | "en" },
+): Promise<CounterReply | null> {
+  const url = `${sellerEndpoint.replace(/\/$/, "")}/api/negotiate`;
+  const env = newAcpEnvelope({
+    conversationId,
+    senderAgent: buyerAgentId,
+    receiverAgent: sellerId,
+    messageType: "NEGOTIATE",
+  });
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-seller-id": sellerId,
+        ...acpHeaders(env),
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as CounterReply;
+  } catch {
+    return null;
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -59,18 +127,29 @@ export async function POST(req: NextRequest) {
       const intent = await parseIntent(userText || "casual shirt under $50");
       send("intent_parsed", intent);
 
-      // 2 — seller discovery
+      // 2 — seller discovery + LLM persona pitches (parallel)
       send("status", { step: "discovering_sellers" });
       const buyer = getBuyerIdentity();
       const buyerWallet = process.env.BUYER_AGENT_WALLET_ADDRESS ?? "0x0";
+      const pitches = await Promise.all(
+        SELLER_REGISTRY.map((s) =>
+          generateSellerPitch({
+            sellerName: s.name,
+            persona: SELLER_PERSONA[s.agent_id] ?? "warm",
+            language: intent.language,
+          }).catch(() => null),
+        ),
+      );
       send("sellers_found", {
         count: SELLER_REGISTRY.length,
-        sellers: SELLER_REGISTRY.map((s) => ({
+        sellers: SELLER_REGISTRY.map((s, i) => ({
           agent_id: s.agent_id,
           name: s.name,
           wallet: s.wallet,
+          persona: SELLER_PERSONA[s.agent_id] ?? "warm",
+          pitch: pitches[i] ?? null,
         })),
-        adapter: process.env.ACP_DISABLE === "1" ? "http-fallback" : "acp-preferred",
+        adapter: process.env.ACP_DISABLE === "1" ? "acp-envelope-over-http" : "acp-preferred",
       });
 
       // 3 — broadcast RFQ in parallel
@@ -95,7 +174,7 @@ export async function POST(req: NextRequest) {
         SELLER_REGISTRY.map(async (seller) => {
           const started = Date.now();
           try {
-            const resp = await sendRFQ(seller.endpoint, seller.agent_id, rfq);
+            const resp = await sendRFQ(seller.endpoint, seller.agent_id, buyer.agent_id, rfq);
             return { seller, resp, latency_ms: Date.now() - started };
           } catch (err) {
             return {
@@ -115,6 +194,7 @@ export async function POST(req: NextRequest) {
       );
 
       const quotes: Quote[] = [];
+      const sellersById = new Map(SELLER_REGISTRY.map((s) => [s.agent_id, s]));
       for (const { seller, resp, latency_ms } of responses) {
         if (resp.type === "QUOTE") {
           const q: Quote = { ...resp.quote, seller_agent_id: seller.agent_id, seller_name: seller.name };
@@ -143,9 +223,27 @@ export async function POST(req: NextRequest) {
         return;
       }
 
-      // 4 — rank
-      const ranked = rankQuotes(quotes, intent);
+      // 3.5 — Match explanations (LLM, parallel, best-effort)
+      send("status", { step: "explaining_matches" });
+      const matchTexts = await Promise.all(
+        quotes.map((q) =>
+          generateMatchExplanation({
+            intent: { category: intent.category, style_tags: intent.style_tags, language: intent.language },
+            product: { title: q.title, tags: [] },
+          }).catch(() => null),
+        ),
+      );
+      quotes.forEach((q, i) => {
+        if (matchTexts[i]) {
+          (q as Quote & { match_reason?: string }).match_reason = matchTexts[i] ?? undefined;
+          send("match_explained", { quote_id: q.quote_id, reason: matchTexts[i] });
+        }
+      });
+
+      // 4 — initial rank
+      let ranked = rankQuotes(quotes, intent);
       send("scoring_done", {
+        round: "initial",
         ranked: ranked.map((r) => ({
           quote_id: r.quote.quote_id,
           score: r.score,
@@ -153,7 +251,100 @@ export async function POST(req: NextRequest) {
         })),
       });
 
-      // 5 — final snapshot with everything the UI needs
+      // 4.5 — Negotiation phase (LLM): ask the most expensive seller for a discount,
+      // then in parallel poke the others. Emits negotiation_message events for the
+      // UI's negotiation log.
+      send("status", { step: "negotiating" });
+      const sortedByPrice = [...quotes].sort((a, b) => b.price_usdc - a.price_usdc);
+      const competingPrices = quotes.map((q) => q.price_usdc).sort((a, b) => a - b);
+
+      const negotiationOutcomes: Array<{
+        quote_id: string;
+        new_price_usdc?: number;
+        outcome: string;
+      }> = [];
+
+      for (const targetQuote of sortedByPrice) {
+        const seller = sellersById.get(targetQuote.seller_agent_id);
+        if (!seller) continue;
+        const others = competingPrices.filter((p) => p !== targetQuote.price_usdc);
+        const opening = await generateNegotiationOpening({
+          intent,
+          targetSellerName: seller.name,
+          targetPriceUsdc: targetQuote.price_usdc,
+          competingPrices: others.slice(0, 2),
+        });
+        send("negotiation_message", {
+          from: "buyer",
+          to: seller.agent_id,
+          to_name: seller.name,
+          message_type: "NEGOTIATE",
+          text: opening,
+          quote_id: targetQuote.quote_id,
+        });
+        const counter = await sendNegotiate(
+          seller.endpoint,
+          seller.agent_id,
+          buyer.agent_id,
+          rfq.rfq_id,
+          {
+            quote_id: targetQuote.quote_id,
+            original_price_usdc: targetQuote.price_usdc,
+            buyer_message: opening,
+            language: intent.language,
+          },
+        );
+        if (!counter) {
+          send("negotiation_message", {
+            from: seller.agent_id,
+            from_name: seller.name,
+            to: "buyer",
+            message_type: "ERROR",
+            text: "(seller unreachable for negotiation)",
+            quote_id: targetQuote.quote_id,
+          });
+          continue;
+        }
+        send("negotiation_message", {
+          from: seller.agent_id,
+          from_name: seller.name,
+          to: "buyer",
+          message_type: "COUNTER",
+          text: counter.message,
+          quote_id: targetQuote.quote_id,
+          outcome: counter.outcome,
+          original_price_usdc: counter.original_price_usdc,
+          final_price_usdc: counter.final_price_usdc,
+          discount_bp_applied: counter.applied_discount_bp,
+          capped_by_floor: counter.capped_by_floor,
+          persona: counter.persona,
+        });
+        if (counter.final_price_usdc < targetQuote.price_usdc) {
+          // Mutate the in-memory quote and its persisted form so /api/accept uses the new price
+          const before = targetQuote.price_usdc;
+          targetQuote.price_usdc = counter.final_price_usdc;
+          (targetQuote as Quote & { negotiated_from?: number }).negotiated_from = before;
+          saveQuote(targetQuote, seller.endpoint, seller.wallet);
+        }
+        negotiationOutcomes.push({
+          quote_id: targetQuote.quote_id,
+          new_price_usdc: counter.final_price_usdc,
+          outcome: counter.outcome,
+        });
+      }
+
+      // 5 — re-rank with negotiated prices
+      ranked = rankQuotes(quotes, intent);
+      send("scoring_done", {
+        round: "post_negotiation",
+        ranked: ranked.map((r) => ({
+          quote_id: r.quote.quote_id,
+          score: r.score,
+          breakdown: r.breakdown,
+        })),
+      });
+
+      // 6 — final snapshot with everything the UI needs
       send("final", {
         ok: true,
         rfq_id: rfq.rfq_id,
@@ -164,6 +355,7 @@ export async function POST(req: NextRequest) {
           score: r.score,
           breakdown: r.breakdown,
         })),
+        negotiation: negotiationOutcomes,
       });
       close();
     } catch (err) {

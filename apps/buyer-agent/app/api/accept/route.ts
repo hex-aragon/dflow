@@ -18,6 +18,9 @@ import {
   recordInteraction,
   getAgentReputation,
   isReputationEnabled,
+  generateStyleBrief,
+  newAcpEnvelope,
+  acpHeaders,
   type OrderRequest,
   type OrderReceipt,
 } from "@styleagent/shared";
@@ -64,11 +67,18 @@ export async function POST(req: NextRequest) {
       const sellerAgentId = quote.seller_agent_id;
       send("order_sent", { url: orderUrl, body: orderBody, seller_agent_id: sellerAgentId });
 
+      const orderEnv = newAcpEnvelope({
+        conversationId: stored.quote.rfq_id ?? quote_id,
+        senderAgent: "buyer-styleagent-001",
+        receiverAgent: sellerAgentId,
+        messageType: "ORDER",
+      });
       const first = await fetch(orderUrl, {
         method: "POST",
         headers: {
           "content-type": "application/json",
           "x-seller-id": sellerAgentId,
+          ...acpHeaders(orderEnv),
         },
         body: JSON.stringify(orderBody),
       });
@@ -125,6 +135,12 @@ export async function POST(req: NextRequest) {
       });
 
       // ---- Step 3: retry the order with payment proof --------------------
+      const orderRetryEnv = newAcpEnvelope({
+        conversationId: stored.quote.rfq_id ?? quote_id,
+        senderAgent: "buyer-styleagent-001",
+        receiverAgent: sellerAgentId,
+        messageType: "ORDER",
+      });
       const retried = await fetch(orderUrl, {
         method: "POST",
         headers: {
@@ -132,6 +148,7 @@ export async function POST(req: NextRequest) {
           "x-seller-id": sellerAgentId,
           "x-payment-tx": payment.tx_hash,
           "x-payment-nonce": challenge.nonce,
+          ...acpHeaders(orderRetryEnv),
         },
         body: JSON.stringify({
           ...orderBody,
@@ -166,13 +183,32 @@ export async function POST(req: NextRequest) {
           );
           if (reputation_record) {
             send("reputation_recorded", reputation_record);
-            reputation_after = await getAgentReputation(wallet, recipient);
+            // Force the read at the exact block we wrote in so stale RPC
+            // replicas can't return pre-write state.
+            reputation_after = await getAgentReputation(wallet, recipient, {
+              minBlock: reputation_record.block_number
+                ? BigInt(reputation_record.block_number)
+                : undefined,
+              retries: 3,
+            });
             if (reputation_after) send("reputation_updated", reputation_after);
           }
         } catch (err) {
           send("reputation_failed", { message: (err as Error).message });
         }
       }
+
+      // ---- Step 5: LLM style brief (best-effort, language-aware) ----------
+      const lang: "ko" | "en" =
+        ((quote as { intent?: { language?: "ko" | "en" } }).intent?.language) ||
+        (typeof navigator !== "undefined" ? "en" : "en");
+      send("status", { step: "generating_style_brief" });
+      const styleBrief = await generateStyleBrief({
+        productTitle: quote.title,
+        productTags: [],
+        language: lang,
+      }).catch(() => null);
+      if (styleBrief) send("style_brief", { text: styleBrief, language: lang });
 
       send("final", {
         ok: true,
@@ -183,6 +219,7 @@ export async function POST(req: NextRequest) {
         email_preview_url: `${seller_endpoint}/api/order/${retriedJson.receipt.order_id}/email`,
         reputation_record,
         reputation_after,
+        style_brief: styleBrief,
       });
       close();
     } catch (err) {

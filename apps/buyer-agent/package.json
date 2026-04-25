@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@coinbase/agentkit": "0.10.4",
     "@coinbase/cdp-sdk": "^1.48.2",
     "@styleagent/shared": "workspace:*",
     "nanoid": "^5.0.7",

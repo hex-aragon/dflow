@@ -39,6 +39,8 @@ export interface AgentWallet {
   getPublicClient?: () => EvmPublicClient;
   /** Wallet client (signer) for arbitrary contract writes. */
   getWalletClient?: () => EvmWalletClient;
+  /** Identifier of the underlying signer ("AgentKit/ViemWalletProvider", etc). */
+  getProviderName?: () => string;
 }
 
 export const BASE_SEPOLIA_USDC_ADDR = "0x036CbD53842c5426634e7929541eC2318f3dCF7e" as const;
@@ -94,6 +96,7 @@ function makeDemoWallet(): AgentWallet {
     mode: "demo",
     getAddress: () => state.address,
     getNetwork: () => ({ networkId: process.env.NETWORK_ID ?? "base-sepolia" }),
+    getProviderName: () => "demo",
     async getUsdcBalance() {
       return Number(state.balance.toFixed(2));
     },
@@ -137,12 +140,44 @@ function makeEoaWallet(): AgentWallet {
     transport: http(rpcUrl),
   });
 
+  // Wrap viem WalletClient in Coinbase AgentKit's ViemWalletProvider so the
+  // on-chain settlement path actually runs through @coinbase/agentkit. Falls
+  // back to raw viem if AgentKit isn't installed at runtime.
+  let agentkitProvider: any = null;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const ak = require("@coinbase/agentkit");
+    if (ak?.ViemWalletProvider) {
+      agentkitProvider = new ak.ViemWalletProvider(walletClient as any);
+    }
+  } catch {
+    agentkitProvider = null;
+  }
+
+  const sendTx = async (to: Address, data: `0x${string}`): Promise<Hash> => {
+    if (agentkitProvider) {
+      return (await agentkitProvider.sendTransaction({
+        to,
+        data,
+        value: 0n,
+      })) as Hash;
+    }
+    return walletClient.sendTransaction({
+      account,
+      chain: baseSepolia,
+      to,
+      data,
+    });
+  };
+
   return {
     mode: "eoa",
     getAddress: () => account.address,
     getNetwork: () => ({ networkId: process.env.NETWORK_ID ?? "base-sepolia" }),
     getPublicClient: () => publicClient,
     getWalletClient: () => walletClient,
+    getProviderName: () =>
+      agentkitProvider ? "AgentKit/ViemWalletProvider" : "viem-direct",
     async getUsdcBalance() {
       const raw = (await publicClient.readContract({
         address: BASE_SEPOLIA_USDC_ADDR,
@@ -159,12 +194,7 @@ function makeEoaWallet(): AgentWallet {
         functionName: "transfer",
         args: [to as Address, value],
       });
-      const hash: Hash = await walletClient.sendTransaction({
-        account,
-        chain: baseSepolia,
-        to: BASE_SEPOLIA_USDC_ADDR,
-        data,
-      });
+      const hash = await sendTx(BASE_SEPOLIA_USDC_ADDR, data);
       const receipt = await publicClient.waitForTransactionReceipt({ hash });
       return {
         tx_hash: hash,
@@ -250,11 +280,13 @@ export async function getWalletInfo(w: AgentWallet): Promise<{
   network: string;
   usdc_balance: number;
   mode: "live" | "eoa" | "demo";
+  provider: string;
 }> {
   return {
     address: w.getAddress(),
     network: w.getNetwork().networkId,
     usdc_balance: await w.getUsdcBalance(),
     mode: w.mode,
+    provider: w.getProviderName?.() ?? "unknown",
   };
 }

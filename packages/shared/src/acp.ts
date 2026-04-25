@@ -7,6 +7,78 @@
 import { nanoid } from "nanoid";
 import type { Intent, Quote, QuoteResponse, RFQ } from "./types";
 
+// ---- ACP message envelope --------------------------------------------------
+// Even when not running against the Virtuals ACP sandbox, every buyer↔seller
+// HTTP call is wrapped in ACP-compatible envelope headers so that messages on
+// the wire are introspectable and replayable into a real ACP transport later.
+
+export const ACP_VERSION = "1.0";
+export type AcpMessageType =
+  | "RFQ"
+  | "QUOTE"
+  | "NO_MATCH"
+  | "NEGOTIATE"
+  | "COUNTER"
+  | "ORDER"
+  | "RECEIPT";
+
+export interface AcpEnvelope {
+  message_id: string;
+  conversation_id: string;
+  sender_agent: string;
+  receiver_agent: string;
+  message_type: AcpMessageType;
+  acp_version: string;
+  acp_env: string;
+}
+
+export function acpHeaders(env: AcpEnvelope): Record<string, string> {
+  return {
+    "x-acp-version": env.acp_version,
+    "x-acp-env": env.acp_env,
+    "x-acp-message-id": env.message_id,
+    "x-acp-conversation-id": env.conversation_id,
+    "x-acp-sender-agent": env.sender_agent,
+    "x-acp-receiver-agent": env.receiver_agent,
+    "x-acp-message-type": env.message_type,
+  };
+}
+
+export function newAcpEnvelope(opts: {
+  conversationId?: string;
+  senderAgent: string;
+  receiverAgent: string;
+  messageType: AcpMessageType;
+}): AcpEnvelope {
+  return {
+    message_id: `acp_${nanoid(12)}`,
+    conversation_id: opts.conversationId ?? `conv_${nanoid(10)}`,
+    sender_agent: opts.senderAgent,
+    receiver_agent: opts.receiverAgent,
+    message_type: opts.messageType,
+    acp_version: ACP_VERSION,
+    acp_env: process.env.ACP_ENV ?? "sandbox-fallback",
+  };
+}
+
+export function readAcpEnvelopeFromHeaders(h: Headers): AcpEnvelope | null {
+  const message_id = h.get("x-acp-message-id");
+  const conversation_id = h.get("x-acp-conversation-id");
+  const sender_agent = h.get("x-acp-sender-agent");
+  const receiver_agent = h.get("x-acp-receiver-agent");
+  const message_type = h.get("x-acp-message-type") as AcpMessageType | null;
+  if (!message_id || !sender_agent || !receiver_agent || !message_type) return null;
+  return {
+    message_id,
+    conversation_id: conversation_id ?? message_id,
+    sender_agent,
+    receiver_agent,
+    message_type,
+    acp_version: h.get("x-acp-version") ?? ACP_VERSION,
+    acp_env: h.get("x-acp-env") ?? "sandbox-fallback",
+  };
+}
+
 export interface SellerRef {
   agent_id: string;
   name: string;
@@ -50,11 +122,21 @@ const httpAdapter: A2AAdapter = {
   },
   async sendRFQ(seller, rfq) {
     const url = `${seller.endpoint.replace(/\/$/, "")}/api/rfq`;
+    const env = newAcpEnvelope({
+      conversationId: rfq.rfq_id,
+      senderAgent: rfq.buyer_agent_id,
+      receiverAgent: seller.agent_id,
+      messageType: "RFQ",
+    });
     const res = await fetch(url, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-seller-id": seller.agent_id },
+      headers: {
+        "content-type": "application/json",
+        "x-seller-id": seller.agent_id,
+        ...acpHeaders(env),
+      },
       body: JSON.stringify(rfq),
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) {
       return {

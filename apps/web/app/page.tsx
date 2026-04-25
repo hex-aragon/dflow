@@ -86,10 +86,50 @@ export default function Home() {
             "sellers",
             `[ACP/${data.adapter}] discovered ${data.count} seller agents on cluster:commerce`,
           );
-          (data.sellers ?? []).forEach((s: any) =>
-            pushLog("sellers", `  · ${s.agent_id}  ${s.name}`),
+          (data.sellers ?? []).forEach((s: any) => {
+            pushLog("sellers", `  · ${s.agent_id}  ${s.name} [${s.persona}]`);
+            if (s.pitch) pushLog("sellers", `    💬 ${s.pitch}`);
+          });
+          break;
+        case "match_explained":
+          pushLog("intent", `[Flock] match ${data.quote_id}: ${data.reason}`);
+          setQuotes((cur) =>
+            cur.map((q) =>
+              q.quote_id === data.quote_id ? { ...q, match_reason: data.reason } : q,
+            ),
           );
           break;
+        case "negotiation_message": {
+          const fromTag = data.from === "buyer" ? "Buyer" : (data.from_name ?? data.from);
+          const toTag = data.to === "buyer" ? "Buyer" : data.to;
+          if (data.message_type === "NEGOTIATE") {
+            pushLog("rfq", `[NEGOTIATE] ${fromTag} → ${toTag}`);
+            pushLog("muted", `    💬 "${data.text}"`);
+          } else if (data.message_type === "COUNTER") {
+            const tag = data.outcome === "reject" ? "REJECT" : data.outcome === "accept" ? "ACCEPT" : "COUNTER";
+            const priceStr =
+              typeof data.final_price_usdc === "number"
+                ? `  $${data.original_price_usdc.toFixed(6)} → $${data.final_price_usdc.toFixed(6)} (-${data.discount_bp_applied}bp${data.capped_by_floor ? ", capped" : ""})`
+                : "";
+            pushLog(
+              data.outcome === "reject" ? "nomatch" : "quote",
+              `[${tag}] ${fromTag} → Buyer  [${data.persona}]${priceStr}`,
+            );
+            pushLog("muted", `    💬 "${data.text}"`);
+            if (typeof data.final_price_usdc === "number") {
+              setQuotes((cur) =>
+                cur.map((q) =>
+                  q.quote_id === data.quote_id
+                    ? { ...q, price_usdc: data.final_price_usdc, negotiated_from: data.original_price_usdc }
+                    : q,
+                ),
+              );
+            }
+          } else {
+            pushLog("nomatch", `[${data.message_type}] ${fromTag}: ${data.text}`);
+          }
+          break;
+        }
         case "job_initiated":
           pushLog(
             "rfq",
@@ -128,10 +168,11 @@ export default function Home() {
           break;
         case "scoring_done": {
           const ranked = data.ranked as Array<{ quote_id: string; score: number }>;
+          const roundTag = data.round === "post_negotiation" ? "post-negotiation" : "initial";
           if (ranked.length > 0) {
             pushLog(
               "success",
-              `[score] winner=${ranked[0].quote_id} (${ranked[0].score.toFixed(3)})  tied=${ranked.length - 1}`,
+              `[score:${roundTag}] winner=${ranked[0].quote_id} (${ranked[0].score.toFixed(3)})`,
             );
           }
           setQuotes((cur) => {
@@ -230,6 +271,27 @@ export default function Home() {
             const next = new Set(cur);
             if (payingId) next.add(payingId);
             return next;
+          });
+          break;
+        case "reputation_recording":
+          pushLog("rfq", `[ERC-8004] recording interaction with ${data.seller_agent_wallet}…`);
+          break;
+        case "reputation_recorded":
+          pushLog(
+            "success",
+            `[ERC-8004 tx] ${data.tx_hash}  block=${data.block_number ?? "?"}  registry=${data.registry}`,
+          );
+          break;
+        case "reputation_updated":
+          pushLog(
+            "intent",
+            `[ERC-8004] seller now has ${data.interactionCount} deals · ${data.totalVolumeUsdc.toFixed(6)} USDC volume`,
+          );
+          break;
+        case "style_brief":
+          pushLog("intent", `[Flock] Style brief:`);
+          (data.text ?? "").split("\n").forEach((ln: string) => {
+            if (ln.trim()) pushLog("muted", `    ${ln}`);
           });
           break;
         case "final":

@@ -9,10 +9,20 @@ export interface ChatMessage {
 }
 
 const PRESETS = [
+  // 한국어
   "미니멀 오피스 셔츠 40달러 이하 M 사이즈",
-  "street oversized black tee under $50",
-  "여름 린넨 셔츠 베이지 $60 이하",
-  "casual summer dress under 80 usdc",
+  "여름 린넨 셔츠 베이지 60달러 이하",
+  "스트릿 오버사이즈 블랙 후디 70달러 이하 L",
+  "포멀 정장 자켓 150달러 이하 M",
+  "베이지 와이드 슬랙스 50달러 이하 L",
+  "페미닌 미디 원피스 80달러 이하 S",
+  // English
+  "minimal black hoodie under 45 usdc size M",
+  "casual summer dress under 80 usdc size S",
+  "street oversized white tee under 30 usdc size L",
+  "office wide-leg pants beige under 60 usdc size M",
+  "winter wool coat black under 200 usdc size L",
+  "minimal accessory bag under 35 usdc",
 ];
 
 export function ChatPanel({

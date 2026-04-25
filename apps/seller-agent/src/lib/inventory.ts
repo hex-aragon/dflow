@@ -1,5 +1,5 @@
 import products from "@styleagent/shared/data/products.json";
-import type { Product, Intent, Quote } from "@styleagent/shared";
+import type { Product, Intent, Quote, SellerPersona } from "@styleagent/shared";
 import { nanoid } from "nanoid";
 
 export interface SellerProfile {
@@ -9,6 +9,9 @@ export interface SellerProfile {
   discount_bp: number; // basis points off retail
   base_ship_days: number;
   hash_salt: string; // alters which SKUs this seller "carries"
+  persona: SellerPersona;
+  /** Floor discount (bp) the seller will refuse to go below in negotiation. */
+  negotiation_floor_bp: number;
 }
 
 /**
@@ -23,6 +26,8 @@ export const SELLER_PROFILES: Record<string, SellerProfile> = {
     discount_bp: 0,
     base_ship_days: 3,
     hash_salt: "alpha",
+    persona: "aggressive",
+    negotiation_floor_bp: 1000, // willing to go up to 10% off
   },
   "seller-ddm-b": {
     seller_id: "seller-ddm-b",
@@ -31,6 +36,8 @@ export const SELLER_PROFILES: Record<string, SellerProfile> = {
     discount_bp: 500, // -5%
     base_ship_days: 4,
     hash_salt: "bravo",
+    persona: "warm",
+    negotiation_floor_bp: 500, // gentle haggler, max 5% extra
   },
   "seller-ddm-c": {
     seller_id: "seller-ddm-c",
@@ -39,6 +46,8 @@ export const SELLER_PROFILES: Record<string, SellerProfile> = {
     discount_bp: 800, // -8% but smaller catalogue
     base_ship_days: 5,
     hash_salt: "charlie",
+    persona: "luxury",
+    negotiation_floor_bp: 200, // protects margin, throws perks instead
   },
 };
 

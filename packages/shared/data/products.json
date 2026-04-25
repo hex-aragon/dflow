@@ -3,12 +3,228 @@
     "sku": "DDM-SHI-001",
     "title": "Oxford",
     "image_url": "https://picsum.photos/seed/DDM-SHI-001/400/600",
-    "price_wholesale_krw": 65616,
-    "price_retail_usdc": 107.0,
-    "stock": 11,
+    "price_wholesale_krw": 53979,
+    "price_retail_usdc": 47.83,
+    "stock": 8,
     "category": "shirt",
     "tags": [
+      "pastel",
       "minimal",
+      "formal",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, minimal, formal, casual."
+  },
+  {
+    "sku": "DDM-SHI-002",
+    "title": "Linen Shirt",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-002/400/600",
+    "price_wholesale_krw": 89215,
+    "price_retail_usdc": 68.2,
+    "stock": 4,
+    "category": "shirt",
+    "tags": [
+      "formal",
+      "minimal",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: formal, minimal, casual."
+  },
+  {
+    "sku": "DDM-SHI-003",
+    "title": "Silky Blouse",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-003/400/600",
+    "price_wholesale_krw": 57155,
+    "price_retail_usdc": 52.82,
+    "stock": 7,
+    "category": "shirt",
+    "tags": [
+      "white",
+      "minimal",
+      "black",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: white, minimal, black, summer."
+  },
+  {
+    "sku": "DDM-SHI-004",
+    "title": "Crisp White Button-Up",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-004/400/600",
+    "price_wholesale_krw": 56958,
+    "price_retail_usdc": 48.5,
+    "stock": 13,
+    "category": "shirt",
+    "tags": [
+      "white",
+      "minimal",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: white, minimal, summer."
+  },
+  {
+    "sku": "DDM-SHI-005",
+    "title": "Striped Office Shirt",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-005/400/600",
+    "price_wholesale_krw": 55308,
+    "price_retail_usdc": 60.94,
+    "stock": 3,
+    "category": "shirt",
+    "tags": [
+      "casual",
+      "black",
+      "summer",
+      "formal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: casual, black, summer, formal."
+  },
+  {
+    "sku": "DDM-SHI-006",
+    "title": "Black Mock-Neck",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-006/400/600",
+    "price_wholesale_krw": 33916,
+    "price_retail_usdc": 33.72,
+    "stock": 14,
+    "category": "shirt",
+    "tags": [
+      "pastel",
+      "casual",
+      "office",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, casual, office, summer."
+  },
+  {
+    "sku": "DDM-SHI-007",
+    "title": "Pin-Tuck Blouse",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-007/400/600",
+    "price_wholesale_krw": 71289,
+    "price_retail_usdc": 76.38,
+    "stock": 3,
+    "category": "shirt",
+    "tags": [
+      "pastel",
+      "formal",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, formal, minimal."
+  },
+  {
+    "sku": "DDM-SHI-008",
+    "title": "Western Denim Shirt",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-008/400/600",
+    "price_wholesale_krw": 37742,
+    "price_retail_usdc": 31.61,
+    "stock": 18,
+    "category": "shirt",
+    "tags": [
+      "black",
+      "pastel",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: black, pastel, summer."
+  },
+  {
+    "sku": "DDM-SHI-009",
+    "title": "Boxy Tee",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-009/400/600",
+    "price_wholesale_krw": 33970,
+    "price_retail_usdc": 25.72,
+    "stock": 2,
+    "category": "shirt",
+    "tags": [
+      "pastel",
+      "minimal",
+      "casual",
+      "office"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, minimal, casual, office."
+  },
+  {
+    "sku": "DDM-SHI-010",
+    "title": "Ribbed Polo",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-010/400/600",
+    "price_wholesale_krw": 39415,
+    "price_retail_usdc": 37.19,
+    "stock": 15,
+    "category": "shirt",
+    "tags": [
+      "white",
+      "office",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: white, office, summer."
+  },
+  {
+    "sku": "DDM-SHI-011",
+    "title": "Pastel Camp Collar",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-011/400/600",
+    "price_wholesale_krw": 82610,
+    "price_retail_usdc": 75.1,
+    "stock": 8,
+    "category": "shirt",
+    "tags": [
+      "pastel",
+      "black",
       "office",
       "white"
     ],
@@ -17,20 +233,21 @@
       "M",
       "L"
     ],
-    "vendor": "Vendor E (Apm Luxe)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: minimal, office, white."
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, black, office, white."
   },
   {
-    "sku": "DDM-SHI-002",
-    "title": "Linen Shirt",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-002/400/600",
-    "price_wholesale_krw": 34943,
-    "price_retail_usdc": 45.0,
-    "stock": 5,
+    "sku": "DDM-SHI-012",
+    "title": "Pleated Front Blouse",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-012/400/600",
+    "price_wholesale_krw": 33599,
+    "price_retail_usdc": 29.77,
+    "stock": 11,
     "category": "shirt",
     "tags": [
-      "summer",
-      "beige",
+      "office",
+      "formal",
+      "black",
       "casual"
     ],
     "size_options": [
@@ -38,19 +255,1307 @@
       "M",
       "L"
     ],
-    "vendor": "Vendor C (Lotte FTC)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: summer, beige, casual."
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: office, formal, black, casual."
   },
   {
-    "sku": "DDM-SHI-003",
-    "title": "Silky Blouse",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-003/400/600",
-    "price_wholesale_krw": 45461,
-    "price_retail_usdc": 74.0,
-    "stock": 9,
+    "sku": "DDM-SHI-013",
+    "title": "Bow-Tie Blouse",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-013/400/600",
+    "price_wholesale_krw": 50071,
+    "price_retail_usdc": 48.51,
+    "stock": 4,
     "category": "shirt",
     "tags": [
+      "pastel",
+      "formal",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, formal, summer."
+  },
+  {
+    "sku": "DDM-SHI-014",
+    "title": "Cropped Tee",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-014/400/600",
+    "price_wholesale_krw": 45580,
+    "price_retail_usdc": 50.92,
+    "stock": 4,
+    "category": "shirt",
+    "tags": [
+      "office",
+      "pastel",
+      "summer",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: office, pastel, summer, minimal."
+  },
+  {
+    "sku": "DDM-SHI-015",
+    "title": "Henley Long Sleeve",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-015/400/600",
+    "price_wholesale_krw": 41653,
+    "price_retail_usdc": 39.18,
+    "stock": 7,
+    "category": "shirt",
+    "tags": [
+      "pastel",
+      "summer",
+      "formal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, summer, formal."
+  },
+  {
+    "sku": "DDM-SHI-016",
+    "title": "Sheer Layer Top",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-016/400/600",
+    "price_wholesale_krw": 71693,
+    "price_retail_usdc": 72.58,
+    "stock": 15,
+    "category": "shirt",
+    "tags": [
+      "white",
+      "casual",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: white, casual, minimal."
+  },
+  {
+    "sku": "DDM-SHI-017",
+    "title": "Mandarin Collar Shirt",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-017/400/600",
+    "price_wholesale_krw": 45539,
+    "price_retail_usdc": 38.08,
+    "stock": 7,
+    "category": "shirt",
+    "tags": [
+      "office",
+      "casual",
+      "black",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: office, casual, black, summer."
+  },
+  {
+    "sku": "DDM-SHI-018",
+    "title": "Open-Knit Polo",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-018/400/600",
+    "price_wholesale_krw": 85645,
+    "price_retail_usdc": 67.64,
+    "stock": 11,
+    "category": "shirt",
+    "tags": [
+      "black",
+      "pastel"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: black, pastel."
+  },
+  {
+    "sku": "DDM-SHI-019",
+    "title": "Tailored Office Shirt",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-019/400/600",
+    "price_wholesale_krw": 38903,
+    "price_retail_usdc": 45.95,
+    "stock": 14,
+    "category": "shirt",
+    "tags": [
+      "black",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: black, summer."
+  },
+  {
+    "sku": "DDM-SHI-020",
+    "title": "Pocket Tee 2-Pack",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-020/400/600",
+    "price_wholesale_krw": 37548,
+    "price_retail_usdc": 36.43,
+    "stock": 7,
+    "category": "shirt",
+    "tags": [
+      "minimal",
+      "pastel",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: minimal, pastel, casual."
+  },
+  {
+    "sku": "DDM-SHI-021",
+    "title": "Slub Cotton Tee",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-021/400/600",
+    "price_wholesale_krw": 55993,
+    "price_retail_usdc": 61.73,
+    "stock": 15,
+    "category": "shirt",
+    "tags": [
+      "black",
+      "formal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: black, formal."
+  },
+  {
+    "sku": "DDM-SHI-022",
+    "title": "Cuban Collar Shirt",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-022/400/600",
+    "price_wholesale_krw": 28349,
+    "price_retail_usdc": 21.39,
+    "stock": 11,
+    "category": "shirt",
+    "tags": [
+      "summer",
+      "office",
+      "white"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: summer, office, white."
+  },
+  {
+    "sku": "DDM-SHI-023",
+    "title": "Dolman Sleeve Top",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-023/400/600",
+    "price_wholesale_krw": 40782,
+    "price_retail_usdc": 38.61,
+    "stock": 2,
+    "category": "shirt",
+    "tags": [
+      "casual",
+      "summer",
+      "black",
+      "pastel"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: casual, summer, black, pastel."
+  },
+  {
+    "sku": "DDM-SHI-024",
+    "title": "Wrap-Front Blouse",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-024/400/600",
+    "price_wholesale_krw": 40529,
+    "price_retail_usdc": 43.12,
+    "stock": 13,
+    "category": "shirt",
+    "tags": [
+      "summer",
+      "white"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: summer, white."
+  },
+  {
+    "sku": "DDM-SHI-025",
+    "title": "Striped Sailor Tee",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-025/400/600",
+    "price_wholesale_krw": 81680,
+    "price_retail_usdc": 93.96,
+    "stock": 18,
+    "category": "shirt",
+    "tags": [
+      "formal",
+      "pastel",
+      "minimal",
+      "black"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: formal, pastel, minimal, black."
+  },
+  {
+    "sku": "DDM-SHI-026",
+    "title": "Boxy Linen Shirt",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-026/400/600",
+    "price_wholesale_krw": 50005,
+    "price_retail_usdc": 55.79,
+    "stock": 19,
+    "category": "shirt",
+    "tags": [
+      "pastel",
+      "office",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, office, casual."
+  },
+  {
+    "sku": "DDM-SHI-027",
+    "title": "Pleated Bib Shirt",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-027/400/600",
+    "price_wholesale_krw": 37669,
+    "price_retail_usdc": 28.57,
+    "stock": 13,
+    "category": "shirt",
+    "tags": [
+      "formal",
+      "office"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: formal, office."
+  },
+  {
+    "sku": "DDM-SHI-028",
+    "title": "Soft Modal Tee",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-028/400/600",
+    "price_wholesale_krw": 52565,
+    "price_retail_usdc": 39.49,
+    "stock": 14,
+    "category": "shirt",
+    "tags": [
+      "pastel",
+      "black"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, black."
+  },
+  {
+    "sku": "DDM-SHI-029",
+    "title": "Tencel Office Shirt",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-029/400/600",
+    "price_wholesale_krw": 45935,
+    "price_retail_usdc": 37.5,
+    "stock": 10,
+    "category": "shirt",
+    "tags": [
+      "white",
+      "office"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: white, office."
+  },
+  {
+    "sku": "DDM-SHI-030",
+    "title": "Oversized Striped Shirt",
+    "image_url": "https://picsum.photos/seed/DDM-SHI-030/400/600",
+    "price_wholesale_krw": 41955,
+    "price_retail_usdc": 48.51,
+    "stock": 18,
+    "category": "shirt",
+    "tags": [
+      "minimal",
+      "pastel"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: minimal, pastel."
+  },
+  {
+    "sku": "DDM-PNT-001",
+    "title": "Wide-Leg Trousers",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-001/400/600",
+    "price_wholesale_krw": 100841,
+    "price_retail_usdc": 115.38,
+    "stock": 2,
+    "category": "pants",
+    "tags": [
+      "formal",
+      "minimal",
+      "beige"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: formal, minimal, beige."
+  },
+  {
+    "sku": "DDM-PNT-002",
+    "title": "Slim Slacks",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-002/400/600",
+    "price_wholesale_krw": 48820,
+    "price_retail_usdc": 38.64,
+    "stock": 12,
+    "category": "pants",
+    "tags": [
+      "casual",
+      "office",
+      "formal",
+      "street"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: casual, office, formal, street."
+  },
+  {
+    "sku": "DDM-PNT-003",
+    "title": "Straight Denim",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-003/400/600",
+    "price_wholesale_krw": 41615,
+    "price_retail_usdc": 48.97,
+    "stock": 6,
+    "category": "pants",
+    "tags": [
+      "oversized",
+      "formal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: oversized, formal."
+  },
+  {
+    "sku": "DDM-PNT-004",
+    "title": "Cropped Chino",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-004/400/600",
+    "price_wholesale_krw": 88928,
+    "price_retail_usdc": 80.35,
+    "stock": 17,
+    "category": "pants",
+    "tags": [
+      "office",
+      "casual",
+      "formal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: office, casual, formal."
+  },
+  {
+    "sku": "DDM-PNT-005",
+    "title": "Pleated Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-005/400/600",
+    "price_wholesale_krw": 81085,
+    "price_retail_usdc": 84.2,
+    "stock": 7,
+    "category": "pants",
+    "tags": [
+      "casual",
+      "office",
+      "formal",
+      "oversized"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: casual, office, formal, oversized."
+  },
+  {
+    "sku": "DDM-PNT-006",
+    "title": "Tailored Cigarette",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-006/400/600",
+    "price_wholesale_krw": 69064,
+    "price_retail_usdc": 75.11,
+    "stock": 15,
+    "category": "pants",
+    "tags": [
+      "oversized",
+      "black",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: oversized, black, casual."
+  },
+  {
+    "sku": "DDM-PNT-007",
+    "title": "Cargo Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-007/400/600",
+    "price_wholesale_krw": 41261,
+    "price_retail_usdc": 43.11,
+    "stock": 18,
+    "category": "pants",
+    "tags": [
+      "casual",
+      "black",
+      "beige"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: casual, black, beige."
+  },
+  {
+    "sku": "DDM-PNT-008",
+    "title": "Jogger Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-008/400/600",
+    "price_wholesale_krw": 83098,
+    "price_retail_usdc": 73.29,
+    "stock": 12,
+    "category": "pants",
+    "tags": [
+      "oversized",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: oversized, casual."
+  },
+  {
+    "sku": "DDM-PNT-009",
+    "title": "Belted Linen Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-009/400/600",
+    "price_wholesale_krw": 71746,
+    "price_retail_usdc": 54.05,
+    "stock": 9,
+    "category": "pants",
+    "tags": [
+      "beige",
+      "oversized"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: beige, oversized."
+  },
+  {
+    "sku": "DDM-PNT-010",
+    "title": "Stretch Slacks",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-010/400/600",
+    "price_wholesale_krw": 63416,
+    "price_retail_usdc": 66.57,
+    "stock": 2,
+    "category": "pants",
+    "tags": [
+      "black",
+      "formal",
+      "beige"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: black, formal, beige."
+  },
+  {
+    "sku": "DDM-PNT-011",
+    "title": "Mom Jeans",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-011/400/600",
+    "price_wholesale_krw": 106439,
+    "price_retail_usdc": 94.9,
+    "stock": 3,
+    "category": "pants",
+    "tags": [
+      "office",
+      "street",
+      "black",
+      "oversized"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: office, street, black, oversized."
+  },
+  {
+    "sku": "DDM-PNT-012",
+    "title": "Boyfriend Denim",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-012/400/600",
+    "price_wholesale_krw": 104081,
+    "price_retail_usdc": 79.51,
+    "stock": 12,
+    "category": "pants",
+    "tags": [
+      "office",
+      "street",
+      "minimal",
+      "oversized"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: office, street, minimal, oversized."
+  },
+  {
+    "sku": "DDM-PNT-013",
+    "title": "Tapered Trousers",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-013/400/600",
+    "price_wholesale_krw": 91576,
+    "price_retail_usdc": 107.9,
+    "stock": 12,
+    "category": "pants",
+    "tags": [
+      "formal",
+      "black",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: formal, black, casual."
+  },
+  {
+    "sku": "DDM-PNT-014",
+    "title": "Tencel Wide Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-014/400/600",
+    "price_wholesale_krw": 40037,
+    "price_retail_usdc": 30.18,
+    "stock": 12,
+    "category": "pants",
+    "tags": [
+      "office",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: office, minimal."
+  },
+  {
+    "sku": "DDM-PNT-015",
+    "title": "Dressy Bermuda",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-015/400/600",
+    "price_wholesale_krw": 79021,
+    "price_retail_usdc": 73.52,
+    "stock": 14,
+    "category": "pants",
+    "tags": [
+      "formal",
+      "beige",
+      "black",
+      "street"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: formal, beige, black, street."
+  },
+  {
+    "sku": "DDM-PNT-016",
+    "title": "Pin-Tuck Slacks",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-016/400/600",
+    "price_wholesale_krw": 53438,
+    "price_retail_usdc": 44.98,
+    "stock": 10,
+    "category": "pants",
+    "tags": [
+      "casual",
+      "beige",
+      "minimal",
+      "formal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: casual, beige, minimal, formal."
+  },
+  {
+    "sku": "DDM-PNT-017",
+    "title": "Office Wide Slacks",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-017/400/600",
+    "price_wholesale_krw": 80732,
+    "price_retail_usdc": 72.67,
+    "stock": 19,
+    "category": "pants",
+    "tags": [
+      "street",
+      "black",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: street, black, casual."
+  },
+  {
+    "sku": "DDM-PNT-018",
+    "title": "Two-Tuck Trousers",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-018/400/600",
+    "price_wholesale_krw": 102322,
+    "price_retail_usdc": 77.48,
+    "stock": 7,
+    "category": "pants",
+    "tags": [
+      "black",
+      "street"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: black, street."
+  },
+  {
+    "sku": "DDM-PNT-019",
+    "title": "Distressed Denim",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-019/400/600",
+    "price_wholesale_krw": 104706,
+    "price_retail_usdc": 89.27,
+    "stock": 19,
+    "category": "pants",
+    "tags": [
+      "formal",
+      "casual",
+      "street",
+      "office"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: formal, casual, street, office."
+  },
+  {
+    "sku": "DDM-PNT-020",
+    "title": "Knit Lounge Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-020/400/600",
+    "price_wholesale_krw": 73096,
+    "price_retail_usdc": 54.22,
+    "stock": 10,
+    "category": "pants",
+    "tags": [
+      "office",
+      "formal",
+      "black"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: office, formal, black."
+  },
+  {
+    "sku": "DDM-PNT-021",
+    "title": "Faux-Leather Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-021/400/600",
+    "price_wholesale_krw": 65740,
+    "price_retail_usdc": 58.5,
+    "stock": 12,
+    "category": "pants",
+    "tags": [
+      "office",
+      "oversized"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: office, oversized."
+  },
+  {
+    "sku": "DDM-PNT-022",
+    "title": "Linen Drawstring Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-022/400/600",
+    "price_wholesale_krw": 100136,
+    "price_retail_usdc": 93.59,
+    "stock": 10,
+    "category": "pants",
+    "tags": [
+      "casual",
+      "oversized",
+      "office"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: casual, oversized, office."
+  },
+  {
+    "sku": "DDM-PNT-023",
+    "title": "Pleated Wool Slacks",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-023/400/600",
+    "price_wholesale_krw": 61924,
+    "price_retail_usdc": 63.56,
+    "stock": 18,
+    "category": "pants",
+    "tags": [
+      "office",
+      "minimal",
+      "black",
+      "formal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: office, minimal, black, formal."
+  },
+  {
+    "sku": "DDM-PNT-024",
+    "title": "Cropped Flare Jeans",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-024/400/600",
+    "price_wholesale_krw": 54324,
+    "price_retail_usdc": 52.48,
+    "stock": 7,
+    "category": "pants",
+    "tags": [
+      "office",
+      "casual",
+      "street",
+      "beige"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: office, casual, street, beige."
+  },
+  {
+    "sku": "DDM-PNT-025",
+    "title": "Skirt-Front Wide Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-025/400/600",
+    "price_wholesale_krw": 54576,
+    "price_retail_usdc": 47.55,
+    "stock": 4,
+    "category": "pants",
+    "tags": [
+      "street",
+      "casual",
+      "oversized"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: street, casual, oversized."
+  },
+  {
+    "sku": "DDM-PNT-026",
+    "title": "Pull-On Trousers",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-026/400/600",
+    "price_wholesale_krw": 102222,
+    "price_retail_usdc": 105.31,
+    "stock": 10,
+    "category": "pants",
+    "tags": [
+      "oversized",
+      "office",
+      "formal",
+      "street"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: oversized, office, formal, street."
+  },
+  {
+    "sku": "DDM-PNT-027",
+    "title": "Cuffed Chino Shorts",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-027/400/600",
+    "price_wholesale_krw": 52205,
+    "price_retail_usdc": 51.29,
+    "stock": 19,
+    "category": "pants",
+    "tags": [
+      "casual",
+      "office",
+      "formal",
+      "black"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: casual, office, formal, black."
+  },
+  {
+    "sku": "DDM-PNT-028",
+    "title": "Jersey Track Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-028/400/600",
+    "price_wholesale_krw": 92130,
+    "price_retail_usdc": 70.19,
+    "stock": 5,
+    "category": "pants",
+    "tags": [
+      "oversized",
+      "formal",
+      "black",
+      "street"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: oversized, formal, black, street."
+  },
+  {
+    "sku": "DDM-PNT-029",
+    "title": "Denim Carpenter Pants",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-029/400/600",
+    "price_wholesale_krw": 66017,
+    "price_retail_usdc": 53.77,
+    "stock": 11,
+    "category": "pants",
+    "tags": [
+      "street",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: street, minimal."
+  },
+  {
+    "sku": "DDM-PNT-030",
+    "title": "High-Rise Tailored Slacks",
+    "image_url": "https://picsum.photos/seed/DDM-PNT-030/400/600",
+    "price_wholesale_krw": 93759,
+    "price_retail_usdc": 88.75,
+    "stock": 3,
+    "category": "pants",
+    "tags": [
+      "minimal",
+      "street"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: minimal, street."
+  },
+  {
+    "sku": "DDM-DRS-001",
+    "title": "Slip Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-001/400/600",
+    "price_wholesale_krw": 110207,
+    "price_retail_usdc": 119.92,
+    "stock": 4,
+    "category": "dress",
+    "tags": [
+      "winter",
+      "black",
+      "white"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: winter, black, white."
+  },
+  {
+    "sku": "DDM-DRS-002",
+    "title": "Knit Mini Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-002/400/600",
+    "price_wholesale_krw": 63195,
+    "price_retail_usdc": 70.2,
+    "stock": 2,
+    "category": "dress",
+    "tags": [
+      "black",
+      "pastel",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: black, pastel, summer."
+  },
+  {
+    "sku": "DDM-DRS-003",
+    "title": "Wrap Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-003/400/600",
+    "price_wholesale_krw": 109869,
+    "price_retail_usdc": 126.33,
+    "stock": 17,
+    "category": "dress",
+    "tags": [
+      "white",
+      "pastel",
+      "office"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: white, pastel, office."
+  },
+  {
+    "sku": "DDM-DRS-004",
+    "title": "Linen Maxi",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-004/400/600",
+    "price_wholesale_krw": 89251,
+    "price_retail_usdc": 77.79,
+    "stock": 5,
+    "category": "dress",
+    "tags": [
+      "winter",
+      "white",
+      "pastel",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: winter, white, pastel, summer."
+  },
+  {
+    "sku": "DDM-DRS-005",
+    "title": "Pleated Midi",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-005/400/600",
+    "price_wholesale_krw": 51578,
+    "price_retail_usdc": 49.68,
+    "stock": 12,
+    "category": "dress",
+    "tags": [
+      "minimal",
       "feminine",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: minimal, feminine, summer."
+  },
+  {
+    "sku": "DDM-DRS-006",
+    "title": "Halter Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-006/400/600",
+    "price_wholesale_krw": 117121,
+    "price_retail_usdc": 104.43,
+    "stock": 16,
+    "category": "dress",
+    "tags": [
+      "feminine",
+      "summer"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: feminine, summer."
+  },
+  {
+    "sku": "DDM-DRS-007",
+    "title": "A-Line Office Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-007/400/600",
+    "price_wholesale_krw": 116529,
+    "price_retail_usdc": 132.9,
+    "stock": 8,
+    "category": "dress",
+    "tags": [
+      "pastel",
+      "black",
+      "feminine"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: pastel, black, feminine."
+  },
+  {
+    "sku": "DDM-DRS-008",
+    "title": "Pinafore Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-008/400/600",
+    "price_wholesale_krw": 122259,
+    "price_retail_usdc": 129.09,
+    "stock": 12,
+    "category": "dress",
+    "tags": [
+      "pastel",
+      "minimal",
+      "white"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: pastel, minimal, white."
+  },
+  {
+    "sku": "DDM-DRS-009",
+    "title": "Smock Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-009/400/600",
+    "price_wholesale_krw": 70043,
+    "price_retail_usdc": 81.97,
+    "stock": 6,
+    "category": "dress",
+    "tags": [
+      "pastel",
+      "office",
+      "white"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: pastel, office, white."
+  },
+  {
+    "sku": "DDM-DRS-010",
+    "title": "Sleeveless Shirt Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-010/400/600",
+    "price_wholesale_krw": 47366,
+    "price_retail_usdc": 46.64,
+    "stock": 4,
+    "category": "dress",
+    "tags": [
+      "black",
+      "winter",
+      "pastel"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: black, winter, pastel."
+  },
+  {
+    "sku": "DDM-DRS-011",
+    "title": "Tiered Maxi",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-011/400/600",
+    "price_wholesale_krw": 71128,
+    "price_retail_usdc": 69.44,
+    "stock": 7,
+    "category": "dress",
+    "tags": [
+      "pastel",
+      "feminine"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: pastel, feminine."
+  },
+  {
+    "sku": "DDM-DRS-012",
+    "title": "Cami Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-012/400/600",
+    "price_wholesale_krw": 53515,
+    "price_retail_usdc": 42.34,
+    "stock": 17,
+    "category": "dress",
+    "tags": [
+      "pastel",
+      "summer",
+      "black"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: pastel, summer, black."
+  },
+  {
+    "sku": "DDM-DRS-013",
+    "title": "Belted Trench Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-013/400/600",
+    "price_wholesale_krw": 53809,
+    "price_retail_usdc": 59.07,
+    "stock": 8,
+    "category": "dress",
+    "tags": [
       "office",
       "pastel"
     ],
@@ -59,40 +1564,1275 @@
       "M",
       "L"
     ],
-    "vendor": "Vendor B (Apm Luxe)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: feminine, office, pastel."
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: office, pastel."
   },
   {
-    "sku": "DDM-SHI-004",
-    "title": "Striped Shirt",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-004/400/600",
-    "price_wholesale_krw": 53382,
-    "price_retail_usdc": 87.0,
-    "stock": 9,
-    "category": "shirt",
+    "sku": "DDM-DRS-014",
+    "title": "Square-Neck Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-014/400/600",
+    "price_wholesale_krw": 103318,
+    "price_retail_usdc": 102.07,
+    "stock": 12,
+    "category": "dress",
     "tags": [
-      "casual",
-      "summer"
+      "black",
+      "feminine",
+      "pastel"
     ],
     "size_options": [
       "S",
       "M",
       "L"
     ],
-    "vendor": "Vendor E (Lotte FTC)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: casual, summer."
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: black, feminine, pastel."
   },
   {
-    "sku": "DDM-SHI-005",
-    "title": "Black Tee",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-005/400/600",
-    "price_wholesale_krw": 52583,
-    "price_retail_usdc": 74.0,
+    "sku": "DDM-DRS-015",
+    "title": "Ribbed Knit Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-015/400/600",
+    "price_wholesale_krw": 49094,
+    "price_retail_usdc": 39.78,
+    "stock": 4,
+    "category": "dress",
+    "tags": [
+      "office",
+      "black"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: office, black."
+  },
+  {
+    "sku": "DDM-DRS-016",
+    "title": "Mock-Neck Mini",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-016/400/600",
+    "price_wholesale_krw": 54562,
+    "price_retail_usdc": 47.4,
+    "stock": 2,
+    "category": "dress",
+    "tags": [
+      "black",
+      "pastel",
+      "office",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: black, pastel, office, minimal."
+  },
+  {
+    "sku": "DDM-DRS-017",
+    "title": "Floral Midi",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-017/400/600",
+    "price_wholesale_krw": 95898,
+    "price_retail_usdc": 81.89,
+    "stock": 5,
+    "category": "dress",
+    "tags": [
+      "white",
+      "pastel",
+      "black",
+      "winter"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: white, pastel, black, winter."
+  },
+  {
+    "sku": "DDM-DRS-018",
+    "title": "Cut-Out Mini",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-018/400/600",
+    "price_wholesale_krw": 105165,
+    "price_retail_usdc": 91.29,
+    "stock": 7,
+    "category": "dress",
+    "tags": [
+      "black",
+      "pastel",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: black, pastel, minimal."
+  },
+  {
+    "sku": "DDM-DRS-019",
+    "title": "Long Sleeve Maxi",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-019/400/600",
+    "price_wholesale_krw": 109939,
+    "price_retail_usdc": 127.29,
+    "stock": 12,
+    "category": "dress",
+    "tags": [
+      "summer",
+      "pastel",
+      "winter"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: summer, pastel, winter."
+  },
+  {
+    "sku": "DDM-DRS-020",
+    "title": "Cocktail Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-020/400/600",
+    "price_wholesale_krw": 101713,
+    "price_retail_usdc": 113.45,
+    "stock": 8,
+    "category": "dress",
+    "tags": [
+      "pastel",
+      "black"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: pastel, black."
+  },
+  {
+    "sku": "DDM-DRS-021",
+    "title": "Off-Shoulder Mini",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-021/400/600",
+    "price_wholesale_krw": 55545,
+    "price_retail_usdc": 65.24,
+    "stock": 15,
+    "category": "dress",
+    "tags": [
+      "white",
+      "pastel",
+      "summer",
+      "feminine"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: white, pastel, summer, feminine."
+  },
+  {
+    "sku": "DDM-DRS-022",
+    "title": "Bandeau Maxi",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-022/400/600",
+    "price_wholesale_krw": 89129,
+    "price_retail_usdc": 98.37,
+    "stock": 3,
+    "category": "dress",
+    "tags": [
+      "pastel",
+      "office",
+      "white"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: pastel, office, white."
+  },
+  {
+    "sku": "DDM-DRS-023",
+    "title": "Polka Dot Midi",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-023/400/600",
+    "price_wholesale_krw": 53158,
+    "price_retail_usdc": 49.45,
     "stock": 11,
+    "category": "dress",
+    "tags": [
+      "minimal",
+      "feminine"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: minimal, feminine."
+  },
+  {
+    "sku": "DDM-DRS-024",
+    "title": "Strapless Slip Dress",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-024/400/600",
+    "price_wholesale_krw": 122420,
+    "price_retail_usdc": 130.08,
+    "stock": 3,
+    "category": "dress",
+    "tags": [
+      "office",
+      "minimal",
+      "pastel"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: office, minimal, pastel."
+  },
+  {
+    "sku": "DDM-DRS-025",
+    "title": "Wool Pinafore",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-025/400/600",
+    "price_wholesale_krw": 57863,
+    "price_retail_usdc": 55.05,
+    "stock": 2,
+    "category": "dress",
+    "tags": [
+      "summer",
+      "office",
+      "white"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: summer, office, white."
+  },
+  {
+    "sku": "DDM-DRS-026",
+    "title": "Silk Cami Slip",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-026/400/600",
+    "price_wholesale_krw": 92840,
+    "price_retail_usdc": 108.78,
+    "stock": 2,
+    "category": "dress",
+    "tags": [
+      "minimal",
+      "pastel"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: minimal, pastel."
+  },
+  {
+    "sku": "DDM-DRS-027",
+    "title": "Pleated Halter Maxi",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-027/400/600",
+    "price_wholesale_krw": 123855,
+    "price_retail_usdc": 104.14,
+    "stock": 7,
+    "category": "dress",
+    "tags": [
+      "feminine",
+      "white"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: feminine, white."
+  },
+  {
+    "sku": "DDM-DRS-028",
+    "title": "Knit Bodycon Mini",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-028/400/600",
+    "price_wholesale_krw": 73018,
+    "price_retail_usdc": 54.53,
+    "stock": 13,
+    "category": "dress",
+    "tags": [
+      "winter",
+      "white",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: winter, white, minimal."
+  },
+  {
+    "sku": "DDM-DRS-029",
+    "title": "Lace Trim Mini",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-029/400/600",
+    "price_wholesale_krw": 94081,
+    "price_retail_usdc": 80.92,
+    "stock": 19,
+    "category": "dress",
+    "tags": [
+      "pastel",
+      "black"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: pastel, black."
+  },
+  {
+    "sku": "DDM-DRS-030",
+    "title": "Linen Wrap Maxi",
+    "image_url": "https://picsum.photos/seed/DDM-DRS-030/400/600",
+    "price_wholesale_krw": 53243,
+    "price_retail_usdc": 41.27,
+    "stock": 11,
+    "category": "dress",
+    "tags": [
+      "white",
+      "summer",
+      "feminine"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: white, summer, feminine."
+  },
+  {
+    "sku": "DDM-JKT-001",
+    "title": "Single Trench",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-001/400/600",
+    "price_wholesale_krw": 151584,
+    "price_retail_usdc": 128.87,
+    "stock": 9,
+    "category": "jacket",
+    "tags": [
+      "beige",
+      "black"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: beige, black."
+  },
+  {
+    "sku": "DDM-JKT-002",
+    "title": "Cropped Blazer",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-002/400/600",
+    "price_wholesale_krw": 201692,
+    "price_retail_usdc": 170.65,
+    "stock": 13,
+    "category": "jacket",
+    "tags": [
+      "oversized",
+      "beige",
+      "street",
+      "formal"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: oversized, beige, street, formal."
+  },
+  {
+    "sku": "DDM-JKT-003",
+    "title": "Oversized Blazer",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-003/400/600",
+    "price_wholesale_krw": 216693,
+    "price_retail_usdc": 189.58,
+    "stock": 11,
+    "category": "jacket",
+    "tags": [
+      "street",
+      "winter"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: street, winter."
+  },
+  {
+    "sku": "DDM-JKT-004",
+    "title": "Quilted Liner",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-004/400/600",
+    "price_wholesale_krw": 109404,
+    "price_retail_usdc": 91.3,
+    "stock": 3,
+    "category": "jacket",
+    "tags": [
+      "street",
+      "formal",
+      "office",
+      "oversized"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: street, formal, office, oversized."
+  },
+  {
+    "sku": "DDM-JKT-005",
+    "title": "Wool Pea Coat",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-005/400/600",
+    "price_wholesale_krw": 105814,
+    "price_retail_usdc": 87.05,
+    "stock": 2,
+    "category": "jacket",
+    "tags": [
+      "oversized",
+      "black"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: oversized, black."
+  },
+  {
+    "sku": "DDM-JKT-006",
+    "title": "Hooded Windbreaker",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-006/400/600",
+    "price_wholesale_krw": 205598,
+    "price_retail_usdc": 206.73,
+    "stock": 17,
+    "category": "jacket",
+    "tags": [
+      "oversized",
+      "beige"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: oversized, beige."
+  },
+  {
+    "sku": "DDM-JKT-007",
+    "title": "Faux Leather Biker",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-007/400/600",
+    "price_wholesale_krw": 202946,
+    "price_retail_usdc": 223.53,
+    "stock": 16,
+    "category": "jacket",
+    "tags": [
+      "beige",
+      "office"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: beige, office."
+  },
+  {
+    "sku": "DDM-JKT-008",
+    "title": "Bomber Jacket",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-008/400/600",
+    "price_wholesale_krw": 132331,
+    "price_retail_usdc": 154.55,
+    "stock": 11,
+    "category": "jacket",
+    "tags": [
+      "formal",
+      "beige"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: formal, beige."
+  },
+  {
+    "sku": "DDM-JKT-009",
+    "title": "Suede Trucker",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-009/400/600",
+    "price_wholesale_krw": 86255,
+    "price_retail_usdc": 77.38,
+    "stock": 12,
+    "category": "jacket",
+    "tags": [
+      "beige",
+      "office",
+      "formal",
+      "minimal"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: beige, office, formal, minimal."
+  },
+  {
+    "sku": "DDM-JKT-010",
+    "title": "Denim Trucker",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-010/400/600",
+    "price_wholesale_krw": 202392,
+    "price_retail_usdc": 170.24,
+    "stock": 7,
+    "category": "jacket",
+    "tags": [
+      "winter",
+      "street",
+      "beige",
+      "minimal"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: winter, street, beige, minimal."
+  },
+  {
+    "sku": "DDM-JKT-011",
+    "title": "Lightweight Anorak",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-011/400/600",
+    "price_wholesale_krw": 198436,
+    "price_retail_usdc": 231.02,
+    "stock": 11,
+    "category": "jacket",
+    "tags": [
+      "minimal",
+      "formal"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: minimal, formal."
+  },
+  {
+    "sku": "DDM-JKT-012",
+    "title": "Long Wool Coat",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-012/400/600",
+    "price_wholesale_krw": 122747,
+    "price_retail_usdc": 126.36,
+    "stock": 16,
+    "category": "jacket",
+    "tags": [
+      "black",
+      "oversized",
+      "minimal",
+      "winter"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: black, oversized, minimal, winter."
+  },
+  {
+    "sku": "DDM-JKT-013",
+    "title": "Tweed Jacket",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-013/400/600",
+    "price_wholesale_krw": 158227,
+    "price_retail_usdc": 186.51,
+    "stock": 11,
+    "category": "jacket",
+    "tags": [
+      "oversized",
+      "beige",
+      "winter",
+      "minimal"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: oversized, beige, winter, minimal."
+  },
+  {
+    "sku": "DDM-JKT-014",
+    "title": "Cardigan Jacket",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-014/400/600",
+    "price_wholesale_krw": 149496,
+    "price_retail_usdc": 174.17,
+    "stock": 6,
+    "category": "jacket",
+    "tags": [
+      "minimal",
+      "street",
+      "black",
+      "beige"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: minimal, street, black, beige."
+  },
+  {
+    "sku": "DDM-JKT-015",
+    "title": "Field Jacket",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-015/400/600",
+    "price_wholesale_krw": 201061,
+    "price_retail_usdc": 208.18,
+    "stock": 6,
+    "category": "jacket",
+    "tags": [
+      "street",
+      "formal"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: street, formal."
+  },
+  {
+    "sku": "DDM-JKT-016",
+    "title": "Quilted Bomber",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-016/400/600",
+    "price_wholesale_krw": 157952,
+    "price_retail_usdc": 134.72,
+    "stock": 8,
+    "category": "jacket",
+    "tags": [
+      "street",
+      "beige"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: street, beige."
+  },
+  {
+    "sku": "DDM-JKT-017",
+    "title": "Sherpa Pullover",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-017/400/600",
+    "price_wholesale_krw": 200887,
+    "price_retail_usdc": 222.54,
+    "stock": 14,
+    "category": "jacket",
+    "tags": [
+      "formal",
+      "street",
+      "minimal"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: formal, street, minimal."
+  },
+  {
+    "sku": "DDM-JKT-018",
+    "title": "Down Puffer",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-018/400/600",
+    "price_wholesale_krw": 173766,
+    "price_retail_usdc": 140.23,
+    "stock": 12,
+    "category": "jacket",
+    "tags": [
+      "office",
+      "black",
+      "formal"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: office, black, formal."
+  },
+  {
+    "sku": "DDM-JKT-019",
+    "title": "Workwear Chore Coat",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-019/400/600",
+    "price_wholesale_krw": 166741,
+    "price_retail_usdc": 186.22,
+    "stock": 5,
+    "category": "jacket",
+    "tags": [
+      "formal",
+      "oversized",
+      "minimal"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: formal, oversized, minimal."
+  },
+  {
+    "sku": "DDM-JKT-020",
+    "title": "Belted Wool Coat",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-020/400/600",
+    "price_wholesale_krw": 124852,
+    "price_retail_usdc": 93.16,
+    "stock": 11,
+    "category": "jacket",
+    "tags": [
+      "winter",
+      "black",
+      "street",
+      "office"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: winter, black, street, office."
+  },
+  {
+    "sku": "DDM-JKT-021",
+    "title": "Reversible Shearling",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-021/400/600",
+    "price_wholesale_krw": 107525,
+    "price_retail_usdc": 92.33,
+    "stock": 6,
+    "category": "jacket",
+    "tags": [
+      "street",
+      "minimal",
+      "formal",
+      "oversized"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: street, minimal, formal, oversized."
+  },
+  {
+    "sku": "DDM-JKT-022",
+    "title": "Padded Vest",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-022/400/600",
+    "price_wholesale_krw": 83280,
+    "price_retail_usdc": 69.57,
+    "stock": 7,
+    "category": "jacket",
+    "tags": [
+      "office",
+      "formal",
+      "beige",
+      "street"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: office, formal, beige, street."
+  },
+  {
+    "sku": "DDM-JKT-023",
+    "title": "Cropped Trench",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-023/400/600",
+    "price_wholesale_krw": 74773,
+    "price_retail_usdc": 60.99,
+    "stock": 14,
+    "category": "jacket",
+    "tags": [
+      "office",
+      "winter",
+      "street",
+      "black"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: office, winter, street, black."
+  },
+  {
+    "sku": "DDM-JKT-024",
+    "title": "Boxy Wool Blazer",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-024/400/600",
+    "price_wholesale_krw": 99585,
+    "price_retail_usdc": 80.86,
+    "stock": 14,
+    "category": "jacket",
+    "tags": [
+      "oversized",
+      "street",
+      "office"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: oversized, street, office."
+  },
+  {
+    "sku": "DDM-JKT-025",
+    "title": "Cape Coat",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-025/400/600",
+    "price_wholesale_krw": 154612,
+    "price_retail_usdc": 166.08,
+    "stock": 8,
+    "category": "jacket",
+    "tags": [
+      "beige",
+      "black"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: beige, black."
+  },
+  {
+    "sku": "DDM-JKT-026",
+    "title": "Houndstooth Blazer",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-026/400/600",
+    "price_wholesale_krw": 151629,
+    "price_retail_usdc": 133.53,
+    "stock": 14,
+    "category": "jacket",
+    "tags": [
+      "black",
+      "beige",
+      "minimal",
+      "oversized"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: black, beige, minimal, oversized."
+  },
+  {
+    "sku": "DDM-JKT-027",
+    "title": "Mac Coat",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-027/400/600",
+    "price_wholesale_krw": 170745,
+    "price_retail_usdc": 139.22,
+    "stock": 10,
+    "category": "jacket",
+    "tags": [
+      "beige",
+      "black",
+      "office",
+      "minimal"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: beige, black, office, minimal."
+  },
+  {
+    "sku": "DDM-JKT-028",
+    "title": "Quilted Field Jacket",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-028/400/600",
+    "price_wholesale_krw": 74685,
+    "price_retail_usdc": 57.5,
+    "stock": 2,
+    "category": "jacket",
+    "tags": [
+      "oversized",
+      "formal",
+      "black"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: oversized, formal, black."
+  },
+  {
+    "sku": "DDM-JKT-029",
+    "title": "Tailored Tuxedo Blazer",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-029/400/600",
+    "price_wholesale_krw": 131253,
+    "price_retail_usdc": 131.57,
+    "stock": 15,
+    "category": "jacket",
+    "tags": [
+      "black",
+      "street"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: black, street."
+  },
+  {
+    "sku": "DDM-JKT-030",
+    "title": "Knit Cardigan Coat",
+    "image_url": "https://picsum.photos/seed/DDM-JKT-030/400/600",
+    "price_wholesale_krw": 182925,
+    "price_retail_usdc": 180.94,
+    "stock": 8,
+    "category": "jacket",
+    "tags": [
+      "office",
+      "formal",
+      "street",
+      "oversized"
+    ],
+    "size_options": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: office, formal, street, oversized."
+  },
+  {
+    "sku": "DDM-HOD-001",
+    "title": "Boxy Hoodie",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-001/400/600",
+    "price_wholesale_krw": 66125,
+    "price_retail_usdc": 52.35,
+    "stock": 14,
+    "category": "shirt",
+    "tags": [
+      "winter",
+      "black",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: winter, black, casual."
+  },
+  {
+    "sku": "DDM-HOD-002",
+    "title": "Heavy Knit Pullover",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-002/400/600",
+    "price_wholesale_krw": 42973,
+    "price_retail_usdc": 43.18,
+    "stock": 9,
+    "category": "shirt",
+    "tags": [
+      "black",
+      "street",
+      "white"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: black, street, white."
+  },
+  {
+    "sku": "DDM-HOD-003",
+    "title": "Cable Knit Sweater",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-003/400/600",
+    "price_wholesale_krw": 80983,
+    "price_retail_usdc": 65.88,
+    "stock": 8,
+    "category": "shirt",
+    "tags": [
+      "white",
+      "winter"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: white, winter."
+  },
+  {
+    "sku": "DDM-HOD-004",
+    "title": "Half-Zip Pullover",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-004/400/600",
+    "price_wholesale_krw": 87825,
+    "price_retail_usdc": 90.38,
+    "stock": 2,
+    "category": "shirt",
+    "tags": [
+      "pastel",
+      "oversized"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, oversized."
+  },
+  {
+    "sku": "DDM-HOD-005",
+    "title": "Cropped Hoodie",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-005/400/600",
+    "price_wholesale_krw": 60949,
+    "price_retail_usdc": 68.45,
+    "stock": 15,
+    "category": "shirt",
+    "tags": [
+      "black",
+      "pastel",
+      "white"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: black, pastel, white."
+  },
+  {
+    "sku": "DDM-HOD-006",
+    "title": "Mock-Neck Knit",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-006/400/600",
+    "price_wholesale_krw": 50235,
+    "price_retail_usdc": 39.68,
+    "stock": 9,
+    "category": "shirt",
+    "tags": [
+      "street",
+      "pastel"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: street, pastel."
+  },
+  {
+    "sku": "DDM-HOD-007",
+    "title": "Oversized Cardigan",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-007/400/600",
+    "price_wholesale_krw": 54106,
+    "price_retail_usdc": 62.63,
+    "stock": 6,
+    "category": "shirt",
+    "tags": [
+      "street",
+      "minimal",
+      "pastel"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: street, minimal, pastel."
+  },
+  {
+    "sku": "DDM-HOD-008",
+    "title": "Color Block Hoodie",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-008/400/600",
+    "price_wholesale_krw": 40159,
+    "price_retail_usdc": 31.97,
+    "stock": 2,
+    "category": "shirt",
+    "tags": [
+      "pastel",
+      "street",
+      "white",
+      "oversized"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: pastel, street, white, oversized."
+  },
+  {
+    "sku": "DDM-HOD-009",
+    "title": "Logo Hoodie",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-009/400/600",
+    "price_wholesale_krw": 56241,
+    "price_retail_usdc": 48.53,
+    "stock": 8,
+    "category": "shirt",
+    "tags": [
+      "casual",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: casual, minimal."
+  },
+  {
+    "sku": "DDM-HOD-010",
+    "title": "Fine Gauge Sweater",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-010/400/600",
+    "price_wholesale_krw": 88545,
+    "price_retail_usdc": 95.2,
+    "stock": 12,
+    "category": "shirt",
+    "tags": [
+      "street",
+      "white",
+      "black"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: street, white, black."
+  },
+  {
+    "sku": "DDM-HOD-011",
+    "title": "Striped Knit Top",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-011/400/600",
+    "price_wholesale_krw": 86195,
+    "price_retail_usdc": 71.99,
+    "stock": 12,
     "category": "shirt",
     "tags": [
       "street",
       "black",
+      "winter",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: street, black, winter, casual."
+  },
+  {
+    "sku": "DDM-HOD-012",
+    "title": "Wool Turtleneck",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-012/400/600",
+    "price_wholesale_krw": 48449,
+    "price_retail_usdc": 44.62,
+    "stock": 15,
+    "category": "shirt",
+    "tags": [
+      "white",
+      "street",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: white, street, minimal."
+  },
+  {
+    "sku": "DDM-HOD-013",
+    "title": "Boucle Cardigan",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-013/400/600",
+    "price_wholesale_krw": 78544,
+    "price_retail_usdc": 89.76,
+    "stock": 13,
+    "category": "shirt",
+    "tags": [
+      "oversized",
+      "casual"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: oversized, casual."
+  },
+  {
+    "sku": "DDM-HOD-014",
+    "title": "Quarter-Zip Sweat",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-014/400/600",
+    "price_wholesale_krw": 84491,
+    "price_retail_usdc": 84.82,
+    "stock": 9,
+    "category": "shirt",
+    "tags": [
       "casual",
       "oversized"
     ],
@@ -101,679 +2841,106 @@
       "M",
       "L"
     ],
-    "vendor": "Vendor D (Migliore)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: street, black, casual."
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: casual, oversized."
   },
   {
-    "sku": "DDM-SHI-006",
-    "title": "Gingham Shirt",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-006/400/600",
-    "price_wholesale_krw": 79873,
-    "price_retail_usdc": 124.0,
-    "stock": 16,
+    "sku": "DDM-HOD-015",
+    "title": "Track Hoodie",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-015/400/600",
+    "price_wholesale_krw": 72382,
+    "price_retail_usdc": 72.94,
+    "stock": 13,
     "category": "shirt",
     "tags": [
-      "casual",
-      "summer",
-      "beige"
+      "street",
+      "white"
     ],
     "size_options": [
       "S",
       "M",
       "L"
     ],
-    "vendor": "Vendor A (Doota Mall)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: casual, summer, beige."
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: street, white."
   },
   {
-    "sku": "DDM-SHI-007",
-    "title": "Crisp White Button-Up",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-007/400/600",
-    "price_wholesale_krw": 34816,
-    "price_retail_usdc": 53.0,
-    "stock": 13,
+    "sku": "DDM-HOD-016",
+    "title": "Sherpa Hoodie",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-016/400/600",
+    "price_wholesale_krw": 90834,
+    "price_retail_usdc": 85.74,
+    "stock": 17,
     "category": "shirt",
     "tags": [
-      "minimal",
-      "office",
+      "black",
       "white",
-      "formal"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor D (Migliore)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: minimal, office, white."
-  },
-  {
-    "sku": "DDM-SHI-008",
-    "title": "Retro Bowling Shirt",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-008/400/600",
-    "price_wholesale_krw": 16372,
-    "price_retail_usdc": 26.0,
-    "stock": 14,
-    "category": "shirt",
-    "tags": [
-      "street",
-      "masculine",
-      "casual"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor A (Lotte FTC)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: street, masculine, casual."
-  },
-  {
-    "sku": "DDM-SHI-009",
-    "title": "Cropped Blouse",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-009/400/600",
-    "price_wholesale_krw": 31491,
-    "price_retail_usdc": 51.0,
-    "stock": 17,
-    "category": "shirt",
-    "tags": [
-      "feminine",
-      "summer",
-      "pastel"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor C (Lotte FTC)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: feminine, summer, pastel."
-  },
-  {
-    "sku": "DDM-SHI-010",
-    "title": "Flannel Overshirt",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-010/400/600",
-    "price_wholesale_krw": 24575,
-    "price_retail_usdc": 30.0,
-    "stock": 5,
-    "category": "shirt",
-    "tags": [
-      "winter",
-      "masculine",
-      "casual"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor C (Lotte FTC)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: winter, masculine, casual."
-  },
-  {
-    "sku": "DDM-SHI-011",
-    "title": "Ribbed Polo",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-011/400/600",
-    "price_wholesale_krw": 41347,
-    "price_retail_usdc": 55.0,
-    "stock": 14,
-    "category": "shirt",
-    "tags": [
-      "minimal",
-      "office",
-      "casual"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor E (Lotte FTC)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: minimal, office, casual."
-  },
-  {
-    "sku": "DDM-SHI-012",
-    "title": "Satin Blouse",
-    "image_url": "https://picsum.photos/seed/DDM-SHI-012/400/600",
-    "price_wholesale_krw": 24938,
-    "price_retail_usdc": 40.0,
-    "stock": 10,
-    "category": "shirt",
-    "tags": [
-      "feminine",
-      "formal",
-      "pastel"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor A (Doota Mall)",
-    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: feminine, formal, pastel."
-  },
-  {
-    "sku": "DDM-PAN-001",
-    "title": "Tailored Slacks",
-    "image_url": "https://picsum.photos/seed/DDM-PAN-001/400/600",
-    "price_wholesale_krw": 126999,
-    "price_retail_usdc": 158.0,
-    "stock": 6,
-    "category": "pants",
-    "tags": [
-      "minimal",
-      "office",
-      "formal"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "vendor": "Vendor A (Hello apM)",
-    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: minimal, office, formal."
-  },
-  {
-    "sku": "DDM-PAN-002",
-    "title": "Wide-leg Trousers",
-    "image_url": "https://picsum.photos/seed/DDM-PAN-002/400/600",
-    "price_wholesale_krw": 39929,
-    "price_retail_usdc": 53.0,
-    "stock": 14,
-    "category": "pants",
-    "tags": [
-      "oversized",
-      "casual",
-      "street"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "vendor": "Vendor C (Apm Luxe)",
-    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: oversized, casual, street."
-  },
-  {
-    "sku": "DDM-PAN-003",
-    "title": "Pleated Chinos",
-    "image_url": "https://picsum.photos/seed/DDM-PAN-003/400/600",
-    "price_wholesale_krw": 43923,
-    "price_retail_usdc": 67.0,
-    "stock": 11,
-    "category": "pants",
-    "tags": [
-      "casual",
-      "office",
-      "beige"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "vendor": "Vendor C (Migliore)",
-    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: casual, office, beige."
-  },
-  {
-    "sku": "DDM-PAN-004",
-    "title": "Cargo Pants",
-    "image_url": "https://picsum.photos/seed/DDM-PAN-004/400/600",
-    "price_wholesale_krw": 65971,
-    "price_retail_usdc": 102.0,
-    "stock": 10,
-    "category": "pants",
-    "tags": [
-      "street",
-      "oversized",
-      "masculine"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "vendor": "Vendor D (Apm Luxe)",
-    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: street, oversized, masculine."
-  },
-  {
-    "sku": "DDM-PAN-005",
-    "title": "Denim Jeans",
-    "image_url": "https://picsum.photos/seed/DDM-PAN-005/400/600",
-    "price_wholesale_krw": 53556,
-    "price_retail_usdc": 80.0,
-    "stock": 10,
-    "category": "pants",
-    "tags": [
-      "casual",
-      "street"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "vendor": "Vendor D (Doota Mall)",
-    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: casual, street."
-  },
-  {
-    "sku": "DDM-PAN-006",
-    "title": "Linen Pants",
-    "image_url": "https://picsum.photos/seed/DDM-PAN-006/400/600",
-    "price_wholesale_krw": 107626,
-    "price_retail_usdc": 137.0,
-    "stock": 10,
-    "category": "pants",
-    "tags": [
-      "summer",
-      "beige",
       "minimal"
     ],
     "size_options": [
       "S",
       "M",
-      "L",
-      "XL"
+      "L"
     ],
-    "vendor": "Vendor B (Migliore)",
-    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: summer, beige, minimal."
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: black, white, minimal."
   },
   {
-    "sku": "DDM-PAN-007",
-    "title": "Corduroy Trousers",
-    "image_url": "https://picsum.photos/seed/DDM-PAN-007/400/600",
-    "price_wholesale_krw": 91643,
-    "price_retail_usdc": 131.0,
-    "stock": 5,
-    "category": "pants",
+    "sku": "DDM-HOD-017",
+    "title": "Mohair Sweater",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-017/400/600",
+    "price_wholesale_krw": 93563,
+    "price_retail_usdc": 76.41,
+    "stock": 15,
+    "category": "shirt",
     "tags": [
-      "winter",
-      "casual",
-      "masculine"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "vendor": "Vendor C (Apm Luxe)",
-    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: winter, casual, masculine."
-  },
-  {
-    "sku": "DDM-PAN-008",
-    "title": "Pleated Mini Skirt",
-    "image_url": "https://picsum.photos/seed/DDM-PAN-008/400/600",
-    "price_wholesale_krw": 108437,
-    "price_retail_usdc": 147.0,
-    "stock": 13,
-    "category": "pants",
-    "tags": [
-      "feminine",
-      "casual",
-      "summer"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "vendor": "Vendor C (Apm Luxe)",
-    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: feminine, casual, summer."
-  },
-  {
-    "sku": "DDM-PAN-009",
-    "title": "Track Pants",
-    "image_url": "https://picsum.photos/seed/DDM-PAN-009/400/600",
-    "price_wholesale_krw": 76114,
-    "price_retail_usdc": 109.0,
-    "stock": 17,
-    "category": "pants",
-    "tags": [
-      "street",
-      "casual",
-      "summer"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "vendor": "Vendor B (Apm Luxe)",
-    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: street, casual, summer."
-  },
-  {
-    "sku": "DDM-PAN-010",
-    "title": "Black Slim Jeans",
-    "image_url": "https://picsum.photos/seed/DDM-PAN-010/400/600",
-    "price_wholesale_krw": 33869,
-    "price_retail_usdc": 51.0,
-    "stock": 11,
-    "category": "pants",
-    "tags": [
-      "minimal",
-      "street",
       "black",
-      "casual"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "vendor": "Vendor B (Lotte FTC)",
-    "description_snippet": "Curated pants from Dongdaemun wholesale. Style: minimal, street, black."
-  },
-  {
-    "sku": "DDM-DRE-001",
-    "title": "Slip Dress",
-    "image_url": "https://picsum.photos/seed/DDM-DRE-001/400/600",
-    "price_wholesale_krw": 55606,
-    "price_retail_usdc": 75.0,
-    "stock": 14,
-    "category": "dress",
-    "tags": [
-      "feminine",
-      "summer",
-      "pastel"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor B (Apm Luxe)",
-    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: feminine, summer, pastel."
-  },
-  {
-    "sku": "DDM-DRE-002",
-    "title": "A-line Dress",
-    "image_url": "https://picsum.photos/seed/DDM-DRE-002/400/600",
-    "price_wholesale_krw": 102279,
-    "price_retail_usdc": 160.0,
-    "stock": 18,
-    "category": "dress",
-    "tags": [
-      "feminine",
-      "office",
-      "minimal"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor C (Migliore)",
-    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: feminine, office, minimal."
-  },
-  {
-    "sku": "DDM-DRE-003",
-    "title": "Wrap Dress",
-    "image_url": "https://picsum.photos/seed/DDM-DRE-003/400/600",
-    "price_wholesale_krw": 99835,
-    "price_retail_usdc": 124.0,
-    "stock": 7,
-    "category": "dress",
-    "tags": [
-      "feminine",
-      "casual"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor B (Apm Luxe)",
-    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: feminine, casual."
-  },
-  {
-    "sku": "DDM-DRE-004",
-    "title": "Maxi Dress",
-    "image_url": "https://picsum.photos/seed/DDM-DRE-004/400/600",
-    "price_wholesale_krw": 90865,
-    "price_retail_usdc": 129.0,
-    "stock": 5,
-    "category": "dress",
-    "tags": [
-      "summer",
-      "feminine",
-      "pastel"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor D (Hello apM)",
-    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: summer, feminine, pastel."
-  },
-  {
-    "sku": "DDM-DRE-005",
-    "title": "Little Black Dress",
-    "image_url": "https://picsum.photos/seed/DDM-DRE-005/400/600",
-    "price_wholesale_krw": 56855,
-    "price_retail_usdc": 68.0,
-    "stock": 11,
-    "category": "dress",
-    "tags": [
-      "formal",
-      "black",
-      "feminine"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor E (Lotte FTC)",
-    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: formal, black, feminine."
-  },
-  {
-    "sku": "DDM-DRE-006",
-    "title": "Tiered Midi Dress",
-    "image_url": "https://picsum.photos/seed/DDM-DRE-006/400/600",
-    "price_wholesale_krw": 84808,
-    "price_retail_usdc": 139.0,
-    "stock": 6,
-    "category": "dress",
-    "tags": [
-      "feminine",
-      "summer",
-      "beige"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor E (Lotte FTC)",
-    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: feminine, summer, beige."
-  },
-  {
-    "sku": "DDM-DRE-007",
-    "title": "Floral Sundress",
-    "image_url": "https://picsum.photos/seed/DDM-DRE-007/400/600",
-    "price_wholesale_krw": 96418,
-    "price_retail_usdc": 123.0,
-    "stock": 13,
-    "category": "dress",
-    "tags": [
-      "summer",
-      "feminine"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor E (Migliore)",
-    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: summer, feminine."
-  },
-  {
-    "sku": "DDM-DRE-008",
-    "title": "Sweater Dress",
-    "image_url": "https://picsum.photos/seed/DDM-DRE-008/400/600",
-    "price_wholesale_krw": 35408,
-    "price_retail_usdc": 55.0,
-    "stock": 3,
-    "category": "dress",
-    "tags": [
-      "winter",
-      "feminine",
-      "office"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor D (Doota Mall)",
-    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: winter, feminine, office."
-  },
-  {
-    "sku": "DDM-DRE-009",
-    "title": "Shift Dress",
-    "image_url": "https://picsum.photos/seed/DDM-DRE-009/400/600",
-    "price_wholesale_krw": 122049,
-    "price_retail_usdc": 156.0,
-    "stock": 6,
-    "category": "dress",
-    "tags": [
-      "minimal",
-      "office",
-      "feminine"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor A (Doota Mall)",
-    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: minimal, office, feminine."
-  },
-  {
-    "sku": "DDM-DRE-010",
-    "title": "Satin Midi Dress",
-    "image_url": "https://picsum.photos/seed/DDM-DRE-010/400/600",
-    "price_wholesale_krw": 99189,
-    "price_retail_usdc": 137.0,
-    "stock": 9,
-    "category": "dress",
-    "tags": [
-      "formal",
-      "feminine",
-      "pastel"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor A (Apm Luxe)",
-    "description_snippet": "Curated dress from Dongdaemun wholesale. Style: formal, feminine, pastel."
-  },
-  {
-    "sku": "DDM-JAC-001",
-    "title": "Trench Coat",
-    "image_url": "https://picsum.photos/seed/DDM-JAC-001/400/600",
-    "price_wholesale_krw": 43186,
-    "price_retail_usdc": 67.0,
-    "stock": 3,
-    "category": "jacket",
-    "tags": [
-      "minimal",
-      "office",
-      "beige"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor A (Lotte FTC)",
-    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: minimal, office, beige."
-  },
-  {
-    "sku": "DDM-JAC-002",
-    "title": "Bomber Jacket",
-    "image_url": "https://picsum.photos/seed/DDM-JAC-002/400/600",
-    "price_wholesale_krw": 36718,
-    "price_retail_usdc": 60.0,
-    "stock": 14,
-    "category": "jacket",
-    "tags": [
-      "street",
-      "masculine",
-      "casual"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor C (Doota Mall)",
-    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: street, masculine, casual."
-  },
-  {
-    "sku": "DDM-JAC-003",
-    "title": "Blazer",
-    "image_url": "https://picsum.photos/seed/DDM-JAC-003/400/600",
-    "price_wholesale_krw": 31150,
-    "price_retail_usdc": 47.0,
-    "stock": 5,
-    "category": "jacket",
-    "tags": [
-      "office",
-      "formal",
-      "minimal"
-    ],
-    "size_options": [
-      "S",
-      "M",
-      "L"
-    ],
-    "vendor": "Vendor E (Migliore)",
-    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: office, formal, minimal."
-  },
-  {
-    "sku": "DDM-JAC-004",
-    "title": "Denim Jacket",
-    "image_url": "https://picsum.photos/seed/DDM-JAC-004/400/600",
-    "price_wholesale_krw": 95373,
-    "price_retail_usdc": 120.0,
-    "stock": 7,
-    "category": "jacket",
-    "tags": [
       "casual",
-      "street"
+      "winter",
+      "minimal"
     ],
     "size_options": [
       "S",
       "M",
       "L"
     ],
-    "vendor": "Vendor B (Apm Luxe)",
-    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: casual, street."
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: black, casual, winter, minimal."
   },
   {
-    "sku": "DDM-JAC-005",
-    "title": "Puffer Jacket",
-    "image_url": "https://picsum.photos/seed/DDM-JAC-005/400/600",
-    "price_wholesale_krw": 90728,
-    "price_retail_usdc": 110.0,
+    "sku": "DDM-HOD-018",
+    "title": "V-Neck Knit",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-018/400/600",
+    "price_wholesale_krw": 87855,
+    "price_retail_usdc": 100.44,
     "stock": 8,
-    "category": "jacket",
+    "category": "shirt",
     "tags": [
+      "casual",
       "winter",
-      "oversized",
+      "street",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: casual, winter, street, minimal."
+  },
+  {
+    "sku": "DDM-HOD-019",
+    "title": "Big Pocket Hoodie",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-019/400/600",
+    "price_wholesale_krw": 68917,
+    "price_retail_usdc": 65.68,
+    "stock": 19,
+    "category": "shirt",
+    "tags": [
+      "black",
+      "winter",
+      "minimal",
       "street"
     ],
     "size_options": [
@@ -781,61 +2948,103 @@
       "M",
       "L"
     ],
-    "vendor": "Vendor E (Doota Mall)",
-    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: winter, oversized, street."
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: black, winter, minimal, street."
   },
   {
-    "sku": "DDM-JAC-006",
-    "title": "Leather Jacket",
-    "image_url": "https://picsum.photos/seed/DDM-JAC-006/400/600",
-    "price_wholesale_krw": 67204,
-    "price_retail_usdc": 90.0,
-    "stock": 9,
-    "category": "jacket",
+    "sku": "DDM-HOD-020",
+    "title": "Cropped Knit",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-020/400/600",
+    "price_wholesale_krw": 81767,
+    "price_retail_usdc": 87.85,
+    "stock": 8,
+    "category": "shirt",
+    "tags": [
+      "casual",
+      "winter"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: casual, winter."
+  },
+  {
+    "sku": "DDM-HOD-021",
+    "title": "Vintage Wash Hoodie",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-021/400/600",
+    "price_wholesale_krw": 52805,
+    "price_retail_usdc": 51.87,
+    "stock": 8,
+    "category": "shirt",
     "tags": [
       "street",
-      "masculine",
-      "black"
+      "black",
+      "pastel"
     ],
     "size_options": [
       "S",
       "M",
       "L"
     ],
-    "vendor": "Vendor E (Lotte FTC)",
-    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: street, masculine, black."
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: street, black, pastel."
   },
   {
-    "sku": "DDM-JAC-007",
-    "title": "Wool Coat",
-    "image_url": "https://picsum.photos/seed/DDM-JAC-007/400/600",
-    "price_wholesale_krw": 94962,
-    "price_retail_usdc": 124.0,
-    "stock": 12,
-    "category": "jacket",
+    "sku": "DDM-HOD-022",
+    "title": "Cropped Cardigan",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-022/400/600",
+    "price_wholesale_krw": 78866,
+    "price_retail_usdc": 81.47,
+    "stock": 14,
+    "category": "shirt",
     "tags": [
-      "winter",
-      "office",
-      "formal"
+      "street",
+      "minimal",
+      "casual",
+      "winter"
     ],
     "size_options": [
       "S",
       "M",
       "L"
     ],
-    "vendor": "Vendor B (Hello apM)",
-    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: winter, office, formal."
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: street, minimal, casual, winter."
   },
   {
-    "sku": "DDM-JAC-008",
-    "title": "Quilted Vest",
-    "image_url": "https://picsum.photos/seed/DDM-JAC-008/400/600",
-    "price_wholesale_krw": 120306,
-    "price_retail_usdc": 159.0,
+    "sku": "DDM-HOD-023",
+    "title": "Aran Cable Sweater",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-023/400/600",
+    "price_wholesale_krw": 60108,
+    "price_retail_usdc": 48.18,
+    "stock": 13,
+    "category": "shirt",
+    "tags": [
+      "white",
+      "black",
+      "street"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: white, black, street."
+  },
+  {
+    "sku": "DDM-HOD-024",
+    "title": "Patch Pocket Hoodie",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-024/400/600",
+    "price_wholesale_krw": 70066,
+    "price_retail_usdc": 70.15,
     "stock": 17,
-    "category": "jacket",
+    "category": "shirt",
     "tags": [
-      "winter",
+      "minimal",
       "casual"
     ],
     "size_options": [
@@ -843,71 +3052,368 @@
       "M",
       "L"
     ],
-    "vendor": "Vendor B (Lotte FTC)",
-    "description_snippet": "Curated jacket from Dongdaemun wholesale. Style: winter, casual."
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: minimal, casual."
+  },
+  {
+    "sku": "DDM-HOD-025",
+    "title": "Side-Slit Knit",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-025/400/600",
+    "price_wholesale_krw": 80186,
+    "price_retail_usdc": 77.95,
+    "stock": 14,
+    "category": "shirt",
+    "tags": [
+      "minimal",
+      "black",
+      "casual",
+      "street"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: minimal, black, casual, street."
+  },
+  {
+    "sku": "DDM-HOD-026",
+    "title": "Two-Tone Crewneck",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-026/400/600",
+    "price_wholesale_krw": 94204,
+    "price_retail_usdc": 101.68,
+    "stock": 7,
+    "category": "shirt",
+    "tags": [
+      "casual",
+      "white",
+      "pastel"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: casual, white, pastel."
+  },
+  {
+    "sku": "DDM-HOD-027",
+    "title": "Distressed Knit",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-027/400/600",
+    "price_wholesale_krw": 76357,
+    "price_retail_usdc": 58.33,
+    "stock": 14,
+    "category": "shirt",
+    "tags": [
+      "street",
+      "pastel",
+      "casual",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: street, pastel, casual, minimal."
+  },
+  {
+    "sku": "DDM-HOD-028",
+    "title": "Reverse Weave Hoodie",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-028/400/600",
+    "price_wholesale_krw": 60341,
+    "price_retail_usdc": 69.28,
+    "stock": 3,
+    "category": "shirt",
+    "tags": [
+      "black",
+      "minimal"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: black, minimal."
+  },
+  {
+    "sku": "DDM-HOD-029",
+    "title": "Wrap-Knit Top",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-029/400/600",
+    "price_wholesale_krw": 42271,
+    "price_retail_usdc": 33.37,
+    "stock": 14,
+    "category": "shirt",
+    "tags": [
+      "oversized",
+      "black",
+      "white",
+      "pastel"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: oversized, black, white, pastel."
+  },
+  {
+    "sku": "DDM-HOD-030",
+    "title": "Striped Boxy Sweater",
+    "image_url": "https://picsum.photos/seed/DDM-HOD-030/400/600",
+    "price_wholesale_krw": 91548,
+    "price_retail_usdc": 78.22,
+    "stock": 6,
+    "category": "shirt",
+    "tags": [
+      "white",
+      "casual",
+      "oversized",
+      "winter"
+    ],
+    "size_options": [
+      "S",
+      "M",
+      "L"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated shirt from Dongdaemun wholesale. Style: white, casual, oversized, winter."
   },
   {
     "sku": "DDM-ACC-001",
-    "title": "Leather Belt",
+    "title": "Tote Bag",
     "image_url": "https://picsum.photos/seed/DDM-ACC-001/400/600",
-    "price_wholesale_krw": 52487,
-    "price_retail_usdc": 79.0,
-    "stock": 5,
+    "price_wholesale_krw": 64626,
+    "price_retail_usdc": 61.4,
+    "stock": 7,
     "category": "accessory",
     "tags": [
-      "minimal",
-      "formal"
+      "feminine",
+      "street",
+      "beige"
     ],
     "size_options": [
       "FREE"
     ],
-    "vendor": "Vendor A (Doota Mall)",
-    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: minimal, formal."
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: feminine, street, beige."
   },
   {
     "sku": "DDM-ACC-002",
-    "title": "Silk Scarf",
+    "title": "Mini Crossbody",
     "image_url": "https://picsum.photos/seed/DDM-ACC-002/400/600",
-    "price_wholesale_krw": 11019,
-    "price_retail_usdc": 15.0,
-    "stock": 10,
+    "price_wholesale_krw": 36589,
+    "price_retail_usdc": 35.97,
+    "stock": 13,
     "category": "accessory",
     "tags": [
+      "winter",
       "feminine",
-      "pastel"
+      "street"
     ],
     "size_options": [
       "FREE"
     ],
     "vendor": "Vendor A (Migliore)",
-    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: feminine, pastel."
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: winter, feminine, street."
   },
   {
     "sku": "DDM-ACC-003",
     "title": "Bucket Hat",
     "image_url": "https://picsum.photos/seed/DDM-ACC-003/400/600",
-    "price_wholesale_krw": 17303,
-    "price_retail_usdc": 23.0,
-    "stock": 10,
+    "price_wholesale_krw": 21882,
+    "price_retail_usdc": 17.4,
+    "stock": 5,
     "category": "accessory",
     "tags": [
-      "street",
-      "casual",
-      "summer"
+      "winter",
+      "minimal",
+      "beige"
     ],
     "size_options": [
       "FREE"
     ],
-    "vendor": "Vendor B (Migliore)",
-    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: street, casual, summer."
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: winter, minimal, beige."
   },
   {
     "sku": "DDM-ACC-004",
-    "title": "Wool Beanie",
+    "title": "Cashmere Scarf",
     "image_url": "https://picsum.photos/seed/DDM-ACC-004/400/600",
-    "price_wholesale_krw": 117498,
-    "price_retail_usdc": 146.0,
-    "stock": 5,
+    "price_wholesale_krw": 49621,
+    "price_retail_usdc": 49.54,
+    "stock": 12,
+    "category": "accessory",
+    "tags": [
+      "feminine",
+      "winter"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: feminine, winter."
+  },
+  {
+    "sku": "DDM-ACC-005",
+    "title": "Wool Beanie",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-005/400/600",
+    "price_wholesale_krw": 23788,
+    "price_retail_usdc": 24.43,
+    "stock": 19,
+    "category": "accessory",
+    "tags": [
+      "minimal",
+      "black"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: minimal, black."
+  },
+  {
+    "sku": "DDM-ACC-006",
+    "title": "Leather Belt",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-006/400/600",
+    "price_wholesale_krw": 52594,
+    "price_retail_usdc": 55.15,
+    "stock": 7,
+    "category": "accessory",
+    "tags": [
+      "pastel",
+      "winter"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: pastel, winter."
+  },
+  {
+    "sku": "DDM-ACC-007",
+    "title": "Canvas Cap",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-007/400/600",
+    "price_wholesale_krw": 26226,
+    "price_retail_usdc": 26.41,
+    "stock": 16,
+    "category": "accessory",
+    "tags": [
+      "minimal",
+      "pastel"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: minimal, pastel."
+  },
+  {
+    "sku": "DDM-ACC-008",
+    "title": "Pearl Necklace",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-008/400/600",
+    "price_wholesale_krw": 18072,
+    "price_retail_usdc": 19.06,
+    "stock": 11,
+    "category": "accessory",
+    "tags": [
+      "feminine",
+      "winter"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: feminine, winter."
+  },
+  {
+    "sku": "DDM-ACC-009",
+    "title": "Hoop Earrings",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-009/400/600",
+    "price_wholesale_krw": 64013,
+    "price_retail_usdc": 48.76,
+    "stock": 2,
+    "category": "accessory",
+    "tags": [
+      "black",
+      "street",
+      "summer",
+      "feminine"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: black, street, summer, feminine."
+  },
+  {
+    "sku": "DDM-ACC-010",
+    "title": "Silk Scarf",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-010/400/600",
+    "price_wholesale_krw": 44986,
+    "price_retail_usdc": 42.43,
+    "stock": 10,
+    "category": "accessory",
+    "tags": [
+      "black",
+      "street"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: black, street."
+  },
+  {
+    "sku": "DDM-ACC-011",
+    "title": "Card Holder",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-011/400/600",
+    "price_wholesale_krw": 26976,
+    "price_retail_usdc": 20.37,
+    "stock": 9,
+    "category": "accessory",
+    "tags": [
+      "beige",
+      "summer",
+      "winter",
+      "feminine"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: beige, summer, winter, feminine."
+  },
+  {
+    "sku": "DDM-ACC-012",
+    "title": "Sunglasses",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-012/400/600",
+    "price_wholesale_krw": 28852,
+    "price_retail_usdc": 21.91,
+    "stock": 11,
+    "category": "accessory",
+    "tags": [
+      "black",
+      "street"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: black, street."
+  },
+  {
+    "sku": "DDM-ACC-013",
+    "title": "Hair Clip Set",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-013/400/600",
+    "price_wholesale_krw": 52418,
+    "price_retail_usdc": 46.02,
+    "stock": 10,
     "category": "accessory",
     "tags": [
       "winter",
@@ -916,119 +3422,329 @@
     "size_options": [
       "FREE"
     ],
-    "vendor": "Vendor E (Lotte FTC)",
+    "vendor": "Vendor A (Migliore)",
     "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: winter, minimal."
   },
   {
-    "sku": "DDM-ACC-005",
-    "title": "Canvas Tote",
-    "image_url": "https://picsum.photos/seed/DDM-ACC-005/400/600",
-    "price_wholesale_krw": 35768,
-    "price_retail_usdc": 47.0,
-    "stock": 9,
+    "sku": "DDM-ACC-014",
+    "title": "Watch Strap",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-014/400/600",
+    "price_wholesale_krw": 36240,
+    "price_retail_usdc": 42.58,
+    "stock": 14,
     "category": "accessory",
     "tags": [
-      "casual",
-      "summer",
-      "beige"
+      "pastel",
+      "feminine",
+      "minimal"
     ],
     "size_options": [
       "FREE"
     ],
-    "vendor": "Vendor D (Lotte FTC)",
-    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: casual, summer, beige."
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: pastel, feminine, minimal."
   },
   {
-    "sku": "DDM-ACC-006",
-    "title": "Crossbody Bag",
-    "image_url": "https://picsum.photos/seed/DDM-ACC-006/400/600",
-    "price_wholesale_krw": 26310,
-    "price_retail_usdc": 32.0,
-    "stock": 18,
-    "category": "accessory",
-    "tags": [
-      "minimal",
-      "office"
-    ],
-    "size_options": [
-      "FREE"
-    ],
-    "vendor": "Vendor B (Apm Luxe)",
-    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: minimal, office."
-  },
-  {
-    "sku": "DDM-ACC-007",
-    "title": "Pearl Earrings",
-    "image_url": "https://picsum.photos/seed/DDM-ACC-007/400/600",
-    "price_wholesale_krw": 101481,
-    "price_retail_usdc": 128.0,
-    "stock": 9,
+    "sku": "DDM-ACC-015",
+    "title": "Tassel Loafer",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-015/400/600",
+    "price_wholesale_krw": 27959,
+    "price_retail_usdc": 26.86,
+    "stock": 19,
     "category": "accessory",
     "tags": [
       "feminine",
-      "formal",
-      "white"
-    ],
-    "size_options": [
-      "FREE"
-    ],
-    "vendor": "Vendor E (Migliore)",
-    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: feminine, formal, white."
-  },
-  {
-    "sku": "DDM-ACC-008",
-    "title": "Gold Hoops",
-    "image_url": "https://picsum.photos/seed/DDM-ACC-008/400/600",
-    "price_wholesale_krw": 18367,
-    "price_retail_usdc": 26.0,
-    "stock": 16,
-    "category": "accessory",
-    "tags": [
-      "feminine",
-      "casual"
-    ],
-    "size_options": [
-      "FREE"
-    ],
-    "vendor": "Vendor D (Hello apM)",
-    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: feminine, casual."
-  },
-  {
-    "sku": "DDM-ACC-009",
-    "title": "Sunglasses",
-    "image_url": "https://picsum.photos/seed/DDM-ACC-009/400/600",
-    "price_wholesale_krw": 62760,
-    "price_retail_usdc": 81.0,
-    "stock": 6,
-    "category": "accessory",
-    "tags": [
-      "summer",
-      "minimal",
+      "black",
       "street"
     ],
     "size_options": [
       "FREE"
     ],
-    "vendor": "Vendor A (Migliore)",
-    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: summer, minimal, street."
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: feminine, black, street."
   },
   {
-    "sku": "DDM-ACC-010",
-    "title": "Wristwatch",
-    "image_url": "https://picsum.photos/seed/DDM-ACC-010/400/600",
-    "price_wholesale_krw": 49346,
-    "price_retail_usdc": 72.0,
-    "stock": 6,
+    "sku": "DDM-ACC-016",
+    "title": "Beaded Bracelet",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-016/400/600",
+    "price_wholesale_krw": 54689,
+    "price_retail_usdc": 43.34,
+    "stock": 17,
     "category": "accessory",
     "tags": [
-      "minimal",
-      "office",
-      "masculine"
+      "winter",
+      "minimal"
     ],
     "size_options": [
       "FREE"
     ],
-    "vendor": "Vendor B (Apm Luxe)",
-    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: minimal, office, masculine."
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: winter, minimal."
+  },
+  {
+    "sku": "DDM-ACC-017",
+    "title": "Knit Gloves",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-017/400/600",
+    "price_wholesale_krw": 68357,
+    "price_retail_usdc": 61.8,
+    "stock": 4,
+    "category": "accessory",
+    "tags": [
+      "minimal",
+      "summer",
+      "feminine",
+      "black"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: minimal, summer, feminine, black."
+  },
+  {
+    "sku": "DDM-ACC-018",
+    "title": "Crochet Bag",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-018/400/600",
+    "price_wholesale_krw": 16201,
+    "price_retail_usdc": 17.96,
+    "stock": 10,
+    "category": "accessory",
+    "tags": [
+      "street",
+      "feminine"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor C (Doota)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: street, feminine."
+  },
+  {
+    "sku": "DDM-ACC-019",
+    "title": "Bandana",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-019/400/600",
+    "price_wholesale_krw": 43174,
+    "price_retail_usdc": 42.95,
+    "stock": 8,
+    "category": "accessory",
+    "tags": [
+      "black",
+      "minimal",
+      "beige",
+      "summer"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: black, minimal, beige, summer."
+  },
+  {
+    "sku": "DDM-ACC-020",
+    "title": "Ear Cuff",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-020/400/600",
+    "price_wholesale_krw": 46485,
+    "price_retail_usdc": 46.48,
+    "stock": 16,
+    "category": "accessory",
+    "tags": [
+      "pastel",
+      "summer"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: pastel, summer."
+  },
+  {
+    "sku": "DDM-ACC-021",
+    "title": "Mini Backpack",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-021/400/600",
+    "price_wholesale_krw": 50653,
+    "price_retail_usdc": 55.01,
+    "stock": 14,
+    "category": "accessory",
+    "tags": [
+      "minimal",
+      "black",
+      "beige"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: minimal, black, beige."
+  },
+  {
+    "sku": "DDM-ACC-022",
+    "title": "Felt Fedora",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-022/400/600",
+    "price_wholesale_krw": 27106,
+    "price_retail_usdc": 29.12,
+    "stock": 6,
+    "category": "accessory",
+    "tags": [
+      "beige",
+      "winter",
+      "feminine"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: beige, winter, feminine."
+  },
+  {
+    "sku": "DDM-ACC-023",
+    "title": "Long Wallet",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-023/400/600",
+    "price_wholesale_krw": 16970,
+    "price_retail_usdc": 15.43,
+    "stock": 15,
+    "category": "accessory",
+    "tags": [
+      "minimal",
+      "street",
+      "feminine"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: minimal, street, feminine."
+  },
+  {
+    "sku": "DDM-ACC-024",
+    "title": "Fur Pompom Keychain",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-024/400/600",
+    "price_wholesale_krw": 68771,
+    "price_retail_usdc": 72.17,
+    "stock": 15,
+    "category": "accessory",
+    "tags": [
+      "black",
+      "minimal"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: black, minimal."
+  },
+  {
+    "sku": "DDM-ACC-025",
+    "title": "Quilted Shoulder Bag",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-025/400/600",
+    "price_wholesale_krw": 40238,
+    "price_retail_usdc": 30.71,
+    "stock": 3,
+    "category": "accessory",
+    "tags": [
+      "summer",
+      "winter",
+      "pastel",
+      "street"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: summer, winter, pastel, street."
+  },
+  {
+    "sku": "DDM-ACC-026",
+    "title": "Nylon Belt Bag",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-026/400/600",
+    "price_wholesale_krw": 66051,
+    "price_retail_usdc": 64.5,
+    "stock": 10,
+    "category": "accessory",
+    "tags": [
+      "street",
+      "beige"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: street, beige."
+  },
+  {
+    "sku": "DDM-ACC-027",
+    "title": "Square Pendant Necklace",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-027/400/600",
+    "price_wholesale_krw": 20029,
+    "price_retail_usdc": 21.84,
+    "stock": 3,
+    "category": "accessory",
+    "tags": [
+      "pastel",
+      "black"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor E (Apm Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: pastel, black."
+  },
+  {
+    "sku": "DDM-ACC-028",
+    "title": "Embroidered Patch Cap",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-028/400/600",
+    "price_wholesale_krw": 17529,
+    "price_retail_usdc": 20.51,
+    "stock": 6,
+    "category": "accessory",
+    "tags": [
+      "winter",
+      "street",
+      "feminine"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor B (APM Luxe)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: winter, street, feminine."
+  },
+  {
+    "sku": "DDM-ACC-029",
+    "title": "Suede Cardholder",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-029/400/600",
+    "price_wholesale_krw": 28480,
+    "price_retail_usdc": 30.53,
+    "stock": 8,
+    "category": "accessory",
+    "tags": [
+      "minimal",
+      "summer",
+      "winter",
+      "black"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor A (Migliore)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: minimal, summer, winter, black."
+  },
+  {
+    "sku": "DDM-ACC-030",
+    "title": "Floral Hair Pin Set",
+    "image_url": "https://picsum.photos/seed/DDM-ACC-030/400/600",
+    "price_wholesale_krw": 13158,
+    "price_retail_usdc": 14.95,
+    "stock": 5,
+    "category": "accessory",
+    "tags": [
+      "beige",
+      "winter",
+      "street",
+      "summer"
+    ],
+    "size_options": [
+      "FREE"
+    ],
+    "vendor": "Vendor D (Ddm Hub)",
+    "description_snippet": "Curated accessory from Dongdaemun wholesale. Style: beige, winter, street, summer."
   }
 ]

@@ -196,3 +196,221 @@ export async function* streamNarration(prompt: string): AsyncGenerator<string> {
 }
 
 export { FLOCK_MODEL, hasFlockKey };
+
+// ===========================================================================
+// Negotiation / persona / explanation helpers — Flock-powered
+// ===========================================================================
+
+export type SellerPersona = "aggressive" | "warm" | "luxury";
+
+const PERSONA_DESCRIPTOR: Record<SellerPersona, string> = {
+  aggressive:
+    "fast-talking Dongdaemun wholesaler who pushes volume; will undercut to win the deal but never below cost. Concise, occasionally uses '!'",
+  warm:
+    "friendly second-generation vendor; emphasizes quality of fabric and after-sales care. Polite, slightly chatty.",
+  luxury:
+    "boutique buyer for an APM-Luxe style storefront; reluctant to discount, will throw in a perk (faster ship, gift wrap) instead of cutting price.",
+};
+
+async function callFlockText(
+  system: string,
+  user: string,
+  opts?: { maxTokens?: number; temperature?: number },
+): Promise<string | null> {
+  if (!hasFlockKey()) return null;
+  try {
+    const completion = await getFlock().chat.completions.create({
+      model: FLOCK_MODEL,
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+      temperature: opts?.temperature ?? 0.7,
+      max_tokens: opts?.maxTokens ?? 80,
+    });
+    const raw = completion.choices[0]?.message?.content?.trim() ?? "";
+    return raw || null;
+  } catch {
+    return null;
+  }
+}
+
+async function callFlockJson<T>(
+  system: string,
+  user: string,
+  opts?: { maxTokens?: number; temperature?: number },
+): Promise<T | null> {
+  if (!hasFlockKey()) return null;
+  try {
+    const completion = await getFlock().chat.completions.create({
+      model: FLOCK_MODEL,
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+      temperature: opts?.temperature ?? 0.5,
+      max_tokens: opts?.maxTokens ?? 200,
+      response_format: { type: "json_object" },
+    });
+    const raw = completion.choices[0]?.message?.content ?? "{}";
+    try {
+      return JSON.parse(raw) as T;
+    } catch {
+      const m = raw.match(/\{[\s\S]*\}/);
+      return m ? (JSON.parse(m[0]) as T) : null;
+    }
+  } catch {
+    return null;
+  }
+}
+
+function langGuide(language: "ko" | "en"): string {
+  return language === "ko"
+    ? "Reply in Korean. Be natural, not literal translation. 1-2 short sentences."
+    : "Reply in English. 1-2 short sentences.";
+}
+
+// ---- 1. Buyer-side: opening haggle line --------------------------------------
+export async function generateNegotiationOpening(args: {
+  intent: { category: string; style_tags: string[]; budget_usdc: number; language: "ko" | "en" };
+  targetSellerName: string;
+  targetPriceUsdc: number;
+  competingPrices: number[];
+}): Promise<string> {
+  const competing = args.competingPrices.length
+    ? `Competitors are quoting ${args.competingPrices.map((n) => n.toFixed(6)).join(", ")} USDC.`
+    : "";
+  const sys = `You play the part of a buyer-side AI agent negotiating wholesale prices.
+${langGuide(args.intent.language)}
+Be polite but firm. Mention you are shopping multiple vendors. Ask for a small, specific discount.`;
+  const user = `Seller: ${args.targetSellerName}
+Their price: ${args.targetPriceUsdc.toFixed(6)} USDC
+${competing}
+Buyer style intent: ${args.intent.style_tags.join(", ") || "casual"}, budget ${args.intent.budget_usdc} USDC.
+Write the opening haggle message you'd send to this seller.`;
+  const out = await callFlockText(sys, user, { maxTokens: 90, temperature: 0.7 });
+  if (out) return out;
+  return args.intent.language === "ko"
+    ? `${args.targetSellerName}님, 다른 셀러는 ${args.competingPrices[0]?.toFixed(6) ?? "더 낮은 가격"} USDC에 견적 줬어요. 5%만 더 깎아주실 수 있나요?`
+    : `Hey ${args.targetSellerName}, others are quoting around ${args.competingPrices[0]?.toFixed(6) ?? "less"} USDC. Can you do 5% off?`;
+}
+
+// ---- 2. Seller-side: counter offer ------------------------------------------
+export interface CounterOfferResult {
+  outcome: "accept" | "partial" | "reject";
+  /** Discount applied off the original quote price, in basis points. 0..1500 */
+  discount_bp: number;
+  message: string;
+}
+export async function generateCounterOffer(args: {
+  sellerName: string;
+  persona: SellerPersona;
+  originalPriceUsdc: number;
+  buyerMessage: string;
+  language: "ko" | "en";
+}): Promise<CounterOfferResult> {
+  const sys = `You play a Dongdaemun wholesale ${args.persona} seller agent named "${args.sellerName}".
+Persona: ${PERSONA_DESCRIPTOR[args.persona]}.
+Decide whether to accept, partially accept, or reject the buyer's discount ask.
+${langGuide(args.language)}
+Respond ONLY with this exact JSON:
+{ "outcome": "accept"|"partial"|"reject",
+  "discount_bp": 0..1500,
+  "message": "<the line you'd say back to the buyer>" }
+Keep the message single-line, max 2 short sentences.`;
+  const user = `Original price: ${args.originalPriceUsdc.toFixed(6)} USDC.
+Buyer just said: "${args.buyerMessage}"
+Now respond.`;
+  const out = await callFlockJson<CounterOfferResult>(sys, user, {
+    maxTokens: 220,
+    temperature: 0.6,
+  });
+  if (out && typeof out.discount_bp === "number" && out.outcome) {
+    out.discount_bp = Math.max(0, Math.min(1500, Math.round(out.discount_bp)));
+    out.message = (out.message ?? "").trim() || "Best I can do.";
+    return out;
+  }
+  // deterministic fallback by persona
+  const map: Record<SellerPersona, CounterOfferResult> = {
+    aggressive: {
+      outcome: "partial",
+      discount_bp: 700,
+      message:
+        args.language === "ko"
+          ? "오케이, 7% 깎아드릴게요. 더는 안 됩니다."
+          : "OK, 7% off. That's the floor.",
+    },
+    warm: {
+      outcome: "partial",
+      discount_bp: 400,
+      message:
+        args.language === "ko"
+          ? "원단이 좋아서 많이는 못 빼요. 4%만 양보할게요."
+          : "Fabric quality is real — best I can do is 4% off.",
+    },
+    luxury: {
+      outcome: "reject",
+      discount_bp: 0,
+      message:
+        args.language === "ko"
+          ? "가격은 그대로지만 1일 빠른 배송과 무료 포장 넣어드릴게요."
+          : "Price holds, but I'll add 1-day faster shipping and free wrap.",
+    },
+  };
+  return map[args.persona];
+}
+
+// ---- 3. "Why this match" 1-liner --------------------------------------------
+export async function generateMatchExplanation(args: {
+  intent: { category: string; style_tags: string[]; language: "ko" | "en" };
+  product: { title: string; tags: string[]; description?: string };
+}): Promise<string> {
+  const sys = `You write a single-line explanation of why a product matches a shopper's intent.
+${langGuide(args.intent.language)}
+Max 1 sentence (<= 80 chars). Reference one concrete style tag overlap. No markdown, no quotes.`;
+  const user = `Shopper wants: ${args.intent.category}, tags=[${args.intent.style_tags.join(", ")}].
+Product: "${args.product.title}", tags=[${args.product.tags.join(", ")}].`;
+  const out = await callFlockText(sys, user, { maxTokens: 60, temperature: 0.6 });
+  if (out) return out;
+  const overlap = args.product.tags.filter((t) =>
+    args.intent.style_tags.includes(t.toLowerCase()),
+  )[0];
+  return args.intent.language === "ko"
+    ? `'${overlap ?? args.intent.style_tags[0] ?? "심플"}' 무드와 잘 맞는 ${args.product.title}.`
+    : `${args.product.title} — fits your '${overlap ?? args.intent.style_tags[0] ?? "minimal"}' vibe.`;
+}
+
+// ---- 4. Seller persona pitch (one-line PR) ----------------------------------
+export async function generateSellerPitch(args: {
+  sellerName: string;
+  persona: SellerPersona;
+  language: "ko" | "en";
+}): Promise<string> {
+  const sys = `You write a one-line PR self-introduction for a Dongdaemun wholesale agent.
+Persona: ${PERSONA_DESCRIPTOR[args.persona]}.
+${langGuide(args.language)}
+Max 1 sentence (<= 90 chars). Mention years of experience or specialty. No quotes.`;
+  const user = `Seller name: ${args.sellerName}. Write the pitch.`;
+  const out = await callFlockText(sys, user, { maxTokens: 70, temperature: 0.8 });
+  if (out) return out;
+  return args.language === "ko"
+    ? `${args.sellerName} — 도매 8년차, 빠른 응답과 합리적 가격이 강점입니다.`
+    : `${args.sellerName} — 8 years on the floor, fast quotes, fair prices.`;
+}
+
+// ---- 5. Post-purchase style brief -------------------------------------------
+export async function generateStyleBrief(args: {
+  productTitle: string;
+  productTags: string[];
+  language: "ko" | "en";
+}): Promise<string> {
+  const sys = `You're a stylist. Suggest 3 short bulleted ideas for what to wear with the purchased item.
+${langGuide(args.language)}
+Output 3 lines. Each line begins with "• " and is <= 60 chars. No preamble, no closing line.`;
+  const user = `Item: ${args.productTitle}. Tags: ${args.productTags.join(", ")}.`;
+  const out = await callFlockText(sys, user, { maxTokens: 200, temperature: 0.8 });
+  if (out) return out;
+  return args.language === "ko"
+    ? `• 데님 스트레이트 핏 + 화이트 스니커즈\n• 베이지 슬랙스 + 로퍼\n• 블랙 와이드 팬츠 + 첼시 부츠`
+    : `• Straight-fit denim + white sneakers\n• Beige slacks + loafers\n• Black wide-leg + chelsea boots`;
+}

@@ -56,27 +56,37 @@ const BASESCAN_ADDR = "https://sepolia.basescan.org/address/";
 export async function getAgentReputation(
   wallet: AgentWallet,
   agent: string,
+  opts?: { minBlock?: bigint; retries?: number },
 ): Promise<AgentReputation | null> {
   const registry = getRegistryAddress();
   if (!registry) return null;
   const pub = wallet.getPublicClient?.();
   if (!pub) return null;
-  try {
-    const [count, volRaw] = (await pub.readContract({
-      address: registry,
-      abi: REPUTATION_REGISTRY_ABI,
-      functionName: "getReputation",
-      args: [agent as Address],
-    })) as [bigint, bigint];
-    return {
-      interactionCount: Number(count),
-      totalVolumeUsdc: Number(volRaw) / 10 ** WALLET_USDC_DECIMALS,
-      agent,
-      registry,
-      registry_explorer_url: `${BASESCAN_ADDR}${registry}`,
-    };
-  } catch {
-    return null;
+  const retries = opts?.retries ?? 0;
+  let attempt = 0;
+  while (true) {
+    try {
+      // If caller knows the block they wrote in, force the read against it
+      // to dodge stale RPC replicas.
+      const blockTag = opts?.minBlock ? { blockNumber: opts.minBlock } : {};
+      const [count, volRaw] = (await pub.readContract({
+        address: registry,
+        abi: REPUTATION_REGISTRY_ABI,
+        functionName: "getReputation",
+        args: [agent as Address],
+        ...blockTag,
+      })) as [bigint, bigint];
+      return {
+        interactionCount: Number(count),
+        totalVolumeUsdc: Number(volRaw) / 10 ** WALLET_USDC_DECIMALS,
+        agent,
+        registry,
+        registry_explorer_url: `${BASESCAN_ADDR}${registry}`,
+      };
+    } catch {
+      if (attempt++ >= retries) return null;
+      await new Promise((r) => setTimeout(r, 800));
+    }
   }
 }
 
