@@ -1,0 +1,25 @@
+{
+  "name": "styleagent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StyleAgent — On-chain AI shopper for Dongdaemun cross-border commerce.",
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "dev": "concurrently -n web,buyer,seller -c cyan,magenta,yellow \"pnpm -C apps/web dev\" \"pnpm -C apps/buyer-agent dev\" \"pnpm -C apps/seller-agent dev\"",
+    "dev:web": "pnpm -C apps/web dev",
+    "dev:buyer": "pnpm -C apps/buyer-agent dev",
+    "dev:seller": "pnpm -C apps/seller-agent dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "echo \"(lint skipped — hackathon mode)\"",
+    "clean": "rm -rf node_modules apps/*/node_modules apps/*/.next packages/*/node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=20.10.0"
+  }
+}

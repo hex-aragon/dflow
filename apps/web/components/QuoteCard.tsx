@@ -1,0 +1,114 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+
+export interface QuoteVM {
+  quote_id: string;
+  sku: string;
+  title: string;
+  image_url: string;
+  price_usdc: number;
+  stock: number;
+  ship_days: number;
+  size: string;
+  seller_name: string;
+  seller_wallet?: string;
+  seller_note?: string;
+  score?: number;
+  isBest?: boolean;
+}
+
+interface ReputationVM {
+  interactionCount: number;
+  totalVolumeUsdc: number;
+  registry_explorer_url: string;
+}
+
+function fmtPrice(n: number): string {
+  // Show up to 6 decimals so micro-USDC test prices remain readable.
+  if (n >= 1) return n.toFixed(2);
+  return n.toFixed(6).replace(/0+$/, "").replace(/\.$/, ".0");
+}
+
+export function QuoteCard({
+  q,
+  onBuy,
+  disabled,
+  buyState,
+}: {
+  q: QuoteVM;
+  onBuy: (quoteId: string) => void;
+  disabled?: boolean;
+  buyState?: "idle" | "paying" | "confirmed";
+}) {
+  const [rep, setRep] = useState<ReputationVM | null>(null);
+  useEffect(() => {
+    if (!q.seller_wallet) return;
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const r = await fetch(
+          `/api/buyer/reputation?agent=${q.seller_wallet}`,
+          { cache: "no-store" },
+        );
+        if (!r.ok) return;
+        const j = await r.json();
+        if (!cancelled && j.enabled && j.reputation) setRep(j.reputation);
+      } catch {
+        /* ignore */
+      }
+    };
+    load();
+    const id = setInterval(load, 8000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [q.seller_wallet, buyState]);
+
+  return (
+    <div className={`qcard ${q.isBest ? "best" : ""}`}>
+      <div className="img">
+        {/* Using plain <img> for simpler remote-image handling in demo */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={q.image_url} alt={q.title} />
+      </div>
+      <div className="meta">
+        <div className="title">{q.title}</div>
+        <div className="seller">
+          {q.seller_name} · ships {q.ship_days}d · size {q.size}
+        </div>
+        <div className="price-row">
+          <span className="price">{fmtPrice(q.price_usdc)} USDC</span>
+          {typeof q.score === "number" && (
+            <span className="score">score {q.score.toFixed(2)}</span>
+          )}
+        </div>
+        {rep && (
+          <a
+            className="rep-badge"
+            href={rep.registry_explorer_url}
+            target="_blank"
+            rel="noreferrer"
+            title="ERC-8004 onchain reputation"
+          >
+            ⛓ {rep.interactionCount} deals · {fmtPrice(rep.totalVolumeUsdc)} USDC
+          </a>
+        )}
+      </div>
+      {q.seller_note && <div className="note">💬 {q.seller_note}</div>}
+      <button
+        className={`btn-buy ${buyState === "paying" ? "yellow" : ""} ${buyState === "confirmed" ? "green" : ""}`}
+        disabled={disabled}
+        onClick={() => onBuy(q.quote_id)}
+      >
+        {buyState === "paying"
+          ? "Paying…"
+          : buyState === "confirmed"
+            ? "✓ Paid — see Shopify"
+            : `Buy for ${fmtPrice(q.price_usdc)} USDC`}
+      </button>
+    </div>
+  );
+}

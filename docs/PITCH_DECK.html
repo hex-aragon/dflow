@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>StyleAgent · Pitch Deck · DFlow</title>
+<style>
+:root {
+  --base-blue: #0052FF;
+  --ink: #0b0b0f;
+  --muted: #6b7280;
+  --bg: #ffffff;
+  --accent: #95BF47;
+  --violet: #8b5cf6;
+  --yellow: #f59e0b;
+}
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background:#111; color:var(--ink); font-family:-apple-system, "Pretendard Variable", Pretendard, "Segoe UI", sans-serif; }
+.deck { width:100vw; height:100vh; overflow:hidden; position:relative; }
+.slide { position:absolute; inset:0; background:var(--bg); padding:64px 80px 80px; display:flex; flex-direction:column; justify-content:center; transition: transform 0.35s ease, opacity 0.35s; opacity:0; transform: translateX(40px); pointer-events:none; }
+.slide.active { opacity:1; transform: translateX(0); pointer-events:auto; }
+.slide h1 { font-size:64px; margin:0 0 18px; letter-spacing:-0.03em; line-height:1.05; }
+.slide h2 { font-size:28px; margin:0 0 24px; color:var(--muted); font-weight:500; letter-spacing:-0.01em; }
+.slide p, .slide li { font-size:22px; line-height:1.5; }
+.slide ul { padding-left: 22px; }
+.slide code { background:#f3f4f6; padding:2px 8px; border-radius:6px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size:18px; }
+.slide .kicker { font-size:14px; letter-spacing:2px; text-transform:uppercase; color:var(--base-blue); font-weight:700; margin-bottom:12px; }
+.slide .foot { position:absolute; bottom:28px; left:80px; right:80px; display:flex; justify-content:space-between; color:var(--muted); font-size:14px; }
+.pill { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; background:#eef2ff; color:#1e1b4b; font-size:16px; margin:4px 6px 4px 0; }
+.pill.green { background:#ecfdf5; color:#065f46; }
+.pill.yellow { background:#fef3c7; color:#92400e; }
+.pill.blue { background:#eff6ff; color:#1d4ed8; }
+.grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:36px; }
+.grid3 { display:grid; grid-template-columns: repeat(3, 1fr); gap:24px; }
+.card { background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:22px; }
+.card h3 { margin:0 0 6px; font-size:20px; }
+.card p { font-size:16px; color:var(--muted); margin:0; }
+.nav { position: fixed; bottom:16px; right:24px; display:flex; gap:8px; color:white; font-family:monospace; font-size:12px; align-items:center; opacity:0.5; }
+.nav button { background:#222; color:white; border:0; border-radius:6px; padding:6px 10px; cursor:pointer; }
+.hero { background: linear-gradient(135deg, #0052FF 0%, #0ea5e9 60%, #8b5cf6 100%); color: white; }
+.hero h1 { color: white; font-size:84px; }
+.hero h2 { color: rgba(255,255,255,0.85); font-size:28px; font-weight:500; }
+.hero .wordmark { font-size:16px; letter-spacing:4px; text-transform:uppercase; opacity:0.8; }
+.dark { background:#0b0b0f; color:#fafafa; }
+.dark h1 { color:#fafafa; }
+.dark h2 { color:#9ca3af; }
+.dark .card { background:#1f2937; border-color:#374151; color:white; }
+.dark .card h3 { color:white; }
+.dark .card p { color:#9ca3af; }
+.dark code { background:#1f2937; color:#fde68a; }
+.flow { display:flex; gap:10px; align-items:center; font-size:16px; flex-wrap:wrap; }
+.flow .step { background:white; border:1px solid #e5e7eb; border-radius:10px; padding:10px 14px; }
+.dark .flow .step { background:#151823; border-color:#374151; color:white; }
+.flow .arrow { color:var(--muted); }
+.big { font-size:48px; font-weight:700; color:var(--base-blue); }
+.big-alt { font-size:48px; font-weight:700; color:var(--accent); }
+.metrics { display:grid; grid-template-columns: repeat(3, 1fr); gap:28px; margin-top:10px; }
+.metrics .m h3 { font-size:48px; margin:0; color:var(--base-blue); }
+.metrics .m p { font-size:16px; color:var(--muted); margin:4px 0 0; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- Slide 1 · Hero -->
+<section class="slide hero active" data-slide="1">
+  <div class="wordmark">DFlow × Base Korea Hackathon · 2026.04.25</div>
+  <h1 style="margin-top:18px">StyleAgent.</h1>
+  <h2>Your AI shopper — with its own wallet.</h2>
+  <p style="color:rgba(255,255,255,0.9); margin-top:24px; font-size:24px">
+    An on-chain agent that negotiates with sellers, pays in USDC on Base, and ships real clothes —
+    all from one sentence.
+  </p>
+  <div class="foot"><span>1 / 10</span><span>StyleAgent · DFlow</span></div>
+</section>
+
+<!-- Slide 2 · Problem -->
+<section class="slide" data-slide="2">
+  <div class="kicker">Problem</div>
+  <h1>동대문은 18조 원, 해외 구매는 3 cm.</h1>
+  <div class="grid3" style="margin-top: 30px">
+    <div class="card"><h3>🗣 언어</h3><p>한국어 설명 + 태그. 구매자는 못 읽음.</p></div>
+    <div class="card"><h3>💳 결제</h3><p>카드/PG 수수료 3% + 국경 차단.</p></div>
+    <div class="card"><h3>🧭 큐레이션</h3><p>50,000 SKU, 아무도 못 고름.</p></div>
+  </div>
+  <p style="margin-top: 28px">
+    결국 해외 구매자는 <b>사파리 + Papago + PayPal</b>로 밤샘. 그걸 에이전트 하나가 대신합니다.
+  </p>
+  <div class="foot"><span>2 / 10</span><span>StyleAgent</span></div>
+</section>
+
+<!-- Slide 3 · Solution -->
+<section class="slide" data-slide="3">
+  <div class="kicker">Solution</div>
+  <h1>한 문장 → 온체인 결제 → 실제 포장.</h1>
+  <div class="flow" style="margin-top:30px">
+    <div class="step">"미니멀 오피스 셔츠 40달러 이하 M"</div>
+    <span class="arrow">→</span>
+    <div class="step">Flock qwen3 intent</div>
+    <span class="arrow">→</span>
+    <div class="step">ACP cluster:commerce</div>
+    <span class="arrow">→</span>
+    <div class="step">3× seller agents</div>
+    <span class="arrow">→</span>
+    <div class="step">rank</div>
+    <span class="arrow">→</span>
+    <div class="step">x402 402</div>
+    <span class="arrow">→</span>
+    <div class="step">USDC on Base</div>
+    <span class="arrow">→</span>
+    <div class="step">Shopify order</div>
+  </div>
+  <p style="margin-top:30px; color:var(--muted)">
+    총 <b style="color:var(--base-blue)">~6초</b>. 버튼 한 번. 브라우저 탭 하나.
+  </p>
+  <div class="foot"><span>3 / 10</span><span>StyleAgent</span></div>
+</section>
+
+<!-- Slide 4 · Architecture -->
+<section class="slide dark" data-slide="4">
+  <div class="kicker">Architecture</div>
+  <h1>Three processes. One protocol per edge.</h1>
+  <div class="grid3" style="margin-top:26px">
+    <div class="card">
+      <h3>apps/web :3000</h3>
+      <p>Next.js dashboard. SSE listener for both buyer chat and seller shopify stream. Same-origin via <code>rewrites</code>.</p>
+    </div>
+    <div class="card">
+      <h3>apps/buyer-agent :3001</h3>
+      <p>Intent parsing (Flock) · RFQ broadcast · scoring · <code>x402</code> settlement · AgentKit wallet.</p>
+    </div>
+    <div class="card">
+      <h3>apps/seller-agent :3011</h3>
+      <p>RFQ responder · x402-gated <code>/api/order</code> · Shopify event bus · EMS tracking mock.</p>
+    </div>
+  </div>
+  <p style="margin-top: 30px; color:#9ca3af">
+    <code>packages/shared</code> holds the schemas, LLM client, wallet abstraction, x402 helpers, and the Shopify mock — so every edge of the system talks in the same Zod-validated messages.
+  </p>
+  <div class="foot"><span>4 / 10</span><span>StyleAgent</span></div>
+</section>
+
+<!-- Slide 5 · Agent-to-agent -->
+<section class="slide" data-slide="5">
+  <div class="kicker">Message protocol</div>
+  <h1>Every AI step is a protocol message.</h1>
+  <div class="grid2" style="margin-top:26px">
+    <div>
+      <h3 style="margin:0 0 8px">Request path</h3>
+      <ul>
+        <li><code>Intent</code> · parsed JSON, Zod-validated</li>
+        <li><code>RFQ</code> · buyer → 3 sellers in parallel</li>
+        <li><code>QUOTE</code> or <code>NO_MATCH</code> back</li>
+        <li><code>ScoredQuote[]</code> · rank → UI selection</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin:0 0 8px">Settlement path</h3>
+      <ul>
+        <li><code>POST /api/order</code> · no payment</li>
+        <li><code>402</code> + <code>x-payment-*</code> headers</li>
+        <li>AgentKit <code>USDC.transfer</code> on Base Sepolia</li>
+        <li>Retry with <code>x-payment-tx</code> · order receipt</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:22px">
+    <span class="pill blue">no hidden fetches</span>
+    <span class="pill green">every message Zod-validated</span>
+    <span class="pill yellow">retryable under 402</span>
+  </div>
+  <div class="foot"><span>5 / 10</span><span>StyleAgent</span></div>
+</section>
+
+<!-- Slide 6 · The magic moment -->
+<section class="slide dark" data-slide="6">
+  <div class="kicker">Demo highlight</div>
+  <h1>The moment payment confirms.</h1>
+  <div class="grid2" style="margin-top:22px">
+    <div>
+      <p style="font-size:24px; color:#fafafa">
+        Buyer signs a USDC transfer → block lands on Base Sepolia →
+        seller's <b>Shopify Admin</b> lights up in real time:
+      </p>
+      <ul style="font-size:20px; color:#e5e7eb; margin-top:10px">
+        <li><b>0.0 s</b>  · Order #1042 created</li>
+        <li><b>0.8 s</b>  · Confirmation email sent</li>
+        <li><b>1.2 s</b>  · Inventory decremented</li>
+        <li><b>2.0 s</b>  · EMS label printed (<code>EE123456789KR</code>)</li>
+        <li><b>3.5 s</b>  · Status → <span style="color:var(--accent)">In Transit</span></li>
+      </ul>
+    </div>
+    <div class="card" style="padding:24px">
+      <p style="color:#fafafa; font-size:20px; margin:0">
+        Seller never saw a wallet. No card. No PG. No customs form. Just a Shopify push notification that says:
+      </p>
+      <p style="margin-top:16px; font-size:22px; font-weight:700; color:var(--accent)">
+        "새 주문입니다. 포장해주세요."
+      </p>
+    </div>
+  </div>
+  <div class="foot"><span>6 / 10</span><span>StyleAgent</span></div>
+</section>
+
+<!-- Slide 7 · Tech stack -->
+<section class="slide" data-slide="7">
+  <div class="kicker">Stack</div>
+  <h1>The four stacks, joined end-to-end.</h1>
+  <div class="grid3" style="margin-top:28px">
+    <div class="card"><h3>🧠 Flock.io</h3><p><code>qwen3-30b-a3b-instruct-2507</code> via OpenAI-compatible endpoint. Intent parsing + narration.</p></div>
+    <div class="card"><h3>🤝 Virtuals ACP</h3><p><code>@virtuals-protocol/acp-node</code> · cluster:commerce. HTTP fallback if Sandbox not live.</p></div>
+    <div class="card"><h3>💸 x402</h3><p>HTTP 402 + <code>x-payment-*</code> header exchange between buyer and seller agents.</p></div>
+    <div class="card"><h3>🟦 Coinbase AgentKit</h3><p>CDP Smart Wallet. <code>createTransfer({assetId: "usdc"})</code> on Base Sepolia.</p></div>
+    <div class="card"><h3>🌐 Next.js 14</h3><p>App Router · Node runtime · SSE · rewrites. 3 processes, 1 monorepo.</p></div>
+    <div class="card"><h3>🧵 Zod</h3><p>Every wire message validated. Agents can't send junk.</p></div>
+  </div>
+  <div class="foot"><span>7 / 10</span><span>StyleAgent</span></div>
+</section>
+
+<!-- Slide 8 · Market -->
+<section class="slide" data-slide="8">
+  <div class="kicker">Why this, why now</div>
+  <h1>Cross-border fashion is ready to be agentic.</h1>
+  <div class="metrics" style="margin-top:30px">
+    <div class="m"><h3>$18B</h3><p>Dongdaemun annual wholesale (KOFOTI, 2024)</p></div>
+    <div class="m"><h3>$3.3T</h3><p>Global apparel market. 23% cross-border.</p></div>
+    <div class="m"><h3>$0.0001</h3><p>USDC transfer cost on Base Sepolia.</p></div>
+  </div>
+  <p style="margin-top:30px">
+    Stablecoin rails + agent wallets + open A2A protocols = the first time a shopper in LA can pay a Dongdaemun micro-vendor <b>directly</b>, with no middle layer, in under a second.
+  </p>
+  <div class="foot"><span>8 / 10</span><span>StyleAgent</span></div>
+</section>
+
+<!-- Slide 9 · Roadmap -->
+<section class="slide" data-slide="9">
+  <div class="kicker">Roadmap</div>
+  <h1>Today is the first transaction. Here's the rest.</h1>
+  <div class="grid3" style="margin-top:26px">
+    <div class="card"><h3>Week 2</h3><p>Virtuals ACP Sandbox live registration · Farcaster Frame · swipe-based taste model.</p></div>
+    <div class="card"><h3>Month 2</h3><p>Real Shopify Admin API integration · Korean micro-vendor onboarding (10 pilots).</p></div>
+    <div class="card"><h3>Quarter 2</h3><p>Cross-cluster agents (commerce × logistics × curation) · mainnet USDC · KYC-less remittance corridor.</p></div>
+  </div>
+  <div class="foot"><span>9 / 10</span><span>StyleAgent</span></div>
+</section>
+
+<!-- Slide 10 · Close -->
+<section class="slide hero" data-slide="10">
+  <div class="wordmark">Thank you</div>
+  <h1 style="font-size:72px; margin-top:18px">Your next purchase —<br/>your agent's first job.</h1>
+  <p style="color:rgba(255,255,255,0.9); font-size:22px; margin-top:22px">
+    github.com/dflow/styleagent · loom.com/dflow-demo · basescan.io/tx/…
+  </p>
+  <p style="color:rgba(255,255,255,0.7); font-size:16px; margin-top:18px">
+    Built in 6 hours on Base, Flock, Virtuals, and x402.
+  </p>
+  <div class="foot"><span style="color:rgba(255,255,255,0.8)">10 / 10</span><span style="color:rgba(255,255,255,0.8)">DFlow · 2026.04.25</span></div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button onclick="go(-1)">← prev</button>
+  <span id="counter">1 / 10</span>
+  <button onclick="go(1)">next →</button>
+</div>
+
+<script>
+let i = 1;
+const slides = document.querySelectorAll('.slide');
+const n = slides.length;
+function render() {
+  slides.forEach((s, idx) => s.classList.toggle('active', idx + 1 === i));
+  document.getElementById('counter').textContent = i + ' / ' + n;
+}
+function go(d) { i = Math.min(n, Math.max(1, i + d)); render(); }
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { go(1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(-1); e.preventDefault(); }
+  else if (/^[0-9]$/.test(e.key)) { const n2 = parseInt(e.key, 10); if (n2 >= 1 && n2 <= n) { i = n2; render(); } }
+});
+render();
+</script>
+</body>
+</html>
